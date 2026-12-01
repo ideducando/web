@@ -253,6 +253,31 @@ const consejos = (await getCollection('consejos'))
     )
   }
 
+  <section class="seccion pinterest" aria-labelledby="titulo-pinterest">
+    <div class="contenedor pinterest__rejilla">
+      <img
+        class="pinterest__cartel"
+        src={ruta('/pin-imagen.webp')}
+        alt="Cartel de IdEducando: «Cada peque, una idea». Material gratuito de PT e Infantil, con las portadas de cuatro materiales."
+        width="1000"
+        height="1500"
+        loading="lazy"
+        decoding="async"
+      />
+      <div>
+        <p class="portada__antetitulo">Para guardar ideas</p>
+        <h2 id="titulo-pinterest">También en Pinterest</h2>
+        <p>
+          Si guardas tus ideas en Pinterest, guarda este cartel o síguenos. Allí vamos dejando el material nuevo, con
+          el enlace a su ficha para descargarlo gratis.
+        </p>
+        <div class="botones">
+          <a class="boton boton--secundario" href="https://www.pinterest.com/ideducando/">IdEducando en Pinterest</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="seccion" aria-labelledby="titulo-nosotras">
     <div class="contenedor nosotras">
       <h2 id="titulo-nosotras" class="lema">¿Quién hay detrás?</h2>
@@ -478,6 +503,27 @@ const consejos = (await getCollection('consejos'))
     background: var(--blanco);
     box-shadow: 0 2px 0 rgb(30 43 85 / 0.08);
     font-weight: 700;
+  }
+
+  .pinterest__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    align-items: center;
+  }
+
+  .pinterest__cartel {
+    justify-self: center;
+    width: min(100%, 15rem);
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 2px 0 rgb(30 43 85 / 0.08);
+  }
+
+  @media (min-width: 56em) {
+    .pinterest__rejilla {
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
   }
 
   .nosotras {
