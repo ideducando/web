@@ -5,14 +5,16 @@
 //   npm run pdf          (todo)
 //   npm run pdf -- agenda-visual-semanal   (solo un documento)
 //   npm run pdf -- og-imagen               (solo la imagen para compartir)
+//   npm run pdf -- pin-imagen              (solo el cartel vertical para Pinterest)
 //
 // Qué hace:
 //   1. Abre cada documento HTML de pdf/ en Chromium y lo imprime como PDF etiquetado
 //      (accesible para lectores de pantalla) en public/descargas/, con un marcador por título.
 //   2. Saca una miniatura de la primera página.
 //   3. Crea la portada de cada ficha del catálogo (1200 × 900 px) en public/portadas/.
-//   4. Crea la imagen para compartir en redes (public/og-imagen.png), con el lema de src/data/sitio.json.
-//      Si cambia el lema, hay que rehacerla.
+//   4. Crea la imagen para compartir en redes (public/og-imagen.png), con el lema de src/data/sitio.json,
+//      y el cartel vertical para Pinterest (public/pin-imagen.webp), que sale en la portada de la web:
+//      Pinterest solo guarda imágenes verticales o cuadradas. Si cambia el lema, hay que rehacer las dos.
 //   5. Rehace las fotos de la galería de cada ficha con vistas.mjs.
 
 import { chromium } from 'playwright';
@@ -546,6 +548,11 @@ if ((!elegidos.length || elegidos.includes('og-imagen')) && !salidaAparte) {
   console.log('Imagen para redes lista: public/og-imagen.png');
 }
 
+if ((!elegidos.length || elegidos.includes('pin-imagen')) && !salidaAparte) {
+  await capturar(imagenPinterest(), 1000, 1500, join(raiz, 'public', 'pin-imagen.webp'));
+  console.log('Cartel para Pinterest listo: public/pin-imagen.webp');
+}
+
 await navegador.close();
 rmSync(temporal, { recursive: true, force: true });
 
@@ -684,6 +691,38 @@ function imagenRedes() {
     <div class="circulo" style="width:360px;height:360px;right:-90px;top:-120px;background:#fdf0c7"></div>
     <img src="${logo}" alt="">
     <p style="position:relative">${escapar(lema)}<small>Material gratuito de PT e Infantil</small></p>
+    <div class="rayos"></div>
+  </body></html>`;
+}
+
+/**
+ * Cartel vertical (1000 × 1500, proporción 2:3) para Pinterest, que no guarda imágenes apaisadas.
+ * Lleva el logo, el lema y las portadas de cuatro materiales del catálogo.
+ */
+function imagenPinterest() {
+  const { lema } = JSON.parse(readFileSync(join(raiz, 'src', 'data', 'sitio.json'), 'utf8'));
+  const logo = pathToFileURL(join(raiz, 'marca', '08-logo-vertical-transparente.png')).href;
+  const muestras = ['tren-de-las-silabas', 'rincon-de-la-calma', 'dialogos-para-completar', 'agenda-visual-pictogramas']
+    .map((id) => join(portadas, `${id}.webp`))
+    .filter((archivo) => existsSync(archivo))
+    .map((archivo) => `<img src="${pathToFileURL(archivo).href}" alt="">`)
+    .join('');
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+    ${estilosBase()}
+    body { background: #fff6e6; display: flex; flex-direction: column; align-items: center; padding: 110px 80px 0; text-align: center; }
+    .logo { width: 330px; height: auto; position: relative; }
+    p { position: relative; font-family: 'Young Serif'; font-size: 78px; line-height: 1.1; margin: 34px 0 0; }
+    small { display: block; margin-top: 22px; font-family: 'Outfit'; font-weight: 600; font-size: 40px; color: #7a3fa5; }
+    .muestras { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; width: 100%; margin-top: 64px; }
+    .muestras img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; box-shadow: 0 6px 0 rgb(30 43 85 / 0.1); }
+    .web { position: relative; margin-top: 56px; font-family: 'Outfit'; font-weight: 700; font-size: 46px; }
+  </style></head><body>
+    <div class="circulo" style="width:520px;height:520px;right:-170px;top:-190px;background:#fdf0c7"></div>
+    <div class="circulo" style="width:420px;height:420px;left:-190px;bottom:180px;background:#dcf3ea"></div>
+    <img class="logo" src="${logo}" alt="">
+    <p>${escapar(lema)}<small>Material gratuito de PT e Infantil</small></p>
+    <div class="muestras">${muestras}</div>
+    <div class="web">ideducando.es</div>
     <div class="rayos"></div>
   </body></html>`;
 }
