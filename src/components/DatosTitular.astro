@@ -1,0 +1,18 @@
+---
+// Datos de la titular de la web (artículo 10 de la LSSI), para el aviso legal y la política de privacidad.
+// El repositorio es público y no guarda datos personales: los datos salen de las variables de entorno
+// de Netlify (TITULAR_NOMBRE, TITULAR_NIF y TITULAR_DOMICILIO) en cada publicación. Si falta alguna,
+// como al construir fuera de Netlify, su línea no sale. Mientras Hacienda no asigne el NIF de la
+// comunidad, TITULAR_NIF vale «en trámite».
+const dato = (clave: string) => (process.env[clave] ?? '').trim();
+const datos = [
+  ['Nombre', dato('TITULAR_NOMBRE')],
+  ['NIF', dato('TITULAR_NIF')],
+  ['Domicilio', dato('TITULAR_DOMICILIO')],
+].filter(([, valor]) => valor);
+---
+
+<ul>
+  {datos.map(([etiqueta, valor]) => <li>{etiqueta}: {valor}</li>)}
+  <li>Correo electrónico: <a href="mailto:hola@ideducando.es">hola@ideducando.es</a></li>
+</ul>

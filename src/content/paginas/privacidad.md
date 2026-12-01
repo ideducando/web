@@ -1,7 +1,7 @@
 ---
 titulo: "Privacidad"
 entradilla: "Esta web no te sigue: no usa cookies de seguimiento y cuenta las visitas sin saber quién eres. Aquí te contamos qué datos tratamos y para qué."
-actualizado: 2026-11-27
+actualizado: 2026-12-01
 borrador: false
 ---
 
@@ -16,10 +16,6 @@ borrador: false
 - No hay cookies de seguimiento. Contamos las visitas con Umami, sin cookies y sin saber quién eres.
 - Las letras de la web se sirven desde nuestro propio alojamiento, no desde Google.
 - El buscador funciona dentro de tu navegador.
-
-## Responsable
-
-El responsable de tus datos es el titular de la web. Su nombre y sus datos de contacto están en el [aviso legal](/aviso-legal/). Puedes escribir sobre cualquier cuestión de privacidad a [hola@ideducando.es](mailto:hola@ideducando.es).
 
 ## Si nos escribes
 

@@ -5,6 +5,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Intro from '../components/Intro.astro';
 import Titular from '../components/Titular.astro';
+import Responsable from '../components/Responsable.astro';
 import { fecha, fechaISO } from '../lib/formatos';
 
 export async function getStaticPaths() {
@@ -26,6 +27,7 @@ const { Content } = await render(pagina);
   <div class="contenedor pagina">
     <article class="prosa">
       {pagina.id === 'aviso-legal' && <Titular />}
+      {pagina.id === 'privacidad' && <Responsable />}
       <Content />
       <p class="pagina__fecha">
         Última revisión: <time datetime={fechaISO(d.actualizado)}>{fecha(d.actualizado)}</time>.

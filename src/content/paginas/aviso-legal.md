@@ -1,7 +1,7 @@
 ---
 titulo: "Aviso legal"
 entradilla: "Quién está detrás de esta web y en qué condiciones puedes usarla."
-actualizado: 2026-11-04
+actualizado: 2026-12-01
 borrador: false
 ---
 
