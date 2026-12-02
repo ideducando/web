@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IdEducando · Reel</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="escena">
+  <div id="fondo"></div>
+  <div id="franja"></div>
+  <div id="subs"></div>
+  <div id="visual"></div>
+  <div id="firma"><img src="recursos/simbolo.svg" alt=""><span>@ideducando</span></div>
+</div>
+<script src="datos.js"></script>
+<script src="biblioteca.js"></script>
+<script>
+// Escenas de ESTE reel (plantilla con las cuatro frases de guion.py). Lo demás está en biblioteca.js.
+// Zona de dibujo: #visual, 1080 × 900 px; x de 30 a 1050 (cada escena crece un 3,5 % mientras dura).
+// F(n): frase n de linea.json · T(n, 'palabra'): segundo en que se dice · sale(t, segundo): aparece con rebote.
+
+// 1. Gancho: tiene que estar entera en el fotograma 0 (el reel empieza con 1 s de música sobre ese fotograma).
+escena(0, F(1).f, (el) => {
+  const ag = agenda(el, 900);
+  const apoyo = chip(el, 'Apoyo', 'coral'), mat = chip(el, 'Material', 'azul');
+  apoyo.style.fontSize = mat.style.fontSize = '46px';
+  const preg = dibujo(el, MAS.pregunta, 170);
+  const tApoyo = T(0, 'apoyo'), tMat = T(0, 'material'), tUsar = T(0, 'usar');
+  return (t) => {
+    const a = salida(prog(t, 0, 0.5));
+    pon(ag.el, { x: 90, y: mezcla(POS_AGENDA.y, 90, a), s: mezcla(POS_AGENDA.s, 1, a), r: mezcla(POS_AGENDA.r, 0, a) });
+    ag.casillas.forEach((c) => {
+      const t0 = 0.2 + (c.k * 5 + c.d) * 0.11;
+      const s = aparece(t, t0, 0.38);
+      pon(c.ic, { s, o: t > t0 ? 1 : 0, r: (1 - clamp((t - t0) / 0.38)) * -12 });
+    });
+    pon(apoyo, { x: 50, y: 10 + flota(t, 0), ...sale(t, tApoyo - 0.05), r: -5 });
+    pon(mat, { x: 760, y: 20 + flota(t, 1), ...sale(t, tMat - 0.05), r: 5 });
+    pon(preg, { x: 860, y: 690 + flota(t, 2), ...sale(t, tUsar - 0.1, 0.45), r: Math.sin(t * 4) * 8 });
+  };
+});
+
+// 2. La web en el móvil (captura con capturar-web.cjs inicio=/), con la cifra al lado
+escena(F(1).i - 0.25, F(1).f + 0.3, (el) => {
+  const m = telefono(el, 'inicio');
+  const url = crea('div', 'pastilla', el, '<span>ideducando.es</span>'); Object.assign(url.style, { background: 'var(--azul)', color: '#fff', fontSize: '50px' });
+  const num = crea('div', 'titular', el, '+60'); num.style.color = 'var(--verde)'; num.style.fontSize = '220px';
+  const lab = crea('div', 'pastilla', el, '<span>materiales gratis</span>'); lab.style.background = 'var(--verde-t)'; lab.style.border = '5px solid var(--verde)'; lab.style.fontSize = '40px';
+  const imp = bloque(el, '<span>Listos para imprimir</span><small>En PDF, en casa o en el cole</small>', 'amarillo', MAS.imprimir);
+  const tUrl = T(1, 'ideducando'), t60 = T(1, '60'), tMat = T(1, 'materiales'), tLis = T(1, 'listos');
+  return (t, a, b) => {
+    pon(m.t, { x: 50, y: 0 });
+    desplaza(m.imgs[0], mezcla(0, 1500, suave(prog(t, a + 0.5, b - a - 0.5))));
+    pon(url, { x: 560, y: 20, ...sale(t, tUrl - 0.1), r: -3 });
+    pon(num, { x: 575, y: 150, ...sale(t, t60 - 0.08, 0.45) });
+    pon(lab, { x: 575, y: 380, ...sale(t, tMat), r: 2 });
+    pon(imp, { x: 545, y: 540, ...sale(t, tLis - 0.05), r: -1.5 });
+  };
+});
+
+// 3. El lema
+escena(F(2).i - 0.25, F(2).f + 0.45, (el) => {
+  const rayos = crea('div', 'abs', el);
+  Object.assign(rayos.style, { width: '640px', height: '640px', left: '220px', top: '0px', borderRadius: '50%', background: 'repeating-conic-gradient(from 0deg, rgb(246 193 46 / .35) 0 10deg, transparent 10deg 30deg)' });
+  const bombilla = crea('img', 'abs', el); bombilla.src = 'recursos/simbolo.svg'; bombilla.style.cssText = 'width:330px;height:330px;left:375px;top:150px';
+  const lema = crea('div', 'lema', el, '<span>Cada peque,</span><br><span>una idea.</span>');
+  const [l1, l2] = lema.querySelectorAll('span');
+  const t1 = T(2, 'cada'), t2 = T(2, 'una');
+  return (t, a) => {
+    pon(rayos, { r: t * 18, s: aparece(t, a, 0.6) });
+    pon(bombilla, { s: aparece(t, a + 0.05, 0.5), r: Math.sin(t * 3) * 3 });
+    pon(lema, { x: 0, y: 520 });
+    l1.style.opacity = salida(prog(t, t1 - 0.05, 0.3)); l2.style.opacity = salida(prog(t, t2 - 0.05, 0.3));
+  };
+});
+
+// 4. Cierre: la web y síguenos; en los últimos 0,6 s vuelve la agenda vacía del primer fotograma (bucle)
+escena(F(3).i - 0.25, D + 1, (el) => {
+  const gratis = crea('div', 'pastilla', el, '<span>Gratis</span>'); gratis.style.background = 'var(--amarillo)'; gratis.style.font = "900 64px/1 'Outfit', sans-serif";
+  const boton = crea('div', 'pastilla', el, `${SVG.descarga}<span>ideducando.es</span>`);
+  Object.assign(boton.style, { background: 'var(--azul)', color: '#fff', font: "900 78px/1 'Outfit', sans-serif", padding: '30px 54px' });
+  boton.querySelector('svg').style.cssText = 'width:80px;height:80px';
+  const sigue = crea('div', 'pastilla', el, `<img src="recursos/simbolo.svg" style="width:60px;height:60px" alt=""><span>Síguenos: @ideducando</span>`); sigue.style.background = 'var(--morado-t)'; sigue.style.border = '5px solid var(--morado)'; sigue.style.fontSize = '42px';
+  const ag = agenda(el, 900); ag.casillas.forEach((c) => (c.ic.style.opacity = 0));
+  const tGra = T(3, 'gratis'), tUrl = T(3, 'ideducando');
+  return (t, a) => {
+    const fuera = 1 - salida(prog(t, D - 0.6, 0.45));
+    const g = aparece(t, tGra - 0.1, 0.42);
+    pon(gratis, { x: 400, y: 0, s: g, o: (g > 0 ? 1 : 0) * fuera, r: -6 });
+    const b = aparece(t, a + 0.1, 0.45);
+    const pulso = 1 + 0.04 * Math.sin(Math.max(0, t - tUrl) * 6) * (t > tUrl ? 1 : 0);
+    pon(boton, { x: 150, y: 120, s: b * pulso, o: (b > 0 ? 1 : 0) * fuera });
+    const si = aparece(t, tUrl + 0.3, 0.42);
+    pon(sigue, { x: 190, y: 360, s: si, o: (si > 0 ? 1 : 0) * fuera, r: 1.2 });
+    pon(ag.el, { ...POS_AGENDA, o: 1 - fuera });
+  };
+});
+
+arranca();
+</script>
+</body>
+</html>
