@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IdEducando · ¿Lo necesitas montado?</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="escena">
+  <div id="fondo"></div>
+  <div id="franja"></div>
+  <div id="subs"></div>
+  <div id="visual"></div>
+  <div id="firma"><img src="recursos/simbolo.svg" alt=""><span>@ideducando</span></div>
+</div>
+<script src="datos.js"></script>
+<script src="biblioteca.js"></script>
+<script>
+// Reel «¿Lo necesitas montado?» (José, 02/12/2026), v2: 11 frases, 10 escenas, unos 53,6 s de voz.
+// v2 (José, 02/12/2026): se monta «con los pictogramas de tu elección»; en el vídeo no salen ni RORESMO ni ARASAAC.
+// Capturas de la web que usa: inicio, ficha y formulario (capturar-web.cjs; ver SKILL.md).
+// El tablero montado lleva dibujos propios de la biblioteca: ni RORESMO ni ARASAAC.
+const PIEZAS = [{ svg: ICONOS.pelota, texto: 'jugar' }, { svg: ICONOS.gota, texto: 'agua' }, { svg: ICONOS.manzana, texto: 'comer' }, { svg: ICONOS.libro, texto: 'leer' }];
+
+// 1. Gancho: la agenda se llena y salen «apoyo» y «material»
+escena(0, F(1).f, (el) => {
+  const ag = agenda(el, 900);
+  const apoyo = chip(el, 'Apoyo', 'coral'), mat = chip(el, 'Material', 'azul');
+  apoyo.style.fontSize = mat.style.fontSize = '46px';
+  const preg = dibujo(el, MAS.pregunta, 170);
+  const tApoyo = T(0, 'apoyo'), tMat = T(0, 'material'), tUsar = T(0, 'usar');
+  return (t) => {
+    const a = salida(prog(t, 0, 0.5));
+    pon(ag.el, { x: 90, y: mezcla(POS_AGENDA.y, 90, a), s: mezcla(POS_AGENDA.s, 1, a), r: mezcla(POS_AGENDA.r, 0, a) });
+    ag.casillas.forEach((c) => {
+      const t0 = 0.2 + (c.k * 5 + c.d) * 0.11;
+      const s = aparece(t, t0, 0.38);
+      pon(c.ic, { s, o: t > t0 ? 1 : 0, r: (1 - clamp((t - t0) / 0.38)) * -12 });
+    });
+    pon(apoyo, { x: 50, y: 10 + flota(t, 0), ...sale(t, tApoyo - 0.05), r: -5 });
+    pon(mat, { x: 760, y: 20 + flota(t, 1), ...sale(t, tMat - 0.05), r: 5 });
+    pon(preg, { x: 860, y: 690 + flota(t, 2), ...sale(t, tUsar - 0.1, 0.45), r: Math.sin(t * 4) * 8 });
+  };
+});
+
+// 2. Gratis en la web: más de 60 materiales, listos para imprimir
+escena(F(1).i - 0.25, F(1).f + 0.3, (el) => {
+  const m = telefono(el, 'inicio');
+  const url = crea('div', 'pastilla', el, '<span>ideducando.es</span>'); Object.assign(url.style, { background: 'var(--azul)', color: '#fff', fontSize: '50px' });
+  const num = crea('div', 'titular', el, '+60'); num.style.color = 'var(--verde)'; num.style.fontSize = '220px';
+  const lab = crea('div', 'pastilla', el, '<span>materiales gratis</span>'); lab.style.background = 'var(--verde-t)'; lab.style.border = '5px solid var(--verde)'; lab.style.fontSize = '40px';
+  const imp = bloque(el, '<span>Listos para imprimir</span><small>En PDF, en casa o en el cole</small>', 'amarillo', MAS.imprimir);
+  const tUrl = T(1, 'ideducando'), t60 = T(1, '60'), tMat = T(1, 'materiales'), tLis = T(1, 'listos');
+  return (t, a, b) => {
+    pon(m.t, { x: 50, y: 0 });
+    desplaza(m.imgs[0], mezcla(0, 1500, suave(prog(t, a + 0.5, b - a - 0.5))));
+    pon(url, { x: 560, y: 20, ...sale(t, tUrl - 0.1), r: -3 });
+    pon(num, { x: 575, y: 150, ...sale(t, t60 - 0.08, 0.45) });
+    pon(lab, { x: 575, y: 380, ...sale(t, tMat), r: 2 });
+    pon(imp, { x: 545, y: 540, ...sale(t, tLis - 0.05), r: -1.5 });
+  };
+});
+
+// 3. El follón: plastificar, encuadernar, anillas y velcro… lleva su tiempo
+escena(F(2).i - 0.25, F(2).f + 0.3, (el) => {
+  const TAREAS = [
+    ['Plastificar', SVG.plastificadora, 'plastificar', 'morado', 80, 30],
+    ['Encuadernar', MAS.encuadernar, 'encuadernar', 'azul', 570, 30],
+    ['Anillas', MAS.anillas, 'anillas', 'naranja', 80, 410],
+    ['Velcro', velcro('rugoso') + velcro('suave'), 'velcro', 'verde', 570, 410],
+  ].map(([txt, svg, k, c, x, y], i) => {
+    const e = crea('div', 'tarea', el, `<div class="dibujo">${svg}</div><span>${txt}</span>`);
+    e.style.setProperty('--c', `var(--${c})`);
+    return { el: e, t: T(2, k), x, y, i };
+  });
+  const reloj = relojVivo(el, 250);
+  const tLleva = T(2, 'lleva');
+  return (t) => {
+    const lio = salida(prog(t, tLleva - 0.1, 0.4)); // a partir de «lleva su tiempo», todo tiembla un poco
+    TAREAS.forEach((k) => {
+      const tiembla = Math.sin(t * 11 + k.i * 1.7) * 3.5 * lio;
+      pon(k.el, { x: k.x + Math.sin(t * 9 + k.i) * 4 * lio, y: k.y + Math.cos(t * 10 + k.i) * 4 * lio, ...sale(t, k.t - 0.08), r: [-3, 2.5, 2, -2.5][k.i] + tiembla });
+    });
+    pon(reloj.el, { x: 415, y: 270, ...sale(t, tLleva - 0.1, 0.45) });
+    const giro = Math.max(0, t - tLleva) * 900;
+    reloj.minutero.setAttribute('transform', `rotate(${giro} 50 50)`);
+    reloj.horaria.setAttribute('transform', `rotate(${giro / 12} 50 50)`);
+  };
+});
+
+// 4. ¿Lo necesitas montado? Te lo montamos, con los pictogramas de tu elección
+escena(F(3).i - 0.25, F(3).f + 0.3, (el) => {
+  const boton = crea('div', 'boton-web', el, `${MAS.manos}<span>¿Lo necesitas montado?</span>`);
+  Object.assign(boton.style, { fontSize: '50px', padding: '22px 40px' });
+  boton.querySelector('svg').style.cssText = 'width:66px;height:66px';
+  const tab = tablero(el, PIEZAS);
+  const sello = crea('div', 'pastilla', el, `${SVG.check}<span>¡Montado!</span>`);
+  Object.assign(sello.style, { background: 'var(--verde-t)', border: '5px solid var(--verde)', font: "900 44px/1 'Outfit', sans-serif" });
+  const ror = bloque(el, '<span>Con los pictogramas de tu elección</span><small>Tú eliges y nosotros lo montamos</small>', 'verde', MAS.picto);
+  ror.style.maxWidth = '700px';
+  const tMon = T(3, 'montado'), tMos = T(3, 'montamos'), tNos = T(3, 'nosotros'), tPic = T(3, 'pictogramas');
+  return (t) => {
+    pon(boton, { x: 140, y: 0, ...sale(t, tMon - 0.15, 0.45), r: -1.5 });
+    const st = aparece(t, tMos - 0.25, 0.5);
+    pon(tab.el, { x: 260, y: 135, s: st * 0.95, o: st > 0 ? 1 : 0, r: mezcla(-8, -1.5, clamp(st)) });
+    tab.pictos.forEach((p, i) => pon(p, { ...sale(t, tPic - 0.2 + i * 0.16, 0.36), r: (1 - clamp(prog(t, tPic - 0.2 + i * 0.16, 0.36))) * 25 }));
+    tab.brillo.style.transform = `translateX(${mezcla(-620, 620, prog(t, tPic + 0.2, 0.7))}px)`;
+    pon(sello, { x: 655, y: 150, ...sale(t, tNos - 0.05, 0.4), r: 9 });
+    pon(ror, { x: 150, y: 745, ...sale(t, tPic + 0.15), r: -1 });
+  };
+});
+
+// 5. Te lo mandamos a casa, al cole o a tu centro, con un envío rápido y seguro
+escena(F(4).i - 0.25, F(4).f + 0.3, (el) => {
+  const DEST = [['Casa', ICONOS.casa, 'casa', 'verde'], ['Cole', MAS.cole, 'cole', 'amarillo'], ['Centro', MAS.centro, 'centro', 'morado']]
+    .map(([txt, ic, k, c], i) => {
+      const d = crea('div', 'destino', el, `<div class="redondo">${ic}</div><span>${txt}</span>`);
+      d.querySelector('.redondo').style.setProperty('--c', `var(--${c})`);
+      return { el: d, t: T(4, k), x: 60 + i * 360 };
+    });
+  const ruta = crea('div', 'ruta', el); Object.assign(ruta.style, { left: '50px', top: '298px', width: '980px' });
+  const estelas = [0, 1, 2].map(() => crea('div', 'estela', el));
+  const caja = dibujo(el, MAS.cajaCerrada, 300, 255);
+  const furgo = dibujo(el, MAS.furgoneta, 600, 356);
+  const envio = crea('div', 'pastilla', el, `${MAS.rayo}<span>Envío rápido y seguro</span>${MAS.escudo}`);
+  Object.assign(envio.style, { background: '#fff', border: '5px solid var(--verde)', fontSize: '46px' });
+  const tMan = T(4, 'mandamos'), tEnv = T(4, 'envio'), tCua = T(4, 'cuanto');
+  return (t, a) => {
+    pon(ruta, { o: salida(prog(t, a + 0.1, 0.4)) });
+    DEST.forEach((d, i) => pon(d.el, { x: d.x, y: 10 + flota(t, i) * 0.6, ...sale(t, d.t - 0.08), r: [-3, 2, -2][i] }));
+    // la caja espera; la furgoneta llega, se la lleva y, con «cuanto antes», sale disparada
+    const llega = salida(prog(t, tMan - 0.35, 0.8));
+    const se_va = Math.pow(prog(t, tCua - 0.05, 0.75), 2);
+    const xF = mezcla(-700, 240, llega) + 1150 * se_va;
+    const corre = (llega > 0 && llega < 1) || se_va > 0 ? 1 : 0;
+    pon(furgo, { x: xF, y: 340 + Math.sin(t * 24) * 3 * corre + Math.sin(t * 3) * 2 });
+    estelas.forEach((e, i) => {
+      e.style.width = `${[150, 110, 130][i]}px`;
+      pon(e, { x: xF - [170, 130, 150][i], y: 420 + i * 70, o: corre * 0.28 });
+    });
+    const sube = salida(prog(t, tMan + 0.25, 0.35));
+    const sC = aparece(t, a + 0.05, 0.45);
+    pon(caja, { x: mezcla(390, 420, sube), y: mezcla(380, 400, sube), s: sC * mezcla(1, 0.35, sube), o: (sC > 0 ? 1 : 0) * (1 - sube) });
+    pon(envio, { x: 120, y: 735, ...sale(t, tEnv - 0.1, 0.45), r: -1.5 });
+  };
+});
+
+// 6. Llega perfectamente montado, con cariño, sus instrucciones y un pequeño detalle
+escena(F(5).i - 0.25, F(6).f + 0.3, (el) => {
+  const BX = 300, BY = 430, BW = 480, BH = 456;
+  const fondoCaja = dibujo(el, MAS.cajaFondo, BW, BH);
+  const tab = tablero(el, PIEZAS);
+  const frente = dibujo(el, MAS.cajaFrente, BW, BH);
+  const sello = crea('div', 'pastilla', el, `${SVG.check}<span>Perfectamente montado</span>`);
+  Object.assign(sello.style, { background: 'var(--verde-t)', border: '5px solid var(--verde)', fontSize: '40px' });
+  const CORAZONES = Array.from({ length: 9 }, (_, i) => ({ el: dibujo(el, MAS.corazon, 64 + (i % 3) * 14), x0: BX + 60 + ((i * 97) % 300), d: i * 0.17, v: 260 + (i % 4) * 40 }));
+  const instr = crea('div', 'instrucciones', el, `<div class="tit">${MAS.hoja}<span>Instrucciones de uso</span></div>${[1, 2, 3].map((n) => `<div class="paso"><b>${n}</b><i></i></div>`).join('')}`);
+  const regalo = dibujo(el, SVG.regalo, 250);
+  const detalle = chip(el, 'Un pequeño detalle', 'verde'); detalle.style.fontSize = '36px';
+  const destellos = [[715, 110], [975, 130], [725, 300], [985, 290]].map(([x, y]) => ({ el: dibujo(el, MAS.destello, 54), x, y }));
+  const tPer = T(5, 'perfectamente'), tCar = T(5, 'carino'), tIns = T(6, 'instrucciones'), tDet = T(6, 'pequeno');
+  return (t, a) => {
+    const abre = aparece(t, a + 0.05, 0.45);
+    pon(fondoCaja, { x: BX, y: BY, s: abre, o: abre > 0 ? 1 : 0 });
+    pon(frente, { x: BX, y: BY, s: abre, o: abre > 0 ? 1 : 0 });
+    // el tablero sale de la caja; con «instrucciones» se queda un poco más abajo para dejar sitio
+    const sube = suave(prog(t, a + 0.35, 0.9));
+    const cy = mezcla(BY + 380, BY + 60, sube);
+    pon(tab.el, { x: BX + BW / 2 - 280, y: cy - 298, s: 0.58, o: abre > 0 ? 1 : 0, r: Math.sin(t * 2.2) * 1.5 });
+    tab.brillo.style.transform = `translateX(${mezcla(-620, 620, prog(t, tPer + 0.1, 0.8))}px)`;
+    const fase2 = salida(prog(t, tIns - 0.3, 0.4));
+    pon(sello, { x: 250, y: 30, ...sale(t, tPer - 0.05, 0.42), o: (t > tPer - 0.05 ? 1 : 0) * (1 - fase2), r: -3 });
+    CORAZONES.forEach((c, i) => {
+      const dt = t - tCar + 0.35 - c.d;
+      if (dt < 0 || dt > 2.4) { c.el.style.visibility = 'hidden'; return; }
+      pon(c.el, { x: c.x0 + Math.sin(dt * 3 + i) * 30, y: BY + 120 - c.v * dt, s: salida(clamp(dt / 0.3)), o: clamp(2.4 - dt) * clamp(dt / 0.15), r: Math.sin(dt * 4 + i) * 12 });
+    });
+    const vI = salida(prog(t, tIns - 0.15, 0.55));
+    pon(instr, { x: mezcla(BX + 60, 20, vI), y: mezcla(BY + 80, 50, vI), s: mezcla(0.2, 1, vI), o: vI > 0 ? 1 : 0, r: mezcla(20, -5, vI) });
+    const vR = aparece(t, tDet - 0.1, 0.45);
+    pon(regalo, { x: 765, y: 95, s: vR, o: vR > 0 ? 1 : 0, r: 6 + Math.sin(t * 5) * 3 * (vR > 0 ? 1 : 0) });
+    pon(detalle, { x: 630, y: 10, ...sale(t, tDet + 0.2, 0.4), r: -2 });
+    destellos.forEach((d, i) => {
+      const dt = t - tDet - 0.1 - i * 0.12;
+      pon(d.el, { x: d.x, y: d.y, s: dt > 0 ? 0.6 + 0.4 * Math.abs(Math.sin(dt * 5 + i)) : 0, o: dt > 0 ? 1 : 0, r: dt * 90 });
+    });
+  };
+});
+
+// 7. Queremos facilitarte la vida: nosotros lo montamos y tú lo disfrutas con tu peque
+escena(F(7).i - 0.25, F(7).f + 0.3, (el) => {
+  const ok = dibujo(el, SVG.check, 210);
+  const onda = crea('div', 'onda', el); onda.style.borderColor = 'var(--verde)';
+  const nos = bloque(el, '<span>Nosotros lo montamos</span><small>Plastificado, encuadernado, con anillas y velcro</small>', 'morado', SVG.tijeras);
+  const tu = bloque(el, '<span>Tú lo disfrutas con tu peque</span><small>Listo para usar desde el primer día</small>', 'coral', MAS.corazon);
+  [nos, tu].forEach((b) => { b.style.maxWidth = '960px'; b.style.fontSize = '50px'; b.style.padding = '24px 32px'; b.querySelector('small').style.fontSize = '32px'; b.querySelector('svg').style.cssText = 'width:84px;height:84px'; });
+  const confeti = [];
+  const COL = ['#2f6fd6', '#1fa67a', '#f6c12e', '#e8553e', '#8c4fb8', '#f5961f'];
+  for (let i = 0; i < 34; i++) { const c = crea('div', 'confeti', el); c.style.background = COL[i % COL.length]; confeti.push({ c, x0: 80 + ((i * 53) % 920), v: 220 + ((i * 37) % 200), g: (i * 29) % 360 }); }
+  const tFac = T(7, 'facilitarte'), tNos = T(7, 'nosotros'), tDis = T(7, 'disfrutas'), tPeq = T(7, 'peque');
+  return (t) => {
+    pon(ok, { x: 435, y: 0, ...sale(t, tFac - 0.1, 0.45) });
+    const p = prog(t, tFac + 0.1, 0.8);
+    onda.style.left = '540px'; onda.style.top = '105px';
+    pon(onda, { s: mezcla(1, 6, salida(p)), o: p > 0 && p < 1 ? 1 - p : 0 });
+    pon(nos, { x: 50, y: 270, ...sale(t, tNos - 0.05), r: -1.2 });
+    pon(tu, { x: 80, y: 520, ...sale(t, tDis - 0.1), r: 1.2 });
+    confeti.forEach((c, i) => {
+      const dt = t - tPeq - 0.05;
+      if (dt < 0) { c.c.style.visibility = 'hidden'; return; }
+      pon(c.c, { x: c.x0 + Math.sin(dt * 3 + i) * 30, y: -40 + c.v * dt + 260 * dt * dt, r: c.g + dt * 280, o: clamp(1.8 - dt) });
+    });
+  };
+});
+
+// 8. Escríbenos: el botón «¿Lo necesitas montado?» de la ficha, pulsado de verdad en la web
+escena(F(8).i - 0.25, F(8).f + 0.3, (el) => {
+  const m = telefono(el, ['ficha', 'formulario']);
+  const foco = crea('div', 'foco', el);
+  const onda = crea('div', 'onda', el), dedo = crea('div', 'dedo', el);
+  const esc = bloque(el, '<span>Escríbenos</span><small>Desde la ficha de cada material</small>', 'azul', MAS.sobre);
+  const boton = crea('div', 'boton-web', el, `${MAS.manos}<span>¿Lo necesitas montado?<br>Déjanos tus datos</span>`);
+  const luego = bloque(el, '<span>Nos ponemos en contacto contigo</span><small>Solo con tu nombre y tu correo o tu teléfono</small>', 'verde', SVG.check);
+  // Medidas de la captura (recursos/capturas.json, en px CSS; la imagen va al doble): el botón está en y = 1413.
+  const BOTON = { x: 74, y: 2827, w: 631, h: 137 };
+  const BAJA = BOTON.y + BOTON.h / 2 - 773; // el botón, en el centro de la pantalla
+  const tEsc = T(8, 'escribirnos'), tPul = T(8, 'pulsa'), tTap = T(8, 'montado'), tFic = T(8, 'ficha');
+  return (t, a, b) => {
+    pon(m.t, { x: 560, y: 0 });
+    const y1 = mezcla(0, BAJA, suave(prog(t, a + 0.3, tPul - a - 0.25)));
+    const cambio = salida(prog(t, tTap + 0.25, 0.3));
+    const y2 = mezcla(BAJA, BAJA + 560, suave(prog(t, tTap + 0.55, b - tTap - 0.6)));
+    desplaza(m.imgs[0], y1); desplaza(m.imgs[1], y2);
+    m.imgs[1].style.opacity = cambio;
+    const yB = 16 + (BOTON.y - y1) * ESCALA; // el botón en la pantalla del móvil
+    const verFoco = t > tPul - 0.1 && t < tTap + 0.35 ? 1 : 0;
+    Object.assign(foco.style, { left: `${576 + BOTON.x * ESCALA - 10}px`, top: `${yB - 10}px`, width: `${BOTON.w * ESCALA + 20}px`, height: `${BOTON.h * ESCALA + 20}px` });
+    pon(foco, { s: 1 + 0.03 * Math.sin(t * 9), o: verFoco * salida(prog(t, tPul - 0.1, 0.25)) });
+    const cx = 576 + (BOTON.x + BOTON.w / 2) * ESCALA, cy = yB + (BOTON.h / 2) * ESCALA;
+    onda.style.left = dedo.style.left = `${cx}px`; onda.style.top = dedo.style.top = `${cy}px`;
+    const pT = prog(t, tTap, 0.6);
+    pon(onda, { s: mezcla(0.6, 3.2, salida(pT)), o: pT > 0 && pT < 1 ? 1 - pT : 0 });
+    pon(dedo, { s: mezcla(1.25, 0.9, salida(prog(t, tTap - 0.2, 0.2))), o: t > tTap - 0.2 && t < tTap + 0.45 ? 1 : 0 });
+    pon(esc, { x: 30, y: 70, ...sale(t, tEsc - 0.1), r: -1.2 });
+    pon(boton, { x: 30, y: 300, ...sale(t, tPul - 0.05, 0.42), r: 1 });
+    pon(luego, { x: 30, y: 540, ...sale(t, tFic - 0.1), r: -1 });
+  };
+});
+
+// 9. El lema
+escena(F(9).i - 0.25, F(9).f + 0.45, (el) => {
+  const rayos = crea('div', 'abs', el);
+  Object.assign(rayos.style, { width: '640px', height: '640px', left: '220px', top: '0px', borderRadius: '50%', background: 'repeating-conic-gradient(from 0deg, rgb(246 193 46 / .35) 0 10deg, transparent 10deg 30deg)' });
+  const bombilla = crea('img', 'abs', el); bombilla.src = 'recursos/simbolo.svg'; bombilla.style.cssText = 'width:330px;height:330px;left:375px;top:150px';
+  const lema = crea('div', 'lema', el, '<span>Cada peque,</span><br><span>una idea.</span>');
+  const [l1, l2] = lema.querySelectorAll('span');
+  const t1 = T(9, 'cada'), t2 = T(9, 'una');
+  return (t, a) => {
+    pon(rayos, { r: t * 18, s: aparece(t, a, 0.6) });
+    pon(bombilla, { s: aparece(t, a + 0.05, 0.5), r: Math.sin(t * 3) * 3 });
+    pon(lema, { x: 0, y: 520 });
+    l1.style.opacity = salida(prog(t, t1 - 0.05, 0.3)); l2.style.opacity = salida(prog(t, t2 - 0.05, 0.3));
+  };
+});
+
+// 10. Cierre: gratis en ideducando.es o montado escribiéndonos; y vuelta al principio
+escena(F(10).i - 0.25, D + 1, (el) => {
+  const gratis = crea('div', 'pastilla', el, '<span>Gratis</span>'); gratis.style.background = 'var(--amarillo)'; gratis.style.font = "900 64px/1 'Outfit', sans-serif";
+  const boton = crea('div', 'pastilla', el, `${SVG.descarga}<span>ideducando.es</span>`);
+  Object.assign(boton.style, { background: 'var(--azul)', color: '#fff', font: "900 78px/1 'Outfit', sans-serif", padding: '30px 54px' });
+  boton.querySelector('svg').style.cssText = 'width:80px;height:80px';
+  const mon = bloque(el, '<span>¿Lo prefieres montado?</span><small>Escríbenos desde la ficha del material</small>', 'coral', MAS.manos);
+  mon.style.maxWidth = '860px'; mon.style.background = '#fff';
+  const sigue = crea('div', 'pastilla', el, `<img src="recursos/simbolo.svg" style="width:60px;height:60px" alt=""><span>Síguenos: @ideducando</span>`); sigue.style.background = 'var(--morado-t)'; sigue.style.border = '5px solid var(--morado)'; sigue.style.fontSize = '42px';
+  const ag = agenda(el, 900); ag.casillas.forEach((c) => (c.ic.style.opacity = 0));
+  const tPre = T(10, 'prefieres'), tGra = T(10, 'gratis'), tDes = T(10, 'descargalo'), tUrl = T(10, 'ideducando');
+  return (t) => {
+    const bucle = salida(prog(t, D - 0.6, 0.45));
+    const fuera = 1 - bucle;
+    const g = aparece(t, tGra - 0.1, 0.42);
+    pon(gratis, { x: 400, y: 0, s: g, o: (g > 0 ? 1 : 0) * fuera, r: -6 });
+    const b = aparece(t, tPre - 0.05, 0.45);
+    const pulso = 1 + 0.04 * Math.sin(Math.max(0, t - tUrl) * 6) * (t > tUrl ? 1 : 0);
+    pon(boton, { x: 150, y: 120, s: b * pulso, o: (b > 0 ? 1 : 0) * fuera });
+    const mo = aparece(t, tDes - 0.05, 0.42);
+    pon(mon, { x: 110, y: 340, s: mo, o: (mo > 0 ? 1 : 0) * fuera, r: -1.2 });
+    const si = aparece(t, tUrl + 0.2, 0.42);
+    pon(sigue, { x: 190, y: 560, s: si, o: (si > 0 ? 1 : 0) * fuera, r: 1.2 });
+    pon(ag.el, { ...POS_AGENDA, o: bucle });
+  };
+});
+
+arranca();
+</script>
+</body>
+</html>

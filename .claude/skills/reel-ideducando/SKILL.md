@@ -1,0 +1,241 @@
+---
+name: reel-ideducando
+description: Hacer o cambiar un reel de IdEducando (vídeo vertical corto para Instagram, TikTok o Pinterest) con la voz de la seño de ElevenLabs, subtítulos palabra a palabra, escenas animadas con la marca y la música de fondo que aprobó José. Úsala siempre que pidan un reel, un vídeo corto o un vídeo para redes de IdEducando, o retocar uno ya hecho (la música, la voz, una escena o una frase).
+---
+
+# Reels de IdEducando
+
+Con esta skill sale un reel igual que «Presentación», «Somos IdEducando» y «¿Lo necesitas montado?» sin tener que
+mirar cómo se hizo cada uno. José lo pidió así el 02/12/2026: «con el mismo formato, la misma canción y la misma música
+de fondo, todo igual». Un reel nuevo lleva unos 30 minutos de trabajo y unos 1.800 créditos de ElevenLabs.
+
+Carpetas de la skill:
+
+- `plantilla/`: `estilos.css` y `biblioteca.js` (lo común a todos los reels), `index.html` (las escenas, lo único que
+  se escribe en cada reel) y `guion.py`.
+- `herramientas/`: `preparar.sh`, `alinear.py`, `capturar-web.cjs`, `muestras.cjs`, `grabar.cjs` y `mezclar.py`.
+- `musica/musica-1.mp3`: la música de fondo de todos los reels (ElevenLabs, 90 s, tipo cole).
+- `ejemplos/`: el guion y las escenas de cada reel terminado. Sirven para copiar escenas y para rehacer un reel.
+
+## El formato que no cambia
+
+| Pieza | Cómo es |
+| --- | --- |
+| Vídeo | 1080 × 1920 px, 30 fotogramas por segundo, H.264 con audio AAC. Entre 45 y 75 s. |
+| Voz | ElevenLabs, modelo `eleven_v4`, voz «Carlota – Playful Educator» (`voice_id` `ODQQw99uvxi7piSglbBJ`), el guion entero de una vez. |
+| Subtítulos | Arriba, palabra a palabra, Atkinson Hyperlegible Bold de 70 px; las palabras clave con el subrayador amarillo. |
+| Escenas | Debajo de los subtítulos, con los colores, las letras y los dibujos propios de la marca, sobre fondo crema con manchas suaves. |
+| Firma | El símbolo y «@ideducando» debajo de las escenas, siempre a la vista. |
+| Final | El lema «Cada peque, una idea.» en grande y después el cierre con ideducando.es. En los últimos 0,6 s vuelve el primer fotograma: el reel se ve en bucle. |
+| Música | `musica-1.mp3` con los niveles de `mezclar.py`: 1 s de música sola al empezar, unos 10 dB por debajo de la voz mientras habla y 1,5 s de música sola al final. |
+| Entrega | El vídeo completo y una copia «(ligero)» de menos de 10 MB, que es la que se manda. |
+
+Siglas: LUFS mide la sonoridad tal como la oye una persona (Instagram y TikTok trabajan a unos -14 LUFS); dB es la
+diferencia de nivel entre dos sonidos (10 dB menos se oye como la mitad de fuerte); dBTP es el pico real de la señal.
+
+## Reglas de contenido
+
+Se repasan antes de escribir el guion y otra vez con las muestras.
+
+- El nombre siempre es «IdEducando», con la I y la E en mayúscula. El lema es «Cada peque, una idea.». La web,
+  ideducando.es (la voz la lee bien así).
+- Nada de precios: la web no vende todavía. Lo montado y lo de la tienda se piden escribiendo, sin cifras.
+- Montado (José, 02/12/2026): se monta con los pictogramas que elija cada persona y se cobra el trabajo de
+  montarlo (imprimir, plastificar, encuadernar, poner anillas y velcro, enviar), como hace una copistería. Los
+  pictogramas de ARASAAC no se venden nunca. En los reels se dice «con los pictogramas de tu elección», sin nombrar
+  RORESMO ni ARASAAC, y en las escenas solo salen dibujos propios de la biblioteca. Lo gratuito sigue gratis.
+- RORESMO, nuestros pictogramas, es un trabajo en construcción: no sale en los reels hasta que José lo diga.
+- Si el reel enseña páginas o portadas con pictogramas de ARASAAC (capturas de la web o del material), el texto
+  del post lleva su crédito, porque su licencia (CC BY-NC-SA) lo exige: «Los símbolos pictográficos utilizados son
+  propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para ARASAAC (https://arasaac.org), que los
+  distribuye bajo Licencia Creative Commons BY-NC-SA.» Va solo en el texto del post, nunca en la voz ni en las escenas.
+- Sin fotos de peques ni nombres o caras del equipo: solo dibujos propios.
+- Cifras contadas el mismo día: `ls src/content/materiales | wc -l` antes de decir «más de 60 materiales».
+- Lo que cuesta dinero (un regalo en los pedidos, un envío pagado por IdEducando) se habla antes con Carlos
+  (puerta P0: todo gasto, registro o asunto legal pasa antes por Carlos). Si el guion lo promete, avísalo al
+  entregar el reel.
+- Estilo de José en el guion: frases cortas, castellano de España, sin «no es X, sino Y», sin enumeraciones de tres
+  para dar fuerza y sin raya larga.
+
+## Paso a paso
+
+### 1. Prepara la carpeta
+
+En la web hace falta `npm install` (las letras salen de `node_modules/@fontsource`). La carpeta de trabajo va en el
+scratchpad de la sesión, nunca dentro del repositorio: los fotogramas, la voz y los vídeos no se suben.
+
+```bash
+bash .claude/skills/reel-ideducando/herramientas/preparar.sh "$SCRATCHPAD/reel-nombre"
+# o partiendo de un reel ya hecho:
+bash .claude/skills/reel-ideducando/herramientas/preparar.sh "$SCRATCHPAD/reel-nombre" lo-necesitas-montado
+```
+
+Copia la plantilla, las herramientas, la música, las letras, el símbolo y el logo. La primera vez crea el
+Python para alinear la voz (`<scratchpad>/venv-reels`, con faster-whisper); tarda unos minutos.
+
+### 2. Escribe el guion (`guion.py`)
+
+`FRASES` es una lista de `(seccion, frase)`. Cada sección es una escena. Marcas:
+
+- `*palabra*`: palabra clave, con subrayador (dos o tres por frase, las que se tienen que quedar).
+- `palabra |`: corta ahí el subtítulo. Úsala para que ningún trozo parta mal la frase («más de 60 | materiales» no).
+- `{se ve|se dice}`: si lo escrito y lo leído no coinciden. Con ElevenLabs casi nunca hace falta.
+
+La sección `lema` sale en grande y no lleva subtítulo. `LOCUCION` es el mismo texto sin marcas, con las etiquetas
+de tono de ElevenLabs: `[warmly]` al empezar, `[happy]` en las preguntas alegres y en el cierre, `[pause]` entre
+secciones y `[short pause]` entre frases de la misma idea. Los números, en cifra (60, 100 %).
+
+### 3. Boceto sin voz (opcional)
+
+```bash
+../venv-reels/bin/python alinear.py --boceto
+```
+
+Hace `datos.js` con tiempos estimados. Sirve para dibujar las escenas y enseñárselas a José antes de gastar créditos.
+
+### 4. La voz con ElevenLabs
+
+1. `mcp__ElevenLabs__creative_generate_speech` con `model_id` `eleven_v4`, `voice_id` `ODQQw99uvxi7piSglbBJ` y
+   `prompt` = `LOCUCION`. Deja `generations_count` como viene (2 tomas): unos 900 créditos por toma de 55 s.
+   Nunca se repite la llamada para reintentar: cobra otra vez.
+2. `mcp__ElevenLabs__creative_get_flow_run_status` con el `flow_id` y los `session_ids`, cada `poll_after_seconds`,
+   hasta `all_completed`.
+3. Descarga cada toma de `media[].url`: `curl -sS -o toma-1.mp3 "<url>"` (y `toma-2.mp3`).
+4. Elige: `../venv-reels/bin/python alinear.py --comparar toma-1.mp3 toma-2.mp3`. Gana la de más letras casadas
+   (el 02/12, 99,7 % frente a 98,4 %).
+
+Para cambiar una sola frase de un reel hecho, genera solo esa frase con la misma voz y pégala en la toma vieja,
+cortando en los silencios de antes y de después, con sus mismas pausas e igualando el volumen. Así se hizo la v2 del
+montado: 91 créditos por toma de una frase de 5 s, frente a unos 900 de la locución entera. Después se alinea la
+locución nueva entera (paso 5).
+
+### 5. Alinea
+
+```bash
+../venv-reels/bin/python alinear.py toma-1.mp3
+```
+
+Saca `voz.wav`, `linea.json` y `datos.js`. Tiene que terminar con «Palabras casadas … N/N». Revisa en la lista que
+los cortes `|` y los subrayados caen donde tocan. Whisper oye «ibeducando» por «ideducando»: es normal, el casado
+letra a letra lo arregla.
+
+### 6. Capturas de la web (si el reel la enseña)
+
+Siempre frescas, de la web publicada:
+
+```bash
+node capturar-web.cjs inicio=/ ficha=/material-gratuito/agenda-visual-semanal/ \
+  --medir='[data-montado-abrir]' --pulsar='[data-montado-abrir]' --tras=formulario
+```
+
+Salen `recursos/web-<nombre>.jpg` (780 px de ancho) y, con `--medir`, la posición del elemento en
+`recursos/capturas.json`, para poner encima un foco o un toque. Cierra la ventana de bienvenida y bloquea Umami.
+
+### 7. Escenas (`index.html`)
+
+Solo se escriben las escenas; todo lo demás está en `biblioteca.js`. Cada escena:
+
+```js
+escena(F(2).i - 0.25, F(2).f + 0.3, (el) => {
+  const gratis = chip(el, 'Gratis', 'amarillo');          // se crean las piezas una vez
+  const tGra = T(2, 'gratis');                             // segundo en que se dice
+  return (t, a, b) => {                                    // y se colocan en cada fotograma
+    pon(gratis, { x: 400, y: 120, ...sale(t, tGra - 0.05), r: -4 });
+  };
+});
+```
+
+- `escena(desde, hasta, construir)`: `encadena()` alarga cada escena hasta la siguiente con 0,2 s de fundido.
+  La primera es `escena(0, …)` y tiene que estar completa en el fotograma 0. La última llega a `D + 1` y en
+  `D - 0.6` vuelve a `POS_AGENDA` (bucle). El archivo termina con `arranca();`.
+- `F(n)`: frase n (`.i` inicio, `.f` fin). `T(n, 'palabra')`: segundo en que se dice la primera palabra de la
+  frase n que contiene ese texto, sin tildes ni mayúsculas; si no la encuentra, avisa con un error.
+- `pon(el, { x, y, s, r, o })`: posición en px dentro de la zona de escenas, escala, giro en grados y opacidad.
+  `sale(t, segundo)` devuelve `{ s, o }` para que algo aparezca con rebote y se quede.
+- Movimiento: `aparece`, `salida`, `suave`, `prog`, `mezcla`, `clamp` y `flota(t, i)` (vaivén suave).
+- Piezas: `bloque(el, '<span>Título</span><small>Detalle</small>', 'verde', icono)`, `chip(el, texto, color)`,
+  `crea('div', 'pastilla', el, html)`, `crea('div', 'titular', el, '+60')`, `crea('div', 'boton-web', el, html)`
+  (el botón de la web), `dibujo(el, svg, ancho, alto)`, `agenda(el, ancho)`, `tablero(el, piezas)`,
+  `relojVivo(el, tam)`, `telefono(el, 'ficha')` con `desplaza(img, y)` y `velcro('rugoso' | 'suave')`.
+- Dibujos propios: `ICONOS` (sol, mochila, manzana, libro, pelota, lapiz, paleta, musica, gota, luna, casa, plato),
+  `SVG` (plastificadora, tijeras, descarga, regalo, check) y `MAS` (pregunta, imprimir, encuadernar, anillas,
+  cajaCerrada, cajaFondo y cajaFrente, furgoneta, cole, centro, corazon, escudo, rayo, sobre, hoja, destello, manos).
+  La caja abierta son dos capas: lo que sale de la caja va entre `cajaFondo` y `cajaFrente`.
+- Colores: `var(--azul)`, `var(--verde)`, `var(--coral)`, `var(--morado)`, `var(--amarillo)`, `var(--naranja)`,
+  `var(--marino)` y sus tintes claros `var(--azul-t)`… El verde y el coral no se usan para texto.
+
+Medidas que no se tocan:
+
+- Subtítulos: arriba, 960 × 300 px. Trozos de 7 palabras o 36 letras como mucho; se cortan solos en «. : ? ! » …»
+  y en la coma a partir de la tercera palabra.
+- Escenas: zona de 1080 × 900 px que empieza a 555 px del borde de arriba. La firma va a 1462 px y debajo no se
+  pone nada: ahí Instagram enseña sus botones y el texto del post.
+- Todo entre x = 30 y x = 1050: cada escena crece un 3,5 % mientras dura y lo que va pegado al borde se corta
+  (pasó con «¡Montado!» y «Un pequeño detalle» el 02/12).
+- Móvil: `telefono()` mide 470 × 900 px; su pantalla enseña 1546 px de la captura (`ESCALA` = 438/780).
+
+### 8. Revisa con muestras
+
+```bash
+node muestras.cjs 0 3 7.5 12 16 20 …
+```
+
+Saca `muestra-<segundo>.jpg` y `hoja-muestras.jpg` con todas. Mira la hoja (con Read) y amplía las dudosas: nada
+cortado en los bordes, nada pisado, cada palabra clave con su dibujo y «errores: ninguno».
+
+### 9. Graba
+
+```bash
+node grabar.cjs "IdEducando - Nombre v1"
+```
+
+Unos 50 s para 55 s de vídeo. Sale `IdEducando - Nombre v1.mp4`, solo con voz.
+
+### 10. Música
+
+```bash
+python3 mezclar.py "IdEducando - Nombre v1.mp4" "IdEducando - Nombre v1 con música.mp4"
+```
+
+Tiene que decir que la música va unos 10 dB por debajo de la voz mientras se habla y que la copia ligera pesa
+menos de 10 MB (si no, baja `LIGERO_KBPS`).
+
+### 11. Comprueba y entrega
+
+1. Saca 4 o 5 fotogramas de la copia ligera con ffmpeg (el segundo 0,5, alguno del medio y el último) y mide el
+   primer segundo: tiene que sonar la música (unos -18 LUFS).
+2. Manda la copia ligera a José con `SendUserFile` (`display: render`). Notion no admite archivos de más de
+   5 MiB (megabytes binarios), así que el vídeo nunca va a Notion.
+3. En Notion, en «Redes: plan y publicaciones» (`4294efdd3bef81409222dba277be5d57`): el texto del post, el texto
+   alternativo (lo que se ve, escena a escena), los hashtags y la fecha propuesta.
+4. En «Coordinación: Nube y Local» (`4214efdd3bef819794a2ca76f85ed5bf`): la petición a IdEducando LOCAL para
+   programarlo en Metricool (cuenta de Lilia, marca IdEducando) cuando José dé el visto bueno. Nube no puede
+   escribir a Local de otra forma.
+5. Guarda `guion.py` e `index.html` del reel en `ejemplos/<nombre>/` en un PR: así el reel se puede rehacer.
+
+## Historial y decisiones de José
+
+| Reel | Versiones | De qué va |
+| --- | --- | --- |
+| «Presentación» | v1 y v2 (25/11), v3 (26/11, «Y si lo necesitas montado…»), con música v2 (02/12) | La agenda visual montada en una hora, paso a paso. 73 s. |
+| «Somos IdEducando» | v1 y v2 (25/11), v3 y v4 (26/11: montado y RORESMO), con música (26/11) | La web por dentro: catálogo, necesidades, Mi mochila, consejos, tienda. |
+| «¿Lo necesitas montado?» | v1 y v2 (02/12; v2: «con los pictogramas de tu elección») | Gratis en la web o montado y enviado a casa, al cole o al centro. Ejemplo en `ejemplos/lo-necesitas-montado`. |
+
+- 02/12: «no le has puesto ninguna música de fondo» → todos los reels llevan `musica-1.mp3`.
+- 02/12: «La canción suena muy bajo y al principio no se escucha nada» → los niveles de `mezclar.py`: unos 10 dB
+  por debajo de la voz al hablar, 5 LU en las pausas, 1 s de música sola al empezar y 1,5 s al final. Se queda
+  por encima de la pauta de 20 dB de las WCAG (criterio 1.4.7, del nivel AAA; la web pide el nivel AA).
+- 02/12: «el mismo formato… todo igual» → esta skill.
+- 02/12 (v2 del montado): se monta «con los pictogramas de tu elección», sin nombrar RORESMO ni ARASAAC; el montaje
+  se cobra como trabajo, igual que en una copistería, y ARASAAC no se vende nunca. RORESMO pasa a ser un trabajo en
+  construcción. Sustituye a la idea del 26/11 de montar solo con RORESMO.
+- 02/12, envío: «envío rápido y seguro», sin nombrar empresa ni plazo hasta que se contrate un servicio.
+
+## Si algo falla
+
+- `require('playwright')` no se encuentra (en Local): ejecuta los `.cjs` con `NODE_PATH=<web>/node_modules`.
+- Letras raras (con remates): faltan los `.woff2` en `recursos/letras`; haz `npm install` en la web y repite el paso 1.
+- `T()` da error: esa palabra no está en esa frase (las comas cuentan; las tildes y mayúsculas, no).
+- Un subrayado se alarga a las palabras siguientes: la palabra clave termina en un signo raro; ciérrala antes
+  (`*velcro*…` funciona desde el 02/12).
+- La ventana de bienvenida sale en la captura: `capturar-web.cjs` pulsa Escape; si cambia, ciérrala con un clic.
