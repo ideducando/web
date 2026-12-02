@@ -40,14 +40,15 @@ Se repasan antes de escribir el guion y otra vez con las muestras.
 - El nombre siempre es «IdEducando», con la I y la E en mayúscula. El lema es «Cada peque, una idea.». La web,
   ideducando.es (la voz la lee bien así).
 - Nada de precios: la web no vende todavía. Lo montado y lo de la tienda se piden escribiendo, sin cifras.
-- Lo que se monta o se vende nunca lleva pictogramas de ARASAAC (su licencia, CC BY-NC-SA, no admite el uso
-  comercial). En las escenas de montado, dibujos propios o RORESMO. Lo que lleva ARASAAC es siempre gratis.
+- Montado (José, 02/12/2026): se monta con los pictogramas que elija cada persona y se cobra el trabajo de
+  montarlo (imprimir, plastificar, encuadernar, poner anillas y velcro, enviar), como hace una copistería. Los
+  pictogramas de ARASAAC no se venden nunca. En los reels se dice «con los pictogramas de tu elección», sin nombrar
+  RORESMO ni ARASAAC, y en las escenas solo salen dibujos propios de la biblioteca. Lo gratuito sigue gratis.
+- RORESMO, nuestros pictogramas, es un trabajo en construcción: no sale en los reels hasta que José lo diga.
 - Si el reel enseña páginas o portadas con pictogramas de ARASAAC (capturas de la web o del material), el texto
-  del post lleva su crédito: «Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido
-  creados por Sergio Palao para ARASAAC (https://arasaac.org), que los distribuye bajo Licencia Creative Commons
-  BY-NC-SA.» Si en el mismo reel salen también dibujos de RORESMO, el crédito dice cuáles son de ARASAAC y cuáles
-  nuestros (ejemplo en la publicación del reel del montado, en Notion).
-- De RORESMO solo salen los bocetos que ya se han enseñado en público: hola, jugar, agua y ayudar.
+  del post lleva su crédito, porque su licencia (CC BY-NC-SA) lo exige: «Los símbolos pictográficos utilizados son
+  propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para ARASAAC (https://arasaac.org), que los
+  distribuye bajo Licencia Creative Commons BY-NC-SA.» Va solo en el texto del post, nunca en la voz ni en las escenas.
 - Sin fotos de peques ni nombres o caras del equipo: solo dibujos propios.
 - Cifras contadas el mismo día: `ls src/content/materiales | wc -l` antes de decir «más de 60 materiales».
 - Lo que cuesta dinero (un regalo en los pedidos, un envío pagado por IdEducando) se habla antes con Carlos
@@ -69,8 +70,7 @@ bash .claude/skills/reel-ideducando/herramientas/preparar.sh "$SCRATCHPAD/reel-n
 bash .claude/skills/reel-ideducando/herramientas/preparar.sh "$SCRATCHPAD/reel-nombre" lo-necesitas-montado
 ```
 
-Copia la plantilla, las herramientas, la música, las letras, el símbolo y el logo. Si el repositorio privado
-`material-de-pago` está al lado de la web, copia los cuatro bocetos públicos de RORESMO. La primera vez crea el
+Copia la plantilla, las herramientas, la música, las letras, el símbolo y el logo. La primera vez crea el
 Python para alinear la voz (`<scratchpad>/venv-reels`, con faster-whisper); tarda unos minutos.
 
 ### 2. Escribe el guion (`guion.py`)
@@ -104,8 +104,10 @@ Hace `datos.js` con tiempos estimados. Sirve para dibujar las escenas y enseñá
 4. Elige: `../venv-reels/bin/python alinear.py --comparar toma-1.mp3 toma-2.mp3`. Gana la de más letras casadas
    (el 02/12, 99,7 % frente a 98,4 %).
 
-Para cambiar una sola frase de un reel hecho, genera solo esa frase con la misma voz y sustitúyela en la locución
-con ffmpeg, cortando en los silencios: gasta muchos menos créditos.
+Para cambiar una sola frase de un reel hecho, genera solo esa frase con la misma voz y pégala en la toma vieja,
+cortando en los silencios de antes y de después, con sus mismas pausas e igualando el volumen. Así se hizo la v2 del
+montado: 91 créditos por toma de una frase de 5 s, frente a unos 900 de la locución entera. Después se alinea la
+locución nueva entera (paso 5).
 
 ### 5. Alinea
 
@@ -217,14 +219,16 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
 | --- | --- | --- |
 | «Presentación» | v1 y v2 (25/11), v3 (26/11, «Y si lo necesitas montado…»), con música v2 (02/12) | La agenda visual montada en una hora, paso a paso. 73 s. |
 | «Somos IdEducando» | v1 y v2 (25/11), v3 y v4 (26/11: montado y RORESMO), con música (26/11) | La web por dentro: catálogo, necesidades, Mi mochila, consejos, tienda. |
-| «¿Lo necesitas montado?» | v1 (02/12) | Gratis en la web o montado y enviado a casa, al cole o al centro. Ejemplo en `ejemplos/lo-necesitas-montado`. |
+| «¿Lo necesitas montado?» | v1 y v2 (02/12; v2: «con los pictogramas de tu elección») | Gratis en la web o montado y enviado a casa, al cole o al centro. Ejemplo en `ejemplos/lo-necesitas-montado`. |
 
 - 02/12: «no le has puesto ninguna música de fondo» → todos los reels llevan `musica-1.mp3`.
 - 02/12: «La canción suena muy bajo y al principio no se escucha nada» → los niveles de `mezclar.py`: unos 10 dB
   por debajo de la voz al hablar, 5 LU en las pausas, 1 s de música sola al empezar y 1,5 s al final. Se queda
   por encima de la pauta de 20 dB de las WCAG (criterio 1.4.7, del nivel AAA; la web pide el nivel AA).
 - 02/12: «el mismo formato… todo igual» → esta skill.
-- 26/11: lo montado se hace con pictogramas propios (RORESMO), nunca con ARASAAC.
+- 02/12 (v2 del montado): se monta «con los pictogramas de tu elección», sin nombrar RORESMO ni ARASAAC; el montaje
+  se cobra como trabajo, igual que en una copistería, y ARASAAC no se vende nunca. RORESMO pasa a ser un trabajo en
+  construcción. Sustituye a la idea del 26/11 de montar solo con RORESMO.
 - 02/12, envío: «envío rápido y seguro», sin nombrar empresa ni plazo hasta que se contrate un servicio.
 
 ## Si algo falla

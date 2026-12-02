@@ -84,6 +84,7 @@ const MAS = {
   escudo: `<svg viewBox="0 0 100 100"><path d="M50 8l36 14v26c0 22-15 38-36 46-21-8-36-24-36-46V22z" fill="${C.verde}" stroke="${C.marino}" stroke-width="5" stroke-linejoin="round"/><path d="M33 52l11 11 23-25" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   rayo: `<svg viewBox="0 0 100 100"><path d="M58 6L22 56h24l-8 38 40-52H54z" fill="${C.amarillo}" stroke="${C.marino}" stroke-width="5" stroke-linejoin="round"/></svg>`,
   sobre: `<svg viewBox="0 0 100 100"><rect x="10" y="24" width="80" height="56" rx="8" fill="#fff" stroke="${C.marino}" stroke-width="6"/><path d="M12 28l38 28 38-28" fill="none" stroke="${C.marino}" stroke-width="6" stroke-linejoin="round"/></svg>`,
+  picto: `<svg viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76" rx="16" fill="#fff" stroke="${C.marino}" stroke-width="6"/><circle cx="50" cy="40" r="12" fill="${C.amarillo}" stroke="${C.marino}" stroke-width="4"/><path d="M30 76c4-14 12-20 20-20s16 6 20 20" fill="${C.azul}" stroke="${C.marino}" stroke-width="4"/></svg>`,
   hoja: `<svg viewBox="0 0 100 100"><path d="M26 10h36l16 16v64H26z" fill="#fff" stroke="${C.marino}" stroke-width="6" stroke-linejoin="round"/><path d="M62 10v16h16" fill="none" stroke="${C.marino}" stroke-width="6" stroke-linejoin="round"/><path d="M36 46h30M36 58h30M36 70h20" stroke="${C.azul}" stroke-width="6" stroke-linecap="round"/></svg>`,
   destello: `<svg viewBox="0 0 100 100"><path d="M50 4Q56 44 96 50 56 56 50 96 44 56 4 50 44 44 50 4z" fill="${C.amarillo}" stroke="${C.marino}" stroke-width="4" stroke-linejoin="round"/></svg>`,
   // El icono «manos» del botón de la web (src/components/Icono.astro), igual que en la ficha.
@@ -251,8 +252,8 @@ function dibujo(padre, svg, ancho, alto = ancho) {
   return d;
 }
 // Tablero plastificado de 2 × 2 casillas con velcro (560 × 596 px; se encoge con pon(..., { s })).
-// piezas: [{ img: 'recursos/roresmo-hola.svg', texto: 'hola' }, …] o [{ svg: ICONOS.sol, texto: 'sol' }, …].
-// Lo que se monta o se vende nunca lleva pictogramas de ARASAAC: aquí van dibujos propios o de RORESMO.
+// piezas: [{ svg: ICONOS.sol, texto: 'sol' }, …] o imágenes: [{ img: 'recursos/dibujo.svg', texto: 'hola' }, …].
+// En los reels, dibujos propios de esta biblioteca: ni RORESMO ni ARASAAC (José, 02/12/2026).
 function tablero(padre, piezas = [{ svg: ICONOS.sol, texto: 'sol' }, { svg: ICONOS.pelota, texto: 'jugar' }, { svg: ICONOS.gota, texto: 'agua' }, { svg: ICONOS.manzana, texto: 'comer' }], titulo = 'Mi tablero') {
   const el = crea('div', 'tablero', padre);
   crea('h3', '', el, titulo);

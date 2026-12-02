@@ -16,10 +16,11 @@
 <script src="datos.js"></script>
 <script src="biblioteca.js"></script>
 <script>
-// Reel «¿Lo necesitas montado?» (José, 02/12/2026): 11 frases, 10 escenas, 53,7 s de voz.
+// Reel «¿Lo necesitas montado?» (José, 02/12/2026), v2: 11 frases, 10 escenas, unos 53,6 s de voz.
+// v2 (José, 02/12/2026): se monta «con los pictogramas de tu elección»; en el vídeo no salen ni RORESMO ni ARASAAC.
 // Capturas de la web que usa: inicio, ficha y formulario (capturar-web.cjs; ver SKILL.md).
-// Los cuatro bocetos de RORESMO que ya enseñó en público el carrusel de RORESMO (preparar.sh los copia del repositorio privado).
-const RORESMO = ['hola', 'jugar', 'agua', 'ayudar'].map((p) => ({ img: `recursos/roresmo-${p}.svg`, texto: p }));
+// El tablero montado lleva dibujos propios de la biblioteca: ni RORESMO ni ARASAAC.
+const PIEZAS = [{ svg: ICONOS.pelota, texto: 'jugar' }, { svg: ICONOS.gota, texto: 'agua' }, { svg: ICONOS.manzana, texto: 'comer' }, { svg: ICONOS.libro, texto: 'leer' }];
 
 // 1. Gancho: la agenda se llena y salen «apoyo» y «material»
 escena(0, F(1).f, (el) => {
@@ -87,25 +88,25 @@ escena(F(2).i - 0.25, F(2).f + 0.3, (el) => {
   };
 });
 
-// 4. ¿Lo necesitas montado? Te lo montamos, con nuestros propios pictogramas (RORESMO)
+// 4. ¿Lo necesitas montado? Te lo montamos, con los pictogramas de tu elección
 escena(F(3).i - 0.25, F(3).f + 0.3, (el) => {
   const boton = crea('div', 'boton-web', el, `${MAS.manos}<span>¿Lo necesitas montado?</span>`);
   Object.assign(boton.style, { fontSize: '50px', padding: '22px 40px' });
   boton.querySelector('svg').style.cssText = 'width:66px;height:66px';
-  const tab = tablero(el, RORESMO);
+  const tab = tablero(el, PIEZAS);
   const sello = crea('div', 'pastilla', el, `${SVG.check}<span>¡Montado!</span>`);
   Object.assign(sello.style, { background: 'var(--verde-t)', border: '5px solid var(--verde)', font: "900 44px/1 'Outfit', sans-serif" });
-  const ror = bloque(el, '<span>RORESMO</span><small>Nuestros propios pictogramas</small>', 'verde', '<img src="recursos/roresmo-hola.svg" alt="">');
+  const ror = bloque(el, '<span>Con los pictogramas de tu elección</span><small>Tú eliges y nosotros lo montamos</small>', 'verde', MAS.picto);
   ror.style.maxWidth = '700px';
-  const tMon = T(3, 'montado'), tMos = T(3, 'montamos'), tNos = T(3, 'nosotros'), tNue = T(3, 'nuestros'), tPic = T(3, 'pictogramas');
+  const tMon = T(3, 'montado'), tMos = T(3, 'montamos'), tNos = T(3, 'nosotros'), tPic = T(3, 'pictogramas');
   return (t) => {
     pon(boton, { x: 140, y: 0, ...sale(t, tMon - 0.15, 0.45), r: -1.5 });
     const st = aparece(t, tMos - 0.25, 0.5);
     pon(tab.el, { x: 260, y: 135, s: st * 0.95, o: st > 0 ? 1 : 0, r: mezcla(-8, -1.5, clamp(st)) });
-    tab.pictos.forEach((p, i) => pon(p, { ...sale(t, tNue - 0.15 + i * 0.16, 0.36), r: (1 - clamp(prog(t, tNue - 0.15 + i * 0.16, 0.36))) * 25 }));
+    tab.pictos.forEach((p, i) => pon(p, { ...sale(t, tPic - 0.2 + i * 0.16, 0.36), r: (1 - clamp(prog(t, tPic - 0.2 + i * 0.16, 0.36))) * 25 }));
     tab.brillo.style.transform = `translateX(${mezcla(-620, 620, prog(t, tPic + 0.2, 0.7))}px)`;
     pon(sello, { x: 655, y: 150, ...sale(t, tNos - 0.05, 0.4), r: 9 });
-    pon(ror, { x: 230, y: 745, ...sale(t, tPic - 0.1), r: -1 });
+    pon(ror, { x: 150, y: 745, ...sale(t, tPic + 0.15), r: -1 });
   };
 });
 
@@ -148,7 +149,7 @@ escena(F(4).i - 0.25, F(4).f + 0.3, (el) => {
 escena(F(5).i - 0.25, F(6).f + 0.3, (el) => {
   const BX = 300, BY = 430, BW = 480, BH = 456;
   const fondoCaja = dibujo(el, MAS.cajaFondo, BW, BH);
-  const tab = tablero(el, RORESMO);
+  const tab = tablero(el, PIEZAS);
   const frente = dibujo(el, MAS.cajaFrente, BW, BH);
   const sello = crea('div', 'pastilla', el, `${SVG.check}<span>Perfectamente montado</span>`);
   Object.assign(sello.style, { background: 'var(--verde-t)', border: '5px solid var(--verde)', fontSize: '40px' });

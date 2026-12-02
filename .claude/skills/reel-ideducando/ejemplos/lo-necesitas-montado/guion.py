@@ -1,5 +1,6 @@
 # Guion del reel «¿Lo necesitas montado?» (José, 02/12/2026). Mismo formato, voz y música que «Presentación»
-# y «Somos IdEducando». Cada frase se escribe como se ve en pantalla:
+# y «Somos IdEducando». v2 (José, 02/12/2026): «con los pictogramas de tu elección», sin nombrar RORESMO ni ARASAAC;
+# la frase nueva se generó sola y se pegó en la toma de la v1, en los silencios de antes y de después. Cada frase se escribe como se ve en pantalla:
 #   *palabras*          → palabra clave, con el subrayador amarillo
 #   {se ve|se dice}     → lo que sale escrito y lo que lee la voz, si no coinciden
 #   palabra |           → corta ahí el subtítulo (la barra no se ve ni se lee)
@@ -8,7 +9,7 @@ FRASES = [
     ('gancho',   '¿Tu peque necesita *apoyo* | y no sabes qué *material* usar?'),
     ('gratis',   'En *ideducando.es* tienes | más de *60 materiales gratis*, listos para imprimir.'),
     ('follon',   'Pero *plastificar*, *encuadernar*, poner *anillas* y *velcro*… lleva su tiempo.'),
-    ('montado',  '¿Lo necesitas *montado*? *Te lo montamos* nosotros, con nuestros propios *pictogramas*.'),
+    ('montado',  '¿Lo necesitas *montado*? *Te lo montamos* nosotros, con los *pictogramas de tu elección*.'),
     ('envio',    'Y te lo mandamos | a tu *casa*, al *cole* o a tu *centro*, con un *envío rápido y seguro*, para que llegue *cuanto antes*.'),
     ('carino',   'Llega *perfectamente montado* | y hecho con mucho *cariño*.'),
     ('carino',   'Con sus *instrucciones de uso*, y un *pequeño detalle* | por confiar en nosotros.'),
@@ -23,7 +24,7 @@ LOCUCION = (
     '[warmly] ¿Tu peque necesita apoyo y no sabes qué material usar? [pause] '
     'En ideducando.es tienes más de 60 materiales gratis, listos para imprimir. [short pause] '
     'Pero plastificar, encuadernar, poner anillas y velcro… lleva su tiempo. [pause] '
-    '[happy] ¿Lo necesitas montado? Te lo montamos nosotros, con nuestros propios pictogramas. [short pause] '
+    '[happy] ¿Lo necesitas montado? Te lo montamos nosotros, con los pictogramas de tu elección. [short pause] '
     '[warmly] Y te lo mandamos a tu casa, al cole o a tu centro, con un envío rápido y seguro, para que llegue cuanto antes. [short pause] '
     'Llega perfectamente montado y hecho con mucho cariño. Con sus instrucciones de uso, y un pequeño detalle por confiar en nosotros. [pause] '
     'Queremos facilitarte la vida: nosotros lo montamos y tú lo disfrutas con tu peque. [short pause] '
