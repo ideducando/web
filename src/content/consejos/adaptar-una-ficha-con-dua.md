@@ -28,4 +28,4 @@ Una ficha «fácil» hecha solo para un alumno es una adaptación individual, y 
 ## Para seguir
 
 - Las pautas completas, en inglés: [udlguidelines.cast.org](https://udlguidelines.cast.org).
-- Todas nuestras fichas llevan un apartado de ideas para adaptarlas. Puedes verlo, por ejemplo, en las [misiones de invierno](/material-gratuito/misiones-invierno/).
+- Todas nuestras fichas llevan un apartado de ideas para adaptarlas. Puedes verlo, por ejemplo, en las [pausas activas](/material-gratuito/pausas-activas-de-pie-y-sentados/).
