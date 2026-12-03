@@ -7,11 +7,14 @@ import Icono from '../../components/Icono.astro';
 import datos from '../../data/programacion.json';
 import { fecha } from '../../lib/formatos';
 import { ruta } from '../../lib/rutas';
+import { estaBloqueado } from '../../lib/bloqueados';
 
 type Item = { id: string; texto: string; detalle?: string; ref?: string; puntos?: number; cero?: boolean };
 type Grupo = { id: string; titulo: string; nota?: string; para: string[]; items: Item[]; ref?: string };
 
 const grupos = datos.grupos as Grupo[];
+// La versión en PDF solo se enlaza si el equipo ya la ha revisado (src/data/bloqueados.json).
+const pdfVisible = !estaBloqueado('checklist-programacion-murcia');
 const total = (g: Grupo) => g.items.reduce((s, i) => s + (i.puntos ?? 0), 0);
 const coma = (n: number) => n.toLocaleString('es-ES', { maximumFractionDigits: 2 });
 const etiquetaPara = (para: string[]) =>
@@ -100,10 +103,14 @@ const etiquetaPara = (para: string[]) =>
         <button type="button" class="boton boton--secundario" data-borrar data-solo-js hidden>
           Borrar mis marcas
         </button>
-        <a class="boton boton--descarga" href={ruta('/material-gratuito/checklist-programacion-murcia/')}>
-          <Icono nombre="descarga" />
-          Versión en PDF
-        </a>
+        {
+          pdfVisible && (
+            <a class="boton boton--descarga" href={ruta('/material-gratuito/checklist-programacion-murcia/')}>
+              <Icono nombre="descarga" />
+              Versión en PDF
+            </a>
+          )
+        }
       </div>
     </form>
 
