@@ -37,8 +37,8 @@ incluye:
   - "Plan de las 12 unidades didácticas o de actuación"
   - "Hoja de méritos por apartados del baremo, y revisión trimestral"
   - "Cada regla con su artículo y su página del Boletín Oficial de la Región de Murcia (BORM)"
-gratis: "Mientras tanto, la guía de la oposición y el kit para el examen son gratis, en Material gratuito."
-relacionado: kit-examen-oposiciones-murcia
+gratis: "Mientras tanto, la guía de la oposición es gratis, en Material gratuito."
+relacionado: guia-oposiciones-murcia-pt-infantil
 orden: 50
 fecha: 2026-11-04
 borrador: false

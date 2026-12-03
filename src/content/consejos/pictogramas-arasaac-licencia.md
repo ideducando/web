@@ -39,4 +39,3 @@ Si un material lleva pictogramas de ARASAAC, no se puede vender, aunque el resto
 - **Tamaño suficiente**: en una agenda de pared, al menos 5 por 5 centímetros.
 - El buscador de ARASAAC permite elegir **color o blanco y negro**, con o sin texto debajo. Con el texto, el pictograma también ayuda a leer.
 
-Nuestra [agenda visual](/material-gratuito/agenda-visual-semanal/) va en blanco precisamente para que pongas los pictogramas que tu alumnado ya conoce.

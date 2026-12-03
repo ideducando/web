@@ -47,4 +47,4 @@ Es para familias, tutoras y tutores, y docentes de Pedagogía Terapéutica (PT) 
 
 Cambian las dos fiestas locales (25 de septiembre y 7 de enero) y los tres días no lectivos de Cartagena (24 de septiembre, 8 de enero y 8 de febrero). Táchalos y escribe los de tu municipio: están en el anexo V del calendario escolar del BORM.
 
-Si prefieres una hoja para cada semana, mira el [calendario por semanas](/material-gratuito/calendario-semanal-cole-2026-2027/). Para organizar los apoyos de cada peque están la [semana de apoyos](/material-gratuito/semana-de-apoyos-2026-2027/) y la [semana del aula](/material-gratuito/semana-del-aula-2026-2027/).
+Si prefieres una hoja para cada semana, con huecos grandes y tarjetas, mira la [semana del aula](/material-gratuito/semana-del-aula-2026-2027/).

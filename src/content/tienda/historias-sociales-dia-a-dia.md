@@ -33,7 +33,7 @@ incluye:
   - "Plantilla para escribir una historia nueva"
   - "Fuentes de lo que dice la guía"
 gratis: "Mientras tanto, tienes gratis historias sociales con pictogramas en Material gratuito."
-relacionado: historias-sociales-cole-y-casa
+relacionado: dias-distintos-historias-sociales
 orden: 20
 fecha: 2026-11-04
 actualizado: 2026-11-24

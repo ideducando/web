@@ -13,6 +13,7 @@ import sitio from '../../data/sitio.json';
 import { ESTADOS_TIENDA, PUBLICOS, TIPOS_TIENDA } from '../../data/taxonomias';
 import { fecha, fechaISO } from '../../lib/formatos';
 import { enlaceContacto, fotosDe, productosOrdenados, type Producto } from '../../lib/tienda';
+import { estaBloqueado } from '../../lib/bloqueados';
 import { productoSeMonta } from '../../lib/montado';
 import { ruta } from '../../lib/rutas';
 
@@ -50,7 +51,11 @@ const filasTabla: { etiqueta: string; texto: string; enlace?: string }[] = !t
         {
           etiqueta: 'Cómo montarlo',
           texto: t.montaje ?? '',
-          enlace: t.montaje_material ? ruta(`/material-gratuito/${t.montaje_material}/#como-montarlo`) : undefined,
+          // El material bloqueado hasta que se revise (03/12/2026) no se enlaza.
+          enlace:
+            t.montaje_material && !estaBloqueado(t.montaje_material)
+              ? ruta(`/material-gratuito/${t.montaje_material}/#como-montarlo`)
+              : undefined,
         },
       ]
     : [
@@ -69,12 +74,17 @@ const notaGaleria =
       } hasta que salga a la venta.`
     : '';
 
-const relacionado = d.relacionado
+const materialRelacionado = d.relacionado
   ? (await getCollection('materiales')).find((m) => m.id === d.relacionado && !m.data.borrador)
   : undefined;
-if (d.relacionado && !relacionado) {
+if (d.relacionado && !materialRelacionado) {
   throw new Error(`La ficha de la tienda «${producto.id}» enlaza con un material que no existe: ${d.relacionado}`);
 }
+// Si el material relacionado está bloqueado hasta que se revise (03/12/2026), la ficha no lo nombra:
+// ni su tarjeta, ni la frase de «gratis», que habla de él. Cuando vuelva a la web, vuelven solos.
+const relacionadoBloqueado = Boolean(d.relacionado && estaBloqueado(d.relacionado));
+const relacionado = relacionadoBloqueado ? undefined : materialRelacionado;
+const gratis = relacionadoBloqueado ? undefined : d.gratis;
 
 // «Docentes y familias», «Docentes, familias y opositoras».
 const nombres = d.para.map((p, i) => (i === 0 ? PUBLICOS[p].nombre : PUBLICOS[p].nombre.toLowerCase()));
@@ -134,11 +144,11 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
           </p>
 
           {
-            d.gratis && (
+            gratis && (
               <p class="ficha__gratis">
                 <Icono nombre="corazon" />
                 <span>
-                  {d.gratis}{' '}
+                  {gratis}{' '}
                   {relacionado ? (
                     <a href={ruta(`/material-gratuito/${relacionado.id}/`)}>Ver «{relacionado.data.titulo.split(/:\s/)[0]}»</a>
                   ) : (

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
+import { rehypeSinEnlacesBloqueados } from './src/lib/enlaces-bloqueados.mjs';
 
 // Dirección pública de la web. Se publica en Netlify, en la raíz (decisión de José, 15/10/2026).
 // Al construir, Netlify da la dirección: URL es la principal (www.ideducando.es desde el
@@ -18,7 +19,8 @@ export default defineConfig({
   integrations: [sitemap({ filter: (pagina) => !pagina.includes('/boletin/') })],
   markdown: {
     // smartypants desactivado: no convierte guiones en rayas ni cambia las comillas.
-    processor: unified({ smartypants: false }),
+    // Los enlaces del texto a material bloqueado hasta que se revise se quedan en texto (03/12/2026).
+    processor: unified({ smartypants: false, rehypePlugins: [rehypeSinEnlacesBloqueados] }),
   },
   build: {
     format: 'directory',

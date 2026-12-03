@@ -1,15 +1,17 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { estaBloqueado } from './bloqueados';
 import { existeArchivo } from './formatos';
 import type { Dimension } from '../data/taxonomias';
 
 export type Material = CollectionEntry<'materiales'>;
 
 /**
- * Todos los materiales en el orden del escaparate:
+ * Todos los materiales que salen en la web, en el orden del escaparate:
  * primero los destacados, luego los que ya se pueden descargar y después los más nuevos.
+ * El material bloqueado hasta que el equipo lo revise no sale (src/lib/bloqueados.ts).
  */
 export async function materialesOrdenados(): Promise<Material[]> {
-  const todos = await getCollection('materiales');
+  const todos = await getCollection('materiales', (m) => !estaBloqueado(m.id));
   return todos.sort((a, b) => {
     if (a.data.destacado !== b.data.destacado) return a.data.destacado ? -1 : 1;
     const da = existeArchivo(a.data.archivo);
