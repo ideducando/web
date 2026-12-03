@@ -3,13 +3,17 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Foto } from '../components/Galeria.astro';
 import sitio from '../data/sitio.json';
+import { productoBloqueado } from './bloqueados';
 import { ruta } from './rutas';
 
 export type Producto = CollectionEntry<'tienda'>;
 
-/** Los productos en el orden de la tienda (campo «orden», de menor a mayor). Sin los borradores. */
+/**
+ * Los productos en el orden de la tienda (campo «orden», de menor a mayor). Sin los borradores ni los
+ * productos del grupo «tienda» de src/data/bloqueados.json (src/lib/bloqueados.ts).
+ */
 export async function productosOrdenados(): Promise<Producto[]> {
-  const todos = await getCollection('tienda', (p) => !p.data.borrador);
+  const todos = await getCollection('tienda', (p) => !p.data.borrador && !productoBloqueado(p.id));
   return todos.sort((a, b) => a.data.orden - b.data.orden || a.data.titulo.localeCompare(b.data.titulo, 'es'));
 }
 

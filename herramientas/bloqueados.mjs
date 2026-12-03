@@ -8,6 +8,9 @@
 //      Es temporal (302) porque el material volverá a la web cuando se revise.
 //   3. Si una categoría del catálogo (una etapa, una necesidad o un tipo) se queda sin material visible,
 //      Astro no le hace página: su dirección lleva a la lista de esa dimensión (/material-gratuito/tipo/…).
+//   4. Los productos del grupo «tienda» (los cuentos, hasta que tengan sus ilustraciones definitivas; José,
+//      03/12/2026) no tienen ficha: se borran su portada y las fotos de su galería, y su dirección lleva a
+//      la tienda (302).
 // Solo usa lo que trae Node, para que funcione igual en Netlify que en un ordenador.
 
 import { appendFileSync, existsSync, readFileSync, rmSync } from 'node:fs';
@@ -72,8 +75,30 @@ for (const categoria of [...categorias].sort()) {
   reglas.push(`/material-gratuito/${categoria}/  /material-gratuito/${categoria.split('/')[0]}/  302!`);
 }
 
+// Productos de la tienda que no salen. Su carpeta de dist/tienda/ solo tiene su portada y las fotos de la galería.
+const productos = datos.tienda ?? [];
+for (const id of productos) {
+  if (!existsSync(join(raiz, 'src', 'content', 'tienda', `${id}.md`))) {
+    console.error(`src/data/bloqueados.json nombra un producto de la tienda que no existe: ${id}`);
+    process.exit(1);
+  }
+  const carpeta = join(dist, 'tienda', id);
+  if (existsSync(join(carpeta, 'index.html'))) {
+    console.error(`El producto «${id}» no debería salir y tiene ficha en dist/: revisa src/lib/tienda.ts.`);
+    process.exit(1);
+  }
+  if (existsSync(carpeta)) {
+    rmSync(carpeta, { recursive: true, force: true });
+    borrados++;
+  }
+  reglas.push(`/tienda/${id}/  /tienda/  302!`);
+}
+
 appendFileSync(
   join(dist, '_redirects'),
   `# Material bloqueado hasta que se revise (src/data/bloqueados.json, ${datos.actualizado})\n${reglas.join('\n')}\n`,
 );
-console.log(`Material bloqueado: ${ids.length} materiales, ${borrados} archivos quitados de dist/ y ${reglas.length} redirecciones.`);
+console.log(
+  `Material bloqueado: ${ids.length} materiales y ${productos.length} productos de la tienda, ` +
+    `${borrados} archivos o carpetas quitados de dist/ y ${reglas.length} redirecciones.`,
+);
