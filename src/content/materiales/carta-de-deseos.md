@@ -7,11 +7,11 @@ etapas: [infantil, primaria]
 necesidades: [toda-la-clase, tea, tdl, discapacidad-intelectual, discapacidad-motora, incorporacion-tardia]
 edades: "De 3 a 10 años"
 formato: "PDF imprimible (A4)"
-paginas: 18
+paginas: 17
 archivo: /descargas/carta-de-deseos.pdf
 portada: /portadas/carta-de-deseos.webp
 portada_alt: "Portada del material: el título «Carta de deseos» sobre fondo crema, con una carta en la que hay pegados tres pictogramas, abrazos, ir al parque y aprender a nadar, y un sobre con un sello de corazón"
-vistas: [1, 4, 5, 7, 10, 13]
+vistas: [1, 3, 4, 6, 9, 12]
 tiempo: "30 minutos para imprimir y recortar los pictogramas"
 necesitas:
   - "25 folios A4 de 80 g para las cartas de una clase de 25"
@@ -22,9 +22,9 @@ necesitas:
   - "Ceras o rotuladores de colores"
   - "Impresora, mejor a color"
 imprimir:
-  - "Una carta por peque, en folio: elige el nivel y la versión (páginas 4 a 12)."
-  - "Los pictogramas (páginas 13 a 15), a color y al 100 % («Tamaño real»): un juego para cada peque que vaya a pegarlos y otro para cada mesa."
-  - "La nota para las familias (página 17), una por casa. La guía y las fuentes, en pantalla."
+  - "Una carta por peque, en folio: elige el nivel y la versión (páginas 3 a 11)."
+  - "Los pictogramas (páginas 12 a 14), a color y al 100 % («Tamaño real»): un juego para cada peque que vaya a pegarlos y otro para cada mesa."
+  - "La nota para las familias (página 16), una por casa. La guía y las fuentes, en pantalla."
 pasos:
   - "Manda antes la nota a las familias para saber qué versión prefiere cada una."
   - "Elige con cada peque el nivel de su carta: con pictogramas, con frases para completar o con sus palabras."
@@ -37,6 +37,7 @@ cuidados:
   - "Tijeras de punta redonda y con un adulto cerca."
   - "La carta es de cada peque: se la lleva a casa y no se publica en redes."
   - "Guarda en su sobre los pictogramas que sobren para el año que viene."
+montaje_pdf: false
 fuentes:
   - "Instrumento de Ratificación de la Convención sobre los Derechos del Niño, adoptada por la Asamblea General de las Naciones Unidas el 20 de noviembre de 1989. Boletín Oficial del Estado (BOE) núm. 313, de 31 de diciembre de 1990, artículos 13 y 14"
   - "Instrumento de Ratificación de la Convención sobre los derechos de las personas con discapacidad, hecho en Nueva York el 13 de diciembre de 2006. BOE núm. 96, de 21 de abril de 2008, artículos 2, 7 y 21"
@@ -46,6 +47,7 @@ fuentes:
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-11-08
+actualizado: 2026-12-03
 destacado: false
 borrador: false
 ---
@@ -58,10 +60,10 @@ La Convención sobre los Derechos del Niño reconoce el derecho de los niños y 
 
 ## Qué incluye
 
-1. **Cómo montarlo** (página 2) y **de un vistazo** (página 3): las tres formas de decir lo que deseo y en qué página está cada plantilla.
-2. **Nueve plantillas** (páginas 4 a 12): tres niveles en tres versiones, «Mi carta de deseos», para los Reyes Magos y para Papá Noel.
-3. **44 deseos en pictogramas para recortar** (páginas 13 a 15), en cinco grupos, y cuatro casillas en blanco para dibujar otro.
-4. **Guía para el docente** (página 16), **nota para las familias** (página 17) y **fuentes** (página 18).
+1. **De un vistazo** (página 2): las tres formas de decir lo que deseo y en qué página está cada plantilla.
+2. **Nueve plantillas** (páginas 3 a 11): tres niveles en tres versiones, «Mi carta de deseos», para los Reyes Magos y para Papá Noel.
+3. **44 deseos en pictogramas para recortar** (páginas 12 a 14), en cinco grupos, y cuatro casillas en blanco para dibujar otro.
+4. **Guía para el docente** (página 15), **nota para las familias** (página 16) y **fuentes** (página 17).
 
 ## Tres niveles, la misma carta
 
@@ -77,7 +79,7 @@ Los pictogramas empiezan por los deseos que no se compran: con quién quiero jug
 
 ## Cómo usarla
 
-1. Manda antes la nota para las familias (página 17): cada casa marca qué versión prefiere.
+1. Manda antes la nota para las familias (página 16): cada casa marca qué versión prefiere.
 2. Elige con cada peque el nivel y prepara los pictogramas en sobres.
 3. Habla y señala a la vez: «¿Con quién quieres jugar?», mientras señalas los pictogramas. Ofrece pocas opciones a la vez y espera sin prisa.
 4. Acepta cualquier forma de elegir: señalar con el dedo, mirar, tocar o decir. Si lo dicta, escribe tú sus palabras debajo, sin cambiarlas.

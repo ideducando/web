@@ -133,7 +133,8 @@ async function vistasGratis() {
       continue;
     }
     const total = paginasPdf(pdf);
-    const seMonta = Array.isArray(ficha.pasos) && ficha.pasos.length > 0;
+    // La hoja «Cómo montarlo» (página 2) no sale en la galería. Con montaje_pdf: false, el PDF no la lleva.
+    const seMonta = Array.isArray(ficha.pasos) && ficha.pasos.length > 0 && ficha.montaje_pdf !== false;
     const pedidas = Array.isArray(ficha.vistas) && ficha.vistas.length ? ficha.vistas : null;
     const paginas = (pedidas ?? [...Array(total).keys()].map((i) => i + 1).filter((p) => !(seMonta && p === 2)))
       .filter((p) => p >= 1 && p <= total)

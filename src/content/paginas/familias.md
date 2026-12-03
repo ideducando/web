@@ -1,8 +1,8 @@
 ---
 titulo: "Para familias"
 entradilla: "Material para trabajar en casa con tu hijo o tu hija, sobre todo si tiene alguna necesidad específica de apoyo. Es el mismo que usan las seños en clase."
-descripcion: "Material gratuito de PT e Infantil para usar en casa: agendas visuales, tableros de comunicación, historias sociales y juegos, con su hoja para montarlo."
-actualizado: 2026-11-05
+descripcion: "Material gratuito de PT e Infantil para usar en casa, como el calendario del cole o las pausas activas, con su hoja para montarlo."
+actualizado: 2026-12-03
 borrador: false
 ---
 
@@ -22,23 +22,14 @@ Si no hay diagnóstico, no pasa nada. El material marcado como [Toda la clase (D
 
 ## Lo que mejor funciona en casa
 
-- **[Agenda visual](/material-gratuito/agenda-visual-semanal/).** Para anticipar el día: qué toca por la mañana, qué viene después de la merienda o cómo será la visita al médico.
-- **[Comunicación en el bolsillo](/material-gratuito/tablero-comunicacion-basico/).** Un tablero y un llavero con tarjetas para pedir, elegir y contar cómo se siente, también en casa.
-- **[Días distintos](/material-gratuito/dias-distintos-historias-sociales/).** Historias con pictogramas para preparar una excursión, una fiesta o un cambio de horario antes de que lleguen.
-- **[En el cole y en casa](/material-gratuito/historias-sociales-cole-y-casa/).** Ocho historias cortas para leer justo antes de un momento que cuesta, como ir al médico o lavarse las manos. Trae una plantilla para escribir la vuestra, con su nombre y sus fotos.
-- **[Con calma y con palabras](/material-gratuito/historias-sociales-calma-y-palabras/).** Cuatro historias para cuando hay ganas de morder o un enfado muy fuerte, y para celebrar cuando comparte o dice lo que le pasa. Explica también qué hacer en el momento.
-- **[Paso a paso](/material-gratuito/secuencias-rutinas-paso-a-paso/).** Tiras con pictogramas para lavarse las manos o ir al baño paso a paso. Cada hoja trae dos tiras iguales: una para el cole y otra para casa.
-- **[Mi primer día en el cole nuevo](/material-gratuito/cuento-lectura-facil-cole-nuevo/).** Un cuento para leer juntos antes de cambiar de cole, con hueco para pegar fotos del cole de verdad.
-- **[Rincón de la calma](/material-gratuito/rincon-de-la-calma/).** Un termómetro de emociones y tarjetas con ideas para calmarse, con una nota para las familias.
-- **[Mi tarjeta de ida y vuelta](/material-gratuito/tarjeta-cole-casa-tdah/).** Una tarjeta diaria para el TDAH que va del cole a casa y vuelve: así el cole y la familia se cuentan cada día cómo ha ido.
-- **[El tren de las sílabas](/material-gratuito/tren-de-las-silabas/).** Juegos cortos para oír las sílabas y los sonidos de las palabras, con una nota para las familias.
-- **[Pausas activas](/material-gratuito/pausas-activas-de-pie-y-sentados/).** Cartas de 1 a 3 minutos para moverse entre tarea y tarea, de pie o sentados.
-- **[Estaciones de matemáticas de otoño](/material-gratuito/estaciones-matematicas-otono/).** Para contar, emparejar y ordenar lo que recogéis en un paseo, con una nota para las familias y una versión con fichas, sin piezas pequeñas.
-- **[¡Hola!](/material-gratuito/kit-bienvenida-alumnado-recien-llegado/).** Si acabáis de llegar a España, tarjetas con pictogramas en seis lenguas y una carta para la familia.
+- **[Calendario del cole por meses](/material-gratuito/calendario-cole-2026-2027/).** Un mes en cada hoja, de septiembre a junio, para ver qué días hay cole y cuáles no. La tarde queda libre para lo de cada casa.
+- **[Semana en el aula](/material-gratuito/semana-del-aula-2026-2027/).** Una hoja para cada semana de cole, con huecos grandes y tarjetas para ver de un vistazo sus apoyos, dentro y fuera del cole: Pedagogía Terapéutica (PT), Audición y Lenguaje (AL), logopedia o la asociación.
+- **[Pausas activas](/material-gratuito/pausas-activas-de-pie-y-sentados/).** Cartas de 1 a 3 minutos para moverse entre tarea y tarea, de pie o sentados. Trae una nota con tres pausas para los deberes.
+- **[Carta de deseos](/material-gratuito/carta-de-deseos/).** Para que diga qué desea escribiendo, dibujando o pegando pictogramas, también si usa un sistema de comunicación.
 
 ## Montarlo en casa
 
-Cada material que hay que montar trae su hoja de «Cómo montarlo», en la ficha de la web y en la página 2 del PDF: qué imprimir, qué comprar con la medida y la cantidad exactas, los pasos y cómo cuidarlo para que dure.
+Cada material que hay que montar trae «Cómo montarlo» en su ficha de la web, y muchos también en la página 2 del PDF: qué imprimir, qué comprar con la medida y la cantidad exactas, los pasos y cómo cuidarlo para que dure.
 
 Casi todo se monta con lo mismo:
 
@@ -54,7 +45,6 @@ Casi todo se monta con lo mismo:
 - **Habla antes con su tutora o su tutor y con su seño de PT.** Cuéntales qué quieres usar en casa: te dirán qué trabajan en clase y cómo.
 - **Usad el mismo código.** Si en el cole usan unos pictogramas, una agenda o unos colores, usad los mismos en casa. Así no tiene que aprender dos maneras de decir lo mismo.
 - **Empezad por una sola cosa,** como la agenda del día o el tablero, y añadid la siguiente cuando ya sea parte del día.
-- **Si hay TDAH,** la [tarjeta de ida y vuelta](/material-gratuito/tarjeta-cole-casa-tdah/) está hecha para que el cole y la casa trabajen juntos.
 
 ## Dónde pedir ayuda
 

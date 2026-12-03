@@ -13,7 +13,7 @@ tabla:
   medidas: "Hojas A4 (29,7 × 21 cm) y círculos de velcro de 1,5 y 2 cm"
   piezas: "3 hojas impresas, 2 cartulinas para tus pictogramas, 5 fundas de plastificar, 78 círculos de velcro (74 de 1,5 cm, mitad rugosos y mitad suaves, y 4 de 2 cm) y la hoja de montaje"
   materiales: "Cartulina blanca de 160 g impresa a color, fundas de plastificar de 125 micras y velcro adhesivo"
-  montaje: "Con la hoja de montaje del kit, la misma de la agenda gratuita."
+  montaje: "Con la hoja de montaje que va dentro del kit."
   montaje_material: agenda-visual-semanal
 estado: en-estudio
 portada: /tienda/kit-agenda-visual/portada.webp

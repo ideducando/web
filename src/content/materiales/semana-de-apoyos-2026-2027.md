@@ -77,4 +77,4 @@ Las tarjetas miden lo mismo que las pequeñas de la [agenda visual con pictogram
 
 Cambian las dos fiestas locales (25 de septiembre y 7 de enero) y los tres días no lectivos de Cartagena (24 de septiembre, 8 de enero y 8 de febrero). Táchalos y escribe los de tu municipio: están en el anexo V del calendario escolar del BORM.
 
-Si buscas huecos más grandes para la pared del aula, mira la [semana del aula](/material-gratuito/semana-del-aula-2026-2027/).
+Si buscas huecos más grandes para la pared del aula, mira la [semana en el aula](/material-gratuito/semana-del-aula-2026-2027/).

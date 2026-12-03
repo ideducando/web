@@ -5,7 +5,9 @@
 // la web no hace publicidad a nadie, así que no salen apps ni materiales de otros (José, 25/11/2026).
 // «A quién acudir en Murcia», solo con servicios públicos, va en PuertaRecursos. Los datos están en
 // src/data/puertas-necesidad.json y los revisan Lilia y Marta. Si un paso o la ruta nombran un material
-// que no existe, la web no se construye.
+// que no existe, la web no se construye. Si es un material bloqueado hasta que se revise
+// (src/lib/bloqueados.ts, 03/12/2026), no se enlaza: el paso se queda con su texto y la ruta sigue sin él.
+import { estaBloqueado } from '../lib/bloqueados';
 import type { Material } from '../lib/materiales';
 import { ruta } from '../lib/rutas';
 
@@ -46,6 +48,8 @@ const titulo = (id: string) => {
   if (!m) throw new Error(`Puerta de necesidad: no existe el material «${id}» (src/data/puertas-necesidad.json).`);
   return m.data.titulo;
 };
+// ¿Se enlaza? El bloqueado no; el que no existe para la construcción de la web, como antes.
+const seEnlaza = (id: string) => !estaBloqueado(id) && Boolean(titulo(id));
 // Cerradas, las barras dicen solo «Soy familia» o «Soy seño», para que ocupen una línea en el móvil.
 // La frase entera («Soy familia: mi peque tiene TEA») sale dentro, sin repetir el principio.
 const frase = (titulo: string, quien: string) => {
@@ -55,8 +59,13 @@ const frase = (titulo: string, quien: string) => {
 const entradas = [
   { clase: 'familia', corto: 'Soy familia', ayuda: 'Por dónde empezar en casa', ...puerta.familia },
   { clase: 'seno', corto: 'Soy seño', ayuda: 'Por dónde empezar en clase', ...puerta.seno },
-].map((e) => ({ ...e, frase: frase(e.titulo, e.corto) }));
-const pasosRuta = puerta.ruta.length === 1 ? '1 material' : `${puerta.ruta.length} materiales`;
+].map((e) => ({
+  ...e,
+  frase: frase(e.titulo, e.corto),
+  pasos: e.pasos.map((p) => ({ ...p, material: p.material && seEnlaza(p.material) ? p.material : undefined })),
+}));
+const rutaVisible = puerta.ruta.filter(seEnlaza);
+const pasosRuta = rutaVisible.length === 1 ? '1 material' : `${rutaVisible.length} materiales`;
 ---
 
 <div class="puerta" data-pagefind-ignore>
@@ -87,25 +96,29 @@ const pasosRuta = puerta.ruta.length === 1 ? '1 material' : `${puerta.ruta.lengt
       </details>
     ))
   }
-  <details class="panel panel--ruta">
-    <summary>
-      <span class="panel__texto">
-        <span class="panel__titulo">Una ruta de {pasosRuta}</span>
-        <span class="panel__ayuda">En el orden recomendado para empezar</span>
-      </span>
-      <span class="panel__signo" aria-hidden="true" />
-    </summary>
-    <ol class="panel__lista">
-      {
-        puerta.ruta.map((id) => (
-          <li>
-            <a href={ruta(`/material-gratuito/${id}/`)}>{titulo(id)}</a>
-          </li>
-        ))
-      }
-    </ol>
-    {puerta.pocos && <p class="panel__pocos">{puerta.pocos}</p>}
-  </details>
+  {
+    rutaVisible.length > 0 && (
+      <details class="panel panel--ruta">
+        <summary>
+          <span class="panel__texto">
+            <span class="panel__titulo">Una ruta de {pasosRuta}</span>
+            <span class="panel__ayuda">En el orden recomendado para empezar</span>
+          </span>
+          <span class="panel__signo" aria-hidden="true" />
+        </summary>
+        <ol class="panel__lista">
+          {
+            rutaVisible.map((id) => (
+              <li>
+                <a href={ruta(`/material-gratuito/${id}/`)}>{titulo(id)}</a>
+              </li>
+            ))
+          }
+        </ol>
+        {puerta.pocos && <p class="panel__pocos">{puerta.pocos}</p>}
+      </details>
+    )
+  }
 </div>
 
 <style>

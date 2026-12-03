@@ -185,6 +185,11 @@ content:
         label: Para que dure y sea seguro
         type: string
         list: true
+      - name: montaje_pdf
+        label: Hoja «Cómo montarlo» en el PDF
+        type: boolean
+        default: true
+        description: "Si lo desmarcas, el PDF va sin la hoja «Cómo montarlo» y la ficha de la web la sigue enseñando. Hay que volver a generar el PDF."
       - name: fuentes
         label: Fuentes
         type: string

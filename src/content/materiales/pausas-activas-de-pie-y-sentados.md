@@ -7,7 +7,7 @@ etapas: [infantil, primaria]
 necesidades: [toda-la-clase, tdah, discapacidad-motora, conducta, tea]
 edades: "De 3 a 12 años"
 formato: "PDF imprimible (A4; el cartel se puede ampliar a A3)"
-paginas: 16
+paginas: 14
 archivo: /descargas/pausas-activas-de-pie-y-sentados.pdf
 portada: /portadas/pausas-activas-de-pie-y-sentados.webp
 portada_alt: "Portada del material: cuatro niños y niñas hacen la misma pausa con los brazos en alto, dos de pie, uno en una silla y otro en silla de ruedas, junto a un dado de pausas"
@@ -23,13 +23,13 @@ necesitas:
   - "Cinta de doble cara o masilla adhesiva, para colgar el cartel"
   - "Impresora, mejor a color: cada tipo de pausa tiene su color"
 imprimir:
-  - "Páginas 3 a 11 (cartel, 24 cartas, 4 cartas en blanco y dado): en cartulina, a color."
-  - "Página 12 (ruleta): en folio, a color."
+  - "Páginas 2 a 10 (cartel, 24 cartas, 4 cartas en blanco y dado): en cartulina, a color."
+  - "Página 11 (ruleta): en folio, a color."
   - "Imprime al 100 % («Tamaño real»), sin «Ajustar a la página», para que cada carta mida 86 × 116 mm y el dado, 4,6 cm de lado."
-  - "Las páginas 13 a 16 (guía y nota para las familias) se pueden leer en pantalla. Imprime la 16 si vas a mandarla a casa."
-  - "Para la pared, en grande: el cartel (página 3) en A3, a color, con una funda A3."
+  - "Las páginas 12 a 14 (guía y nota para las familias) se pueden leer en pantalla. Imprime la 14 si vas a mandarla a casa."
+  - "Para la pared, en grande: el cartel (página 2) en A3, a color, con una funda A3."
 pasos:
-  - "Imprime las páginas 3 a 11 en cartulina y la 12 en folio, todo a color."
+  - "Imprime las páginas 2 a 10 en cartulina y la 11 en folio, todo a color."
   - "Recorta por la línea de puntos las 24 cartas y las 4 cartas en blanco."
   - "Plastifica el cartel en su funda. En otras 6 fundas, coloca 4 cartas en cada una, separadas 5 mm entre sí, y plastifícalas. Guarda la última funda para las cartas en blanco, cuando la clase las rellene."
   - "Recorta las cartas dejando 2 o 3 mm de plástico alrededor y redondea las esquinas con la tijera."
@@ -43,6 +43,7 @@ cuidados:
   - "El clip es una pieza pequeña: guárdalo lejos de quien todavía se lleva cosas a la boca."
   - "El dado y la ruleta no llevan plástico: guárdalos secos y, si una pestaña se despega, vuelve a pegarla."
   - "Para limpiar las cartas y el cartel, basta un paño con agua y jabón."
+montaje_pdf: false
 fuentes:
   - "Mahar, M. T. y otros (2006). Effects of a classroom-based program on physical activity and on-task behavior. Medicine and Science in Sports and Exercise, 38(12), 2086-2094"
   - "Watson, A. y otros (2017). Effect of classroom-based physical activity interventions on academic and physical activity outcomes: a systematic review and meta-analysis. International Journal of Behavioral Nutrition and Physical Activity, 14, 114"
@@ -55,7 +56,7 @@ fuentes:
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-10-19
-actualizado: 2026-10-19
+actualizado: 2026-12-03
 destacado: true
 borrador: false
 ---
@@ -69,10 +70,10 @@ Cada cual elige su versión sin dar explicaciones, y algunos días la hace toda 
 ## Qué incluye
 
 1. **24 cartas de 1 a 3 minutos** en tres colores: ocho para calmar (azul), ocho para activar (naranja) y ocho para concentrar (morado). Cada carta tiene dibujos propios de las dos versiones, con niños y niñas de pie, en silla y en silla de ruedas, y dos o tres pasos para cada una.
-2. **Cartel «¿Qué pausa necesitamos?»**: después del recreo, una para calmar; tras mucho rato sentados, una para activar; antes de una tarea difícil, una para concentrar. Enlaza con el termómetro del [rincón de la calma](/material-gratuito/rincon-de-la-calma/) y trae la rutina de la pausa con pictogramas.
+2. **Cartel «¿Qué pausa necesitamos?»**: después del recreo, una para calmar; tras mucho rato sentados, una para activar; antes de una tarea difícil, una para concentrar. Trae un termómetro de colores para identificar en qué nivel nos encontramos y los pasos de la rutina de la pausa con pictogramas.
 3. **Un dado para recortar y montar** con seis pausas y **una ruleta de tres anillos**, uno por color, que se gira con un clip y un lápiz.
 4. **Cuatro cartas en blanco** para que el alumnado invente sus propias pausas, con las cuatro reglas que deben cumplir.
-5. **Guía para docentes**: cuándo y cuánto, seguridad, inclusión, ideas para el alumnado con trastorno por déficit de atención e hiperactividad (TDAH) y con trastorno del espectro del autismo (TEA), y lo que dicen los estudios.
+5. **Guía para docentes**: cómo empezar, ideas para adaptarlo y las fuentes.
 6. **Nota para las familias** con tres pausas para los deberes en casa.
 
 ## Cómo usarlo
@@ -84,7 +85,7 @@ Cada cual elige su versión sin dar explicaciones, y algunos días la hace toda 
 
 ## Lo que dicen los estudios
 
-Después de una pausa activa, el alumnado suele estar más centrado en la tarea: es el efecto con más respaldo. La actividad física durante la jornada también tiende a subir un poco. Que mejoren las notas está mucho menos claro, porque los resultados son mixtos y muchos estudios son pequeños. La guía resume los estudios con sus fuentes y explica por qué conviene encadenar dos o tres cartas si buscáis ese efecto en la atención.
+Después de una pausa activa, el alumnado suele estar más centrado en la tarea: es el efecto con más respaldo. La actividad física durante la jornada también tiende a subir un poco. Que mejoren las notas está mucho menos claro, porque los resultados son mixtos y muchos estudios son pequeños.
 
 ## Ideas para adaptarlo (DUA)
 

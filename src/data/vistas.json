@@ -233,7 +233,7 @@
     ]
   },
   "calendario-cole-2026-2027": {
-    "total": 11,
+    "total": 12,
     "fotos": [
       {
         "pagina": 1,
@@ -241,10 +241,18 @@
         "alto": 707,
         "mini_ancho": 160,
         "mini_alto": 113,
+        "titulo": ""
+      },
+      {
+        "pagina": 2,
+        "ancho": 1000,
+        "alto": 707,
+        "mini_ancho": 160,
+        "mini_alto": 113,
         "titulo": "Septiembre 2026"
       },
       {
-        "pagina": 4,
+        "pagina": 5,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
@@ -252,7 +260,7 @@
         "titulo": "Diciembre 2026"
       },
       {
-        "pagina": 7,
+        "pagina": 8,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
@@ -260,7 +268,7 @@
         "titulo": ""
       },
       {
-        "pagina": 11,
+        "pagina": 12,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -307,7 +315,7 @@
     ]
   },
   "carta-de-deseos": {
-    "total": 18,
+    "total": 17,
     "fotos": [
       {
         "pagina": 1,
@@ -318,7 +326,7 @@
         "titulo": "3 nivel"
       },
       {
-        "pagina": 4,
+        "pagina": 3,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -326,7 +334,7 @@
         "titulo": "1 Nivel 1 · Con pictogramas"
       },
       {
-        "pagina": 5,
+        "pagina": 4,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -334,7 +342,7 @@
         "titulo": "2 Nivel 2 · Frases para completar"
       },
       {
-        "pagina": 7,
+        "pagina": 6,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -342,7 +350,7 @@
         "titulo": "1 Nivel 1 · Con pictogramas"
       },
       {
-        "pagina": 10,
+        "pagina": 9,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -350,7 +358,7 @@
         "titulo": "1 Nivel 1 · Con pictogramas"
       },
       {
-        "pagina": 13,
+        "pagina": 12,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -1708,7 +1716,7 @@
     ]
   },
   "pausas-activas-de-pie-y-sentados": {
-    "total": 16,
+    "total": 14,
     "fotos": [
       {
         "pagina": 1,
@@ -1719,7 +1727,7 @@
         "titulo": "cartas"
       },
       {
-        "pagina": 3,
+        "pagina": 2,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -1727,7 +1735,7 @@
         "titulo": "¿Qué pausa necesitamos?"
       },
       {
-        "pagina": 4,
+        "pagina": 3,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -1735,7 +1743,7 @@
         "titulo": "Pausas para calmar 1 a 4"
       },
       {
-        "pagina": 5,
+        "pagina": 4,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -1743,7 +1751,7 @@
         "titulo": "Pausas para calmar 5 a 8"
       },
       {
-        "pagina": 6,
+        "pagina": 5,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
