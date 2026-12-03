@@ -11,3 +11,13 @@ export const BLOQUEADOS: ReadonlySet<string> = new Set([...datos.gratis, ...dato
 export function estaBloqueado(id: string): boolean {
   return BLOQUEADOS.has(id);
 }
+
+// Productos de la tienda que no salen (grupo «tienda»): los cuentos, hasta que tengan sus ilustraciones
+// definitivas (José, 03/12/2026). No tienen ficha ni salen en la tienda ni en la portada; su dirección
+// lleva a la tienda (herramientas/bloqueados.mjs).
+export const PRODUCTOS_BLOQUEADOS: ReadonlySet<string> = new Set(datos.tienda);
+
+/** ¿Está este producto fuera de la tienda por ahora? */
+export function productoBloqueado(id: string): boolean {
+  return PRODUCTOS_BLOQUEADOS.has(id);
+}

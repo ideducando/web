@@ -1,5 +1,5 @@
 {
-  "nota": "Material que no sale en la web hasta que el equipo lo revise (José, 03/12/2026). Va igual que la columna «En la web» de la tabla «Revisión de materiales» de Notion: ⛔ Bloqueado. Para que un material vuelva a la web, se quita de esta lista. Los grupos son los de la columna «Categoría».",
+  "nota": "Material que no sale en la web hasta que el equipo lo revise (José, 03/12/2026). Va igual que la columna «En la web» de la tabla «Revisión de materiales» de Notion: ⛔ Bloqueado. Para que un material vuelva a la web, se quita de esta lista. Los grupos son los de la columna «Categoría». El grupo «tienda» son productos de src/content/tienda que no salen en la tienda: los cuentos, hasta que tengan sus ilustraciones definitivas (José, 03/12/2026).",
   "actualizado": "2026-12-03",
   "gratis": [
     "agenda-que-no-acaba-en-un-cajon",
@@ -63,5 +63,12 @@
     "semana-de-apoyos-2026-2027",
     "tarjetas-trazo",
     "tren-de-las-silabas"
+  ],
+  "tienda": [
+    "caracola-de-la-calma",
+    "cola-con-cola",
+    "me-llamo-bocadillo",
+    "me-llamo-error",
+    "me-llamo-valor"
   ]
 }
