@@ -544,6 +544,23 @@ for (const archivo of readdirSync(carpetaMateriales).filter((a) => a.endsWith('.
 // 4. Imagen para compartir en redes
 // ---------------------------------------------------------------------------
 
+// Materiales que pueden salir en las imágenes para redes, por orden de preferencia. Solo salen los que
+// se ven en la web: si uno está en src/data/bloqueados.json, se salta y entra el siguiente. Van aquí, antes
+// de usarse, porque el código de esta sección se ejecuta al momento.
+const MUESTRAS_REDES = [
+  'pausas-activas-de-pie-y-sentados',
+  'calendario-cole-2026-2027',
+  'carta-de-deseos',
+  'semana-del-aula-2026-2027',
+  'registro-sesiones-pt-al',
+  'tren-de-las-silabas',
+  'rincon-de-la-calma',
+  'dialogos-para-completar',
+  'agenda-visual-pictogramas',
+];
+const CREDITO_ARASAAC =
+  'Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia CC BY-NC-SA. Propiedad: Gobierno de Aragón.';
+
 if ((!elegidos.length || elegidos.includes('og-imagen')) && !salidaAparte) {
   await capturar(imagenRedes(), 1200, 630, join(raiz, 'public', 'og-imagen.png'));
   console.log('Imagen para redes lista: public/og-imagen.png');
@@ -679,50 +696,80 @@ function portadaProximamente(titulo, tipo, color) {
   </body></html>`;
 }
 
+/**
+ * Hasta `cuantas` portadas de material que se ve en la web, y el crédito de ARASAAC si alguna lleva sus
+ * pictogramas (licencia CC BY-NC-SA en la ficha): la imagen viaja sola por las redes y tiene que citarlos.
+ */
+function muestrasVisibles(cuantas) {
+  const lista = JSON.parse(readFileSync(join(raiz, 'src', 'data', 'bloqueados.json'), 'utf8'));
+  const bloqueados = new Set(Object.values(lista).filter(Array.isArray).flat());
+  const ids = MUESTRAS_REDES.filter((id) => !bloqueados.has(id) && existsSync(join(portadas, `${id}.webp`))).slice(
+    0,
+    cuantas,
+  );
+  const conArasaac = ids.some((id) => String(leerFicha(id).licencia ?? '').startsWith('CC BY-NC-SA'));
+  return { ids, credito: conArasaac ? CREDITO_ARASAAC : '' };
+}
+
+/** Imagen para compartir la web (1200 × 630): logo, lema y una tira con portadas de material que se ve. */
 function imagenRedes() {
   const { lema } = JSON.parse(readFileSync(join(raiz, 'src', 'data', 'sitio.json'), 'utf8'));
   const logo = pathToFileURL(join(raiz, 'marca', '08-logo-vertical-transparente.png')).href;
+  const { ids, credito } = muestrasVisibles(5);
+  const giros = [-2.5, 1.5, -1, 2, -1.5];
+  const muestras = ids
+    .map((id, i) => `<img src="${pathToFileURL(join(portadas, `${id}.webp`)).href}" alt="" style="transform: rotate(${giros[i]}deg)">`)
+    .join('');
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
     ${estilosBase()}
-    body { background: #fff6e6; display: flex; align-items: center; gap: 56px; padding: 0 90px 14px; }
-    img { width: 380px; height: auto; flex: none; }
-    p { font-family: 'Young Serif'; font-size: 64px; line-height: 1.12; margin: 0; }
-    small { display: block; margin-top: 26px; font-family: 'Outfit'; font-weight: 600; font-size: 30px; color: #7a3fa5; }
+    body { background: #fff6e6; }
+    .cabecera { position: absolute; left: 90px; right: 80px; top: 44px; display: flex; align-items: center; gap: 48px; }
+    .cabecera img { width: 236px; height: auto; flex: none; }
+    .cabecera p { font-family: 'Young Serif'; font-size: 70px; line-height: 1.06; margin: 0; }
+    .cabecera small { display: block; margin-top: 18px; font-family: 'Outfit'; font-weight: 600; font-size: 32px; color: #7a3fa5; }
+    .muestras { position: absolute; left: 40px; right: 40px; top: 352px; display: flex; justify-content: center; gap: 20px; }
+    .muestras img { width: 204px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; border: 4px solid #fff;
+      box-shadow: 0 8px 22px rgb(30 43 85 / .16); }
+    .credito { position: absolute; left: 60px; right: 60px; top: 548px; text-align: center; font-family: 'Outfit';
+      font-weight: 600; font-size: 17px; color: #46578c; }
   </style></head><body>
     <div class="circulo" style="width:360px;height:360px;right:-90px;top:-120px;background:#fdf0c7"></div>
-    <img src="${logo}" alt="">
-    <p style="position:relative">${escapar(lema)}<small>Material gratuito de PT e Infantil</small></p>
+    <div class="circulo" style="width:300px;height:300px;left:-130px;bottom:-150px;background:#dcf3ea"></div>
+    <div class="cabecera"><img src="${logo}" alt=""><p>${escapar(lema)}<small>Material gratuito de PT e Infantil</small></p></div>
+    <div class="muestras">${muestras}</div>
+    ${credito ? `<div class="credito">${escapar(credito)}</div>` : ''}
     <div class="rayos"></div>
   </body></html>`;
 }
 
 /**
  * Cartel vertical (1000 × 1500, proporción 2:3) para Pinterest, que no guarda imágenes apaisadas.
- * Lleva el logo, el lema y las portadas de cuatro materiales del catálogo.
+ * Lleva el logo, el lema, las portadas de cuatro materiales que se ven en la web y, si hace falta,
+ * el crédito de ARASAAC (muestrasVisibles).
  */
 function imagenPinterest() {
   const { lema } = JSON.parse(readFileSync(join(raiz, 'src', 'data', 'sitio.json'), 'utf8'));
   const logo = pathToFileURL(join(raiz, 'marca', '08-logo-vertical-transparente.png')).href;
-  const muestras = ['tren-de-las-silabas', 'rincon-de-la-calma', 'dialogos-para-completar', 'agenda-visual-pictogramas']
-    .map((id) => join(portadas, `${id}.webp`))
-    .filter((archivo) => existsSync(archivo))
-    .map((archivo) => `<img src="${pathToFileURL(archivo).href}" alt="">`)
-    .join('');
+  const { ids, credito } = muestrasVisibles(4);
+  const muestras = ids.map((id) => `<img src="${pathToFileURL(join(portadas, `${id}.webp`)).href}" alt="">`).join('');
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
     ${estilosBase()}
-    body { background: #fff6e6; display: flex; flex-direction: column; align-items: center; padding: 110px 80px 0; text-align: center; }
+    body { background: #fff6e6; display: flex; flex-direction: column; align-items: center; padding: 72px 80px 0; text-align: center; }
     .logo { width: 330px; height: auto; position: relative; }
     p { position: relative; font-family: 'Young Serif'; font-size: 78px; line-height: 1.1; margin: 34px 0 0; }
     small { display: block; margin-top: 22px; font-family: 'Outfit'; font-weight: 600; font-size: 40px; color: #7a3fa5; }
-    .muestras { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; width: 100%; margin-top: 64px; }
+    .muestras { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; width: 100%; margin-top: 56px; }
     .muestras img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; box-shadow: 0 6px 0 rgb(30 43 85 / 0.1); }
-    .web { position: relative; margin-top: 56px; font-family: 'Outfit'; font-weight: 700; font-size: 46px; }
+    .credito { position: relative; margin-top: 24px; max-width: 760px; font-family: 'Outfit'; font-weight: 600; font-size: 20px;
+      line-height: 1.35; color: #46578c; }
+    .web { position: relative; margin-top: 36px; font-family: 'Outfit'; font-weight: 700; font-size: 46px; }
   </style></head><body>
     <div class="circulo" style="width:520px;height:520px;right:-170px;top:-190px;background:#fdf0c7"></div>
     <div class="circulo" style="width:420px;height:420px;left:-190px;bottom:180px;background:#dcf3ea"></div>
     <img class="logo" src="${logo}" alt="">
     <p>${escapar(lema)}<small>Material gratuito de PT e Infantil</small></p>
     <div class="muestras">${muestras}</div>
+    ${credito ? `<div class="credito">${escapar(credito)}</div>` : ''}
     <div class="web">ideducando.es</div>
     <div class="rayos"></div>
   </body></html>`;
