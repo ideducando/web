@@ -657,9 +657,14 @@
         height: 6mm;
       }
 
+      .rutina__titulo {
+        font-size: 13.5pt;
+        margin: 3.4mm 0 1.8mm;
+      }
+
       .rutina {
         list-style: none;
-        margin: 3.4mm 0 0;
+        margin: 0;
         padding: 0;
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -808,14 +813,6 @@
       .guia h2 {
         font-size: 13.5pt;
         margin-top: 0.9em;
-      }
-
-      .guia .caja {
-        padding: 3mm 4mm;
-      }
-
-      .guia .caja h3 {
-        font-size: 11.5pt;
       }
 
       .guia ul,
@@ -980,9 +977,6 @@
       <svg class="portada__grupo" id="portada-grupo" viewBox="0 0 364 164" aria-hidden="true"></svg>
     </section>
 
-    <!-- Cómo montarlo: la rellena herramientas/generar.mjs con los datos de la ficha -->
-    <section class="montaje" data-montaje></section>
-
     <!-- ======================================================================
          CARTEL: ¿QUÉ PAUSA NECESITAMOS?
          ====================================================================== -->
@@ -1022,10 +1016,8 @@
 
       <div class="cartel__pie">
         <div class="recuadro-cartel">
-          <h2>¿Usáis el termómetro del rincón de la calma?</h2>
+          <h2>Identifica en qué nivel nos encontramos</h2>
           <div class="termo" id="termo" aria-hidden="true"></div>
-          <p><strong>En el 3 o en el 4:</strong> primero, una pausa para calmar.</p>
-          <p><strong>En el 5:</strong> antes de nada, el rincón de la calma y un adulto cerca.</p>
         </div>
         <div class="recuadro-cartel">
           <h2>Cada pausa tiene dos versiones</h2>
@@ -1035,7 +1027,8 @@
         </div>
       </div>
 
-      <ol class="rutina" aria-label="Así hacemos la pausa">
+      <h2 class="rutina__titulo" id="rutina-titulo">Pasos a seguir en la rutina</h2>
+      <ol class="rutina" aria-labelledby="rutina-titulo">
         <li>
           <div class="ico"><img src="pictogramas/37659.png" alt="" /></div>
           <strong>Aviso</strong>«Dentro de un momento, pausa».
@@ -1160,140 +1153,11 @@
         <li>Presentad pocas pausas cada vez, dos o tres por semana, empezando por las de calmar.</li>
         <li>Practicad las dos versiones con toda la clase, también la sentada, y colgad el cartel.</li>
         <li>Usad siempre la misma rutina: aviso, elegimos, cada cual su versión, pausa y vuelta a la tarea.</li>
-        <li>
-          Si usáis el termómetro del rincón de la calma de IdEducando, miradlo antes de elegir: en el 3 o en el 4, primero una
-          pausa para calmar; en el 5, antes de nada, el rincón y un adulto cerca.
-        </li>
+        <li>Antes de elegir, mirad el termómetro de colores del cartel e identificad en qué nivel os encontráis.</li>
       </ol>
 
-      <h2>Lo que dicen los estudios</h2>
-      <p id="estudios">
-        <strong>Atención a la tarea.</strong> Es el efecto con más respaldo. En un estudio con 3.º y 4.º de Primaria, pausas de
-        unos 10 minutos guiadas por el docente aumentaron un 8 % el tiempo centrado en la tarea, y un 20 % en el alumnado que
-        menos atendía (Mahar y otros, 2006). Una revisión sistemática con metaanálisis, que reunió 39 estudios, encontró la misma
-        mejora, sobre todo justo después de la pausa (Watson y otros, 2017).
-      </p>
-      <p>
-        <strong>Actividad física.</strong> En ese estudio, la clase con pausas dio más pasos durante la jornada (Mahar y otros,
-        2006). La mayoría de los estudios encuentran aumentos pequeños, aunque el metaanálisis no confirmó el efecto y no está claro
-        si se compensan con menos movimiento en otros momentos del día (Watson y otros, 2017).
-      </p>
-      <p>
-        <strong>Lo que no está claro.</strong> Que mejoren las notas o funciones como la memoria. Los resultados son mixtos y muchos estudios
-        son pequeños o de calidad baja o media (Watson y otros, 2017; Daly-Smith y otros, 2018). Una revisión sobre la atención
-        medida con pruebas encontró algunos efectos positivos, pero la mayoría no fueron significativos; eso sí, las pausas no
-        empeoraron la atención (Infantes-Paniagua y otros, 2021). En 5.º y 6.º de Primaria, un equipo de la Universidad de Murcia
-        probó pausas de 5 a 10 minutos que mezclaban ejercicio intenso y contenidos de clase, unas cuatro al día durante 17
-        semanas, y el grupo con pausas mejoró más en varias funciones ejecutivas que el grupo de control. El estudio no fue aleatorizado, así que conviene leerlo con prudencia
-        (Muñoz-Parreño y otros, 2021).
-      </p>
-      <div class="caja caja--amarilla">
-        <p>
-          Algunos programas comerciales, como Brain Gym, prometen grandes mejoras en el aprendizaje con movimientos parecidos a
-          «Cruza y toca» o «El circuito». Esas promesas apenas tienen respaldo (Spaulding, Mostert y Beam, 2010). Aquí los
-          proponemos porque piden coordinación y atención, y porque gustan.
-        </p>
-      </div>
-
-      <h2>Cuándo y cuánto</h2>
-      <p id="cuanto">
-        La Organización Mundial de la Salud (OMS) recomienda que niños y niñas de 5 a 17 años hagan una media de 60 minutos al
-        día de actividad física moderada o intensa y que limiten el tiempo sedentario, sobre todo delante de pantallas. La
-        recomendación es la misma para la infancia con discapacidad (Bull y otros, 2020). Para 3 y 4 años, pide al menos 180 minutos de actividad repartidos en el
-        día y evitar ratos largos sentados (OMS, 2019). En España, el Ministerio de Sanidad propone los descansos activos para
-        reducir el sedentarismo (Ministerio de Sanidad, 2022), y la Ley Orgánica de Educación (LOE) pide a las administraciones
-        educativas promover el ejercicio físico diario durante la jornada escolar (disposición adicional cuadragésima sexta).
-      </p>
-      <ul>
-        <li>
-          <strong>Cada cuánto.</strong> La OMS no fija una cifra porque no hay datos suficientes. Como orientación práctica,
-          probad con una pausa cada media hora de trabajo sentado y ajustadla a vuestro grupo.
-        </li>
-        <li>
-          <strong>Cuánto rato.</strong> Las pausas que mejoraron la atención a la tarea duraban más de 10 minutos de actividad
-          moderada, o unos 5 si eran más intensas (Daly-Smith y otros, 2018). Nuestras cartas duran de 1 a 3 minutos: si buscáis ese efecto, encadenad
-          dos o tres. Una sola carta sirve para cortar un rato largo sentados.
-        </li>
-        <li><strong>Para cerrar,</strong> después de una pausa para activar, haced una para calmar o dos respiraciones lentas.</li>
-      </ul>
-
-      <h2>Seguridad</h2>
-      <ul>
-        <li><strong>Espacio:</strong> cada cual en su sitio, con los brazos estirados sin tocar a nadie. Mochilas bajo la mesa y sillas con las cuatro patas en el suelo.</li>
-        <li><strong>Sillas de ruedas,</strong> con los frenos puestos.</li>
-        <li>
-          <strong>Saltos:</strong> solo con calzado y en un suelo que no resbale, aterrizando suave con las rodillas un poco
-          dobladas. En suelos duros, mejor la versión sin salto. En calcetines, nunca.
-        </li>
-        <li><strong>Respiración:</strong> despacio y sin forzar. Si alguien se marea, que respire normal y se siente.</li>
-        <li><strong>Sin competir:</strong> nadie gana ni queda eliminado. En «El semáforo», quien se mueve en rojo sigue jugando.</li>
-        <li><strong>Si algo duele, se para.</strong> Tened en cuenta las indicaciones de salud de cada alumno o alumna.</li>
-      </ul>
-
-      <h2>Inclusión real</h2>
-      <ul id="inclusion">
-        <li>Presenta las dos versiones a la vez, con la carta y con la voz: «De pie o sentados, como prefiráis».</li>
-        <li>Algunos días, toda la clase la hace sentada. Así nadie hace «la versión especial».</li>
-        <li>Nadie tiene que explicar por qué elige una versión.</li>
-        <li>
-          Vale mover solo una parte del cuerpo: si un brazo está escayolado, se mueve el otro; si las piernas no se mueven,
-          brazos, hombros y cabeza. La OMS lo recoge: quien usa silla de ruedas o tiene poca movilidad puede evitar el
-          sedentarismo con actividades que no usan las piernas (Bull y otros, 2020).
-        </li>
-        <li>Pregunta al alumno o a la alumna, a su familia y a su fisioterapeuta qué movimientos le convienen.</li>
-        <li>
-          Para quien no ve, describe cada movimiento con palabras claras. Para quien no oye, usa señales visibles para empezar y
-          parar, como tarjetas de colores.
-        </li>
-      </ul>
-      <p>
-        La Convención sobre los derechos de las personas con discapacidad pide igual acceso al juego y al deporte, también dentro
-        del sistema escolar (artículo 30.5.d). Y el Diseño Universal para el Aprendizaje (DUA) pide ofrecer y respetar distintas
-        formas de moverse (CAST, 2024, pauta 4.1).
-      </p>
-
-      <h2>Alumnado con trastorno por déficit de atención e hiperactividad (TDAH)</h2>
-      <p id="tdah">
-        <strong>Moverse dentro de una rutina.</strong> La guía del instituto británico NICE (National Institute for Health and
-        Care Excellence) incluye entre los ajustes del entorno para el TDAH los periodos cortos de trabajo con pausas para
-        moverse y las tarjetas de «necesito un descanso» (NICE, 2018).
-      </p>
-      <ul>
-        <li>La pausa, siempre igual: la misma señal para empezar y para acabar, un tiempo visible y el mismo cierre antes de volver a la tarea.</li>
-        <li>Dale un papel: llevar el tiempo, enseñar la carta o guiar la pausa.</li>
-        <li>
-          Moverse puede ayudarle a pensar: en un estudio pequeño, los niños con TDAH resolvían mejor tareas de memoria cuando se
-          movían más (Sarver y otros, 2015).
-        </li>
-        <li>
-          La pausa no se le quita a nadie, por la misma razón por la que la Academia Americana de Pediatría desaconseja quitar el
-          recreo como castigo (Murray y Ramstetter, 2013).
-        </li>
-      </ul>
-
-      <h2>Alumnado con trastorno del espectro del autismo (TEA)</h2>
-      <p id="tea">
-        <strong>Avisar antes y bajar el ruido.</strong> A este alumnado le cuestan los cambios por sorpresa. El ejercicio y el
-        movimiento y los apoyos visuales están entre las 28 prácticas con evidencia para el alumnado autista (Hume y otros, 2021).
-      </p>
-      <ul>
-        <li>Avisa antes, «dentro de un minuto, pausa», y enseña la carta.</li>
-        <li>Empezad siempre por las mismas pausas y añadid nuevas poco a poco.</li>
-        <li>Bajad el ruido: sin gritos ni música alta.</li>
-        <li>Puede participar con un papel, como llevar el reloj o elegir el color.</li>
-        <li>Sin contacto: en «Lluvia suave» cada cual se toca a sí mismo y en «El espejo» nadie toca a nadie.</li>
-      </ul>
-
-      <h2>Que el alumnado proponga sus pausas</h2>
-      <ol>
-        <li>Inventan la pausa en pequeños grupos con las cartas en blanco: nombre, dibujo y pasos de las dos versiones.</li>
-        <li>Comprueban las cuatro reglas: versión de pie y sentada, en el sitio y sin tocar a nadie, de 1 a 3 minutos, y nadie gana ni pierde.</li>
-        <li>La prueba toda la clase. Si funciona, entra en la caja con su color.</li>
-        <li>Cada semana, una persona distinta se encarga de la pausa: avisa, elige la carta y la guía.</li>
-      </ol>
-
-      <h2>Ideas para adaptarlo</h2>
-      <p>Siguiendo el DUA, que propone varias formas de participar:</p>
+      <h2 class="salto" style="margin-top: 0">Ideas para adaptarlo</h2>
+      <p>Siguiendo el Diseño Universal para el Aprendizaje (DUA), que propone varias formas de participar:</p>
       <div class="dos-columnas">
         <ul>
           <li><strong>En Infantil:</strong> empezad con seis cartas. Los dibujos bastan: no hace falta leer.</li>

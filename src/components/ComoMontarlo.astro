@@ -1,7 +1,8 @@
 ---
 // «Cómo montarlo»: lo que hay que tener, qué imprimir y los pasos hasta tener el material
 // terminado, como un manual de IKEA. Usa los mismos datos e iconos que la página 2 del PDF
-// (src/lib/montaje.mjs), así que la web y el PDF dicen siempre lo mismo.
+// (src/lib/montaje.mjs), así que la web y el PDF dicen siempre lo mismo. Si la ficha lleva
+// montaje_pdf: false, el PDF va sin esa hoja y aquí no se habla de ella.
 import { CRITERIO_VELCRO, iconoPara, llevaVelcro, separarCantidad, svgIcono } from '../lib/montaje.mjs';
 
 interface Props {
@@ -11,9 +12,10 @@ interface Props {
   pasos: string[];
   resultado?: string;
   cuidados: string[];
+  enPdf?: boolean;
 }
 
-const { tiempo, necesitas, imprimir, pasos, resultado, cuidados } = Astro.props;
+const { tiempo, necesitas, imprimir, pasos, resultado, cuidados, enPdf = true } = Astro.props;
 const conVelcro = llevaVelcro({ necesitas });
 ---
 
@@ -29,7 +31,7 @@ const conVelcro = llevaVelcro({ necesitas });
           </>
         )
       }
-      Lo mismo viene en la página 2 del PDF, para que lo tengas a mano mientras lo montas.
+      {enPdf && 'Lo mismo viene en la página 2 del PDF, para que lo tengas a mano mientras lo montas.'}
     </p>
 
     <div class="montaje__rejilla">

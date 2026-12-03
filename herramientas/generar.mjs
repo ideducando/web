@@ -368,7 +368,7 @@ const DOCUMENTOS = [
   },
   {
     id: 'semana-del-aula-2026-2027',
-    asunto: 'Semana del aula del curso 2026-2027 en Cartagena: una página por semana de cole, de lunes a viernes, con huecos grandes para la clase y tarjetas con pictogramas de ARASAAC',
+    asunto: 'Semana en el aula del curso 2026-2027 en Cartagena: una página por semana de cole, de lunes a viernes, con huecos grandes para la clase y tarjetas con pictogramas de ARASAAC',
     palabras: 'horario del aula, semana, organización, anticipación, curso 2026-2027, Cartagena, TEA, TDAH, pictogramas, ARASAAC, Infantil, Primaria',
     antes: () => import('./pdf/calendarios-cole.mjs').then((m) => m.generarCalendario(raiz, carpetaPdf, 'semana-del-aula-2026-2027')),
   },
@@ -431,16 +431,17 @@ for (const doc of DOCUMENTOS) {
   for (const [familia, cargada] of letras) if (!cargada) throw new Error(`${doc.id}: no se ha cargado ${familia}`);
 
   // Página «Cómo montarlo»: sale de los datos de la ficha, para que la web y el PDF digan lo mismo.
+  // Con montaje_pdf: false, el PDF va sin ella y solo la enseña la ficha de la web.
   const ficha = leerFicha(doc.id);
   const hueco = await pagina.locator('[data-montaje]').count();
-  if (tieneMontaje(ficha)) {
+  if (tieneMontaje(ficha) && ficha.montaje_pdf !== false) {
     if (!hueco) throw new Error(`${doc.id}: la ficha tiene pasos de montaje y al HTML le falta <section class="montaje" data-montaje>`);
     await pagina.evaluate((html) => {
       document.querySelector('[data-montaje]').outerHTML = html;
     }, hojaMontaje(ficha));
     await pagina.evaluate(() => document.fonts.ready);
   } else if (hueco) {
-    throw new Error(`${doc.id}: el HTML tiene el hueco de montaje y la ficha no tiene pasos`);
+    throw new Error(`${doc.id}: el HTML tiene el hueco de montaje y la ficha no tiene pasos o lleva montaje_pdf: false`);
   }
 
   // Texto de cada título para su marcador. Chromium escribe los marcadores del PDF con las letras que

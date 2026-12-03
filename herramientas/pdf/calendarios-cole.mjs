@@ -295,7 +295,26 @@ function diaMes(d, mes) {
   </div></td>`;
 }
 
-function paginaMes(anio, mes, titulo) {
+/**
+ * La cabecera de un mes. En la muestra de la portada, el título va sin h2 ni id: así no sale en los
+ * marcadores del PDF ni repite el id de la hoja de septiembre.
+ */
+function cabeceraMes(anio, mes, muestra = false) {
+  const titulo = `<span class="mes">${NOMBRES[mes - 1]}</span> <span class="anio">${anio}</span>`;
+  return `<header class="cabecera">
+    <div class="mes-picto">${hoja(mes - 1)}</div>
+    <div class="titulos">
+      ${antetitulo('El calendario de')}
+      ${muestra ? `<p class="titulo">${titulo}</p>` : `<h2 class="titulo" id="mes-${mes}">${titulo}</h2>`}
+      <p class="sub">Horario del cole · Curso 2026-2027 · Festivos de Cartagena, de la Región de Murcia y nacionales</p>
+    </div>
+    ${leyenda()}
+    <img class="logo" src="${LOGO}" alt="IdEducando" />
+  </header>`;
+}
+
+/** La rejilla de un mes, de lunes a domingo, y el alto de cada fila (mm). */
+function rejillaMes(anio, mes) {
   const primero = new Date(Date.UTC(anio, mes - 1, 1));
   const desplazamiento = (primero.getUTCDay() + 6) % 7;
   const dias = new Date(Date.UTC(anio, mes, 0)).getUTCDate();
@@ -312,25 +331,32 @@ function paginaMes(anio, mes, titulo) {
     }
     cuerpo += '</tr>';
   }
-  const piePagina = pie('Festivos: calendario escolar 2026-2027 y fiestas laborales 2026 y 2027 (BORM)', titulo);
-  return `<section class="pagina"${titulo ? ' data-miniatura' : ''} style="--fila: ${fila.toFixed(2)}mm" aria-labelledby="mes-${mes}">
-  ${titulo ? piePagina : ''}
-  <header class="cabecera">
-    <div class="mes-picto">${hoja(mes - 1)}</div>
-    <div class="titulos">
-      ${antetitulo('El calendario de')}
-      <h2 class="titulo" id="mes-${mes}"><span class="mes">${NOMBRES[mes - 1]}</span> <span class="anio">${anio}</span></h2>
-      <p class="sub">Horario del cole · Curso 2026-2027 · Festivos de Cartagena, de la Región de Murcia y nacionales</p>
-    </div>
-    ${leyenda()}
-    <img class="logo" src="${LOGO}" alt="IdEducando" />
-  </header>
-  <table>
+  return { fila: fila.toFixed(2), tabla: `<table>
     ${cabeceraTabla(7)}
     <tbody>${cuerpo}</tbody>
-  </table>
+  </table>` };
+}
+
+// La hoja de septiembre lleva data-origen-muestra: el script copia sus letras ya ajustadas a la muestra de la portada.
+function paginaMes(anio, mes, titulo) {
+  const { fila, tabla } = rejillaMes(anio, mes);
+  const piePagina = pie('Festivos: calendario escolar 2026-2027 y fiestas laborales 2026 y 2027 (BORM)', titulo);
+  return `<section class="pagina"${mes === MES_MUESTRA ? ' data-origen-muestra' : ''} style="--fila: ${fila}mm" aria-labelledby="mes-${mes}">
+  ${titulo ? piePagina : ''}
+  ${cabeceraMes(anio, mes)}
+  ${tabla}
   ${titulo ? '' : piePagina}
 </section>`;
+}
+
+/** La muestra de la portada del calendario por meses: la hoja de septiembre entera, en pequeño. */
+const MES_MUESTRA = 9;
+function muestraMes() {
+  const { fila, tabla } = rejillaMes(2026, MES_MUESTRA);
+  return `<div class="muestra muestra--mes" style="--fila: ${fila}mm">
+      ${cabeceraMes(2026, MES_MUESTRA, true)}
+      ${tabla}
+    </div>`;
 }
 
 function hojasMes(titulo) {
@@ -433,7 +459,7 @@ const CSS_SEMANA = `
 `;
 
 // ---------------------------------------------------------------------------
-// 3 y 4. Semana de apoyos y semana del aula: una hoja por semana de cole, de lunes a viernes
+// 3 y 4. Semana de apoyos y semana en el aula: una hoja por semana de cole, de lunes a viernes
 // ---------------------------------------------------------------------------
 
 const PRIMER_LUNES_COLE = '2026-09-07';
@@ -456,7 +482,7 @@ function diaApoyos(d, i, colocadas = []) {
   </div></td>`;
 }
 
-// Semana del aula. Cada día: dos huecos de mañana y uno de tarde, de 51 × 46 mm. Los días de cole llevan
+// Semana en el aula. Cada día: dos huecos de mañana y uno de tarde, de 51 × 46 mm. Los días de cole llevan
 // la etiqueta «Cole» junto al número y los tres huecos quedan libres; los días sin cole, el primer hueco
 // trae el motivo. En cada hueco cabe una tarjeta grande (46 × 40 mm) o dos pequeñas de 44 × 21 mm.
 function diaAula(d, i, colocadas = []) {
@@ -539,13 +565,27 @@ function hojaTarjetas(t) {
 }
 
 /**
- * Portada de la semana de apoyos y de la del aula: título, curso, logo y un trocito de una semana de
- * ejemplo (del miércoles 23 al viernes 25 de septiembre de 2026, con un día de cole, un día no lectivo y
- * la fiesta local) con algunas tarjetas puestas. Así la página 2 puede ser «Cómo montarlo».
+ * Trocito de una semana de ejemplo para la portada de la semana de apoyos y de la semana en el aula: del
+ * miércoles 23 al viernes 25 de septiembre de 2026, con un día de cole, un día no lectivo y la fiesta local,
+ * y algunas tarjetas puestas.
  */
-function portada(t, titulo) {
+function muestraSemana(t) {
   const miercoles = fecha('2026-09-23');
   const dias = [0, 1, 2].map((i) => masDias(miercoles, i));
+  return `<div class="muestra">
+      <table>
+        <thead><tr><th scope="col" class="miercoles">Miércoles</th><th scope="col" class="jueves">Jueves</th><th scope="col" class="viernes">Viernes</th></tr></thead>
+        <tbody><tr>${dias.map((d, i) => t.dia(d, i, t.ejemplo[i])).join('')}</tr></tbody>
+      </table>
+    </div>`;
+}
+
+/**
+ * Portada de la semana de apoyos, de la semana en el aula y del calendario por meses: título, curso, lo que
+ * trae, logo y, a la derecha, una muestra de las hojas de dentro (t.muestra; si no la trae, la semana de
+ * ejemplo). En las dos semanas, la página 2 es «Cómo montarlo».
+ */
+function portada(t, titulo) {
   const datos = t.datos.map(([grupo, texto]) => `<li class="${grupo}">${texto}</li>`).join('');
   return `<section class="pagina portada-cal" data-miniatura aria-labelledby="titulo-documento">
   <div class="portada-cal__circulo" style="width: 150mm; height: 150mm; right: -34mm; top: -40mm; background: var(--amarillo-tinte)"></div>
@@ -558,12 +598,7 @@ function portada(t, titulo) {
     <img class="portada-cal__logo" src="${LOGO}" alt="IdEducando" />
   </div>
   <div class="portada-cal__muestra" aria-hidden="true">
-    <div class="muestra">
-      <table>
-        <thead><tr><th scope="col" class="miercoles">Miércoles</th><th scope="col" class="jueves">Jueves</th><th scope="col" class="viernes">Viernes</th></tr></thead>
-        <tbody><tr>${dias.map((d, i) => t.dia(d, i, t.ejemplo[i])).join('')}</tr></tbody>
-      </table>
-    </div>
+    ${t.muestra ? t.muestra() : muestraSemana(t)}
   </div>
   ${pie(FESTIVOS)}
 </section>`;
@@ -607,13 +642,28 @@ AULA.datos = [
   ['g-naranja', 'Cómo montarla y guía para usarla en clase y en casa'],
 ];
 
-const CSS_COLE = `
+const MESES = {
+  muestra: muestraMes,
+  subtitulo: 'Un mes en cada hoja, de septiembre a junio, para ver qué días hay cole y cuáles no. La tarde queda libre para lo de cada casa.',
+  datos: [
+    ['g-azul', 'Diez hojas apaisadas, de septiembre de 2026 a junio de 2027, con el pictograma de cada mes'],
+    ['g-coral', 'Los festivos y las vacaciones de Cartagena ya puestos, según el Boletín Oficial de la Región de Murcia (BORM)'],
+    ['g-morado', 'El pictograma del cole en cada mañana de clase y el motivo de cada día sin cole'],
+    ['g-naranja', 'Guía para usarlo en clase y en casa'],
+  ],
+};
+
+// Los colores de cada grupo: los de las tarjetas y los cuadraditos de la lista de la portada.
+const CSS_GRUPOS = `
 .g-azul { --c: var(--azul); --t: var(--azul-tinte); }
 .g-morado { --c: var(--morado); --t: var(--morado-tinte); }
 .g-amarillo { --c: var(--amarillo); --t: var(--amarillo-tinte); }
 .g-coral { --c: var(--coral); --t: var(--coral-tinte); }
 .g-naranja { --c: var(--naranja); --t: var(--naranja-tinte); }
 .g-marino { --c: var(--marino); --t: var(--crema); }
+`;
+
+const CSS_COLE = `${CSS_GRUPOS}
 .dia { height: 158.5mm; background: #fff; border: 0.35mm solid var(--borde); border-radius: 3mm; padding: 0.9mm; display: flex; flex-direction: column; gap: 1mm; }
 .cabeza { height: 9mm; flex: none; display: flex; align-items: center; gap: 1.6mm; padding: 0 0.8mm; min-width: 0; }
 .num { font: 900 21pt/1 'Outfit', sans-serif; flex: none; }
@@ -690,6 +740,8 @@ const CSS_PORTADA = `
 .portada-cal__muestra { position: relative; min-width: 0; display: grid; place-items: center; }
 .muestra { zoom: 0.84; padding: 4.5mm; background: var(--crema); border: 0.35mm solid var(--borde); border-radius: 4mm; box-shadow: 1.6mm 1.6mm 0 rgba(30, 43, 85, 0.12); transform: rotate(-1.6deg); }
 .pagina .muestra table { width: calc(3 * 55.48mm + 4 * 1.4mm); }
+.muestra--mes { zoom: 0.52; width: calc(283mm + 2 * 4.5mm + 2 * 0.35mm); }
+.pagina .muestra--mes table { width: calc(100% + ${2 * HUECO}mm); }
 `;
 
 // ---------------------------------------------------------------------------
@@ -860,8 +912,8 @@ const AJUSTE_SEMANA = [
 const DOCUMENTOS = {
   'calendario-cole-2026-2027': {
     titulo: 'Calendario del cole 2026-2027 por meses (Cartagena)',
-    hojas: () => hojasMes('Calendario del cole 2026-2027 por meses (Cartagena)'),
-    css: CSS_MES,
+    hojas: () => [portada(MESES, 'Calendario del cole por meses'), ...hojasMes('Los diez meses del curso 2026-2027')],
+    css: `${CSS_MES}${CSS_GRUPOS}${CSS_PORTADA}`,
     ajustes: [
       ['.txt', 5, true],
       ['.nota', 5, false],
@@ -882,7 +934,7 @@ const DOCUMENTOS = {
         'Antes de dormir, mirad juntos qué toca mañana y contad los días que faltan para algo especial.',
         'Si todavía no lee, pega pictogramas de 1,5 cm o haz un dibujo.',
       ],
-      imprimir: IMPRIMIR,
+      imprimir: `Septiembre está en la página 2 y junio, en la 11. ${IMPRIMIR}`,
     },
   },
   'calendario-semanal-cole-2026-2027': {
@@ -934,9 +986,9 @@ const DOCUMENTOS = {
     },
   },
   'semana-del-aula-2026-2027': {
-    titulo: 'Semana del aula 2026-2027 (Cartagena)',
+    titulo: 'Semana en el aula 2026-2027 (Cartagena)',
     hojas: () => [
-      portada(AULA, 'Semana del aula'),
+      portada(AULA, 'Semana en el&nbsp;aula'),
       '<section class="montaje" data-montaje></section>',
       ...hojasCole(AULA, `Las ${SEMANAS_COLE} semanas del curso 2026-2027`),
       hojaTarjetas(AULA),
@@ -944,7 +996,7 @@ const DOCUMENTOS = {
     css: `${CSS_AULA}${CSS_PORTADA}`,
     ajustes: [['.carta__texto', 9, true], ...AJUSTE_SEMANA],
     guia: {
-      titulo: 'Cómo usar la semana del aula',
+      titulo: 'Cómo usar la semana en el aula',
       entradilla: `Una hoja para cada semana de cole, de lunes a viernes, del 7 de septiembre de 2026 al 25 de junio de 2027, con huecos grandes para verla desde lejos. Cada día tiene dos huecos de mañana y uno de tarde. Los días de cole llevan «Cole» junto al número y los días sin cole, el motivo en el primer hueco.`,
       clase: [
         'Cuélgala en la pared o déjala en la mesa, a la altura de sus ojos.',
@@ -969,8 +1021,9 @@ const DOCUMENTOS = {
  * Ajuste de las letras antes de imprimir: si una palabra no cabe, baja su letra 0,2 px cada vez hasta que
  * quepa o llegue al mínimo. Es lo que hacían los programas con los que se diseñaron los calendarios.
  * generar.mjs no da pasos extra: el script espera a las imágenes (el ancho del logo cuenta) y a las letras.
- * No toca la semana de ejemplo de la portada: está reducida con zoom, el navegador mide mal lo que cabe y
- * sus palabras son las mismas que las de las hojas de dentro.
+ * No mide la muestra de la portada: está reducida con zoom, el navegador mide mal lo que cabe y sus
+ * palabras son las mismas que las de las hojas de dentro. En el calendario por meses, la muestra copia las
+ * letras ya ajustadas de la hoja de septiembre.
  */
 function script(ajustes) {
   return `
@@ -990,6 +1043,14 @@ function script(ajustes) {
       .then(() => {
         for (const [selector, minimo, alto] of AJUSTES) {
           document.querySelectorAll(selector).forEach((t) => t.closest('.muestra') || encoger(t, minimo, alto));
+        }
+        const origen = document.querySelector('[data-origen-muestra]');
+        const copia = document.querySelector('.muestra--mes');
+        if (origen && copia) {
+          for (const [selector] of AJUSTES) {
+            const de = origen.querySelectorAll(selector);
+            copia.querySelectorAll(selector).forEach((t, i) => de[i] && (t.style.fontSize = de[i].style.fontSize));
+          }
         }
         document.documentElement.dataset.ajustado = 'si';
       });

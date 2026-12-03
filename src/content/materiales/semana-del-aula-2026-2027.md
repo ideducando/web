@@ -1,5 +1,5 @@
 ---
-titulo: "Semana del aula 2026-2027 (Cartagena)"
+titulo: "Semana en el aula 2026-2027 (Cartagena)"
 resumen: "Una hoja por semana de cole con huecos grandes y 24 tarjetas, con las fechas del curso 2026-2027 en Cartagena. Para familias, tutoras, tutores y docentes de Pedagogía Terapéutica (PT) y de Audición y Lenguaje (AL)."
 seccion: aula
 tipo: plantilla
@@ -10,7 +10,7 @@ formato: "PDF imprimible (A4; las semanas y las tarjetas van en horizontal)"
 paginas: 46
 archivo: /descargas/semana-del-aula-2026-2027.pdf
 portada: /portadas/semana-del-aula-2026-2027.webp
-portada_alt: "Portada con el título «Semana del aula 2026-2027» y tres días de una semana de ejemplo con tarjetas grandes: el miércoles PT, AL y asociación, el jueves sin cole con logopedia por la tarde y el viernes de fiesta"
+portada_alt: "Portada con el título «Semana en el aula 2026-2027» y tres días de una semana de ejemplo con tarjetas grandes: el miércoles PT, AL y asociación, el jueves sin cole con logopedia por la tarde y el viernes de fiesta"
 vistas: [1, 5, 45, 46]
 tiempo: "45 minutos la primera vez para imprimir, plastificar, recortar y pegar el velcro. Después, 2 minutos cada semana"
 necesitas:
@@ -48,6 +48,7 @@ fuentes:
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-11-23
+actualizado: 2026-12-03
 destacado: false
 borrador: false
 ---

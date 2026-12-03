@@ -71,61 +71,6 @@
         display: block;
       }
 
-      /* ---------- Cómo montarlo, con letra de 11 puntos como el resto del texto para el adulto ---------- */
-      .montaje h1 {
-        font-size: 19pt;
-        margin-bottom: 1mm;
-      }
-
-      .montaje h2 {
-        font-size: 12.5pt;
-        margin: 2.6mm 0 1.4mm;
-      }
-
-      .montaje__intro,
-      .montaje__velcro {
-        font-size: 11pt;
-        line-height: 1.3;
-      }
-
-      .montaje__columnas {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        column-gap: 6mm;
-        align-items: start;
-      }
-
-      .montaje__piezas li,
-      .montaje__imprimir li,
-      .montaje__pasos p,
-      .montaje__resultado,
-      .montaje__cuidados.caja {
-        font-size: 11pt;
-        line-height: 1.28;
-      }
-
-      .montaje__piezas li {
-        grid-template-columns: 6.5mm auto 1fr;
-        padding: 1mm 2mm;
-      }
-
-      .montaje__piezas .montaje__icono {
-        width: 6.5mm;
-        height: 6.5mm;
-      }
-
-      .montaje__pasos li {
-        padding: 1.4mm 2mm;
-      }
-
-      .montaje__cantidad {
-        font-size: 13pt;
-      }
-
-      .montaje__cuidados h3 {
-        font-size: 12pt;
-      }
-
       /* ---------- Marcas de nivel: número dentro de un círculo, un cuadrado o un rombo ---------- */
       .nv {
         display: inline-grid;
@@ -509,12 +454,6 @@
         font-weight: 700;
         font-size: 11pt;
         color: var(--tx);
-      }
-
-      .vistazo .caja {
-        padding: 3mm 4mm;
-        font-size: 11pt;
-        line-height: 1.38;
       }
 
       /* ---------- Plantillas de la carta ---------- */
@@ -1149,9 +1088,6 @@
       <div class="pegatina" aria-hidden="true"><div>3 niveles<br />y 3 versiones</div></div>
     </section>
 
-    <!-- Cómo montarlo: la rellena herramientas/generar.mjs con los datos de la ficha -->
-    <section class="montaje" data-montaje></section>
-
     <!-- ======================================================================
          DE UN VISTAZO
          ====================================================================== -->
@@ -1160,7 +1096,7 @@
       <h1>De un vistazo</h1>
       <p class="vistazo__intro">
         Cada peque puede decir qué desea a su manera, también quien todavía no escribe o se comunica con un tablero. Hay tres
-        niveles y tres versiones de la carta. El nivel y la versión los elegís con cada peque y con su familia.
+        niveles y tres versiones de la carta. El nivel y la versión los elegís con cada peque.
       </p>
       <ul class="formas-decir">
         <li><div><img src="pictogramas/2511.png" alt="" /><img src="pictogramas/6612.png" alt="" /></div><strong>Pego o señalo</strong>Elige pictogramas y los pega, o los señala y un adulto los pega.</li>
@@ -1179,13 +1115,6 @@
         <tbody id="tabla-cartas"></tbody>
       </table>
       <ol class="mapa" id="mapa"></ol>
-      <div class="caja caja--amarilla">
-        <p>
-          <strong>La versión «Mi carta de deseos» sirve para todas las familias</strong>, crean lo que crean: cada peque decide
-          para quién es. Las de los Reyes Magos y Papá Noel son opcionales. Pregunta antes a las familias con la nota de la
-          página <span data-pagina="familias"></span>.
-        </p>
-      </div>
     </section>
 
     <!-- Las nueve plantillas (tres versiones en tres niveles) se generan con el guion del final -->
@@ -1240,19 +1169,6 @@
           <strong>Su letra vale.</strong> El currículo de Infantil de la Región de Murcia incluye la «Aproximación al código
           escrito desde las escrituras indeterminadas» (Decreto 196/2022, pág. 33109). No corrijas la carta.
         </li>
-      </ul>
-
-      <h2>Con cuidado</h2>
-      <ul>
-        <li>
-          <strong>Sin comparar.</strong> En clase no se comparan cartas ni se habla de qué regalos llegarán: no todas las
-          familias pueden o quieren hacer regalos.
-        </li>
-        <li>
-          <strong>Todas las familias.</strong> Si falta alguien importante, se dibuja en una casilla en blanco. El currículo
-          de Infantil incluye «La diversidad familiar» entre sus saberes (pág. 33084).
-        </li>
-        <li><strong>La carta es suya.</strong> Se la lleva a casa y no se publica en redes ni en la web del cole.</li>
       </ul>
 
       <div class="caja caja--azul">
@@ -1383,15 +1299,15 @@
     <script>
       // ---------------------------------------------------------------------
       // Números de página. Si cambia el orden de las hojas, hay que actualizarlos aquí
-      // y en «Qué imprimir» de la ficha.
+      // y en «Qué incluye» de la ficha.
       // ---------------------------------------------------------------------
       const PAGINAS = {
-        vistazo: 3,
-        plantillas: 4,
-        deseos: 13,
-        guia: 16,
-        familias: 17,
-        fuentes: 18,
+        vistazo: 2,
+        plantillas: 3,
+        deseos: 12,
+        guia: 15,
+        familias: 16,
+        fuentes: 17,
       };
 
       // ---------------------------------------------------------------------
@@ -1553,7 +1469,7 @@
           (nivel) => `<section class="hoja ancha carta c-${v.color}">
             ${cabecera(v, nivel)}
             ${CUERPOS[nivel - 1](v)}
-            <p class="pie-carta">${nivel < 3 ? 'Los pictogramas para pegar están en las páginas 13 a 15. ' : ''}${ATRIBUCION} Dibujos: IdEducando.</p>
+            <p class="pie-carta">${nivel < 3 ? `Los pictogramas para pegar están en las páginas ${PAGINAS.deseos} a ${PAGINAS.deseos + 2}. ` : ''}${ATRIBUCION} Dibujos: IdEducando.</p>
           </section>`,
         ),
       ).join('');
@@ -1597,7 +1513,7 @@
 
       const MAPA = [
         ['azul', 35717, 'Pictogramas para recortar', '44 deseos en cinco grupos y cuatro casillas para dibujar.', `Págs. ${PAGINAS.deseos} a ${PAGINAS.deseos + 2}`],
-        ['morado', 6556, 'Guía para el docente', 'Cómo acompañar a cada peque y qué cuidar.', `Pág. ${PAGINAS.guia}`],
+        ['morado', 6556, 'Guía para el docente', 'Los tres niveles y cómo acompañar a cada peque.', `Pág. ${PAGINAS.guia}`],
         ['coral', 2392, 'Nota para las familias', 'Para elegir la versión de la carta. Una para cada casa.', `Pág. ${PAGINAS.familias}`],
       ];
       document.getElementById('mapa').innerHTML = MAPA.map(

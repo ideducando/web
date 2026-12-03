@@ -33,11 +33,14 @@ const materiales = defineCollection({
     tiempo: opcional(z.string().optional()),
     necesitas: opcional(z.array(z.string()).default([])),
     // Instrucciones de montaje (src/lib/montaje.mjs). Si hay pasos, salen en la ficha
-    // y en la página 2 del PDF.
+    // y en la página 2 del PDF (salvo con montaje_pdf: false).
     imprimir: opcional(z.array(z.string()).default([])),
     pasos: opcional(z.array(z.string()).default([])),
     resultado: opcional(z.string().optional()),
     cuidados: opcional(z.array(z.string()).default([])),
+    // false: el PDF va sin la hoja «Cómo montarlo» y la ficha de la web la sigue enseñando (lo pidió el
+    // equipo el 03/12/2026 para la carta de deseos y las pausas activas).
+    montaje_pdf: opcional(z.boolean().default(true)),
     // Normativa, estudios o materiales en los que se apoya la ficha.
     fuentes: opcional(z.array(z.string()).default([])),
     autoria: z.string().default('Equipo IdEducando'),
