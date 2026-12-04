@@ -82,6 +82,7 @@ describe('lo que llega del formulario', () => {
   test('la versión de las condiciones es la fecha de su página', () => {
     const pagina = readFileSync(new URL('../../src/content/paginas/condiciones-del-montaje.md', import.meta.url), 'utf8');
     assert.equal(pagina.match(/^actualizado:\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1], CONDICIONES.version);
+    assert.ok(Number.isInteger(CONDICIONES.cambio) && CONDICIONES.cambio >= 1, 'cambio: 1, 2, 3…');
     assert.equal(CONDICIONES.ruta, '/condiciones-del-montaje/');
   });
 
@@ -116,7 +117,7 @@ describe('el aviso que llega a hola@', () => {
 
   test('dice que ha aceptado las condiciones y qué versión', () => {
     const aviso = correoMontaje({ base: WEB, ...leerPeticion(campos(BASICO)).datos, producto: CATALOGO[0] });
-    assert.match(aviso.textContent, /Condiciones: las ha aceptado \(versión del 4\/12\/2026\) https:\/\/www\.ideducando\.es\/condiciones-del-montaje\//);
+    assert.match(aviso.textContent, /Condiciones: las ha aceptado \(versión 2 del 4\/12\/2026\) https:\/\/www\.ideducando\.es\/condiciones-del-montaje\//);
     assert.match(aviso.htmlContent, /href="https:\/\/www\.ideducando\.es\/condiciones-del-montaje\/"/);
   });
 

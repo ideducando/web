@@ -219,16 +219,17 @@ export function correoMontaje({ base, nombre, correo, telefono, producto }) {
   const donde = producto.origen === 'tienda' ? 'Tienda' : 'Material gratuito';
   const enlace = (href, texto) => `<a href="${escapar(href)}" style="color:${COLOR.enlace};">${escapar(texto)}</a>`;
   const sinDato = 'No lo ha dejado';
-  // La versión de las condiciones que aceptó, «4/12/2026», con el enlace a la página.
+  // La versión de las condiciones que aceptó, «del 4/12/2026» o, si la página cambió más de una vez ese día,
+  // «2 del 4/12/2026», con el enlace a la página.
   const [ano, mes, dia] = CONDICIONES.version.split('-').map(Number);
-  const version = `${dia}/${mes}/${ano}`;
+  const version = `${CONDICIONES.cambio > 1 ? `${CONDICIONES.cambio} ` : ''}del ${dia}/${mes}/${ano}`;
   const condiciones = absoluta(CONDICIONES.ruta);
   const filas = [
     ['Nombre', escapar(nombre)],
     ['Correo', correo ? enlace(`mailto:${correo}`, correo) : sinDato],
     ['Teléfono', telefono ? enlace(`tel:${telefonoParaLlamar(telefono)}`, telefonoParaLeer(telefono)) : sinDato],
     ['Material', `${enlace(absoluta(producto.ficha), producto.titulo)} (${donde})`],
-    ['Condiciones', `Las ha aceptado: ${enlace(condiciones, 'condiciones del montaje')} (versión del ${version})`],
+    ['Condiciones', `Las ha aceptado: ${enlace(condiciones, 'condiciones del montaje')} (versión ${version})`],
   ];
   const celda = `border-top:1px solid ${COLOR.linea};vertical-align:top;`;
   const tabla =
@@ -268,7 +269,7 @@ export function correoMontaje({ base, nombre, correo, telefono, producto }) {
     `Correo: ${correo || sinDato}`,
     `Teléfono: ${telefono ? telefonoParaLeer(telefono) : sinDato}`,
     `Material: ${producto.titulo} (${donde}) ${absoluta(producto.ficha)}`,
-    `Condiciones: las ha aceptado (versión del ${version}) ${condiciones}`,
+    `Condiciones: las ha aceptado (versión ${version}) ${condiciones}`,
     '',
     contestar,
     ...(arasaac ? ['', arasaac] : []),
