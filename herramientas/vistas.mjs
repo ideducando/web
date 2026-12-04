@@ -4,7 +4,7 @@
 // Uso (desde la carpeta herramientas, después de generar los PDF):
 //   npm run vistas                                   todo el material gratuito
 //   npm run vistas -- agenda-visual-semanal          solo uno
-//   FUENTES_PAGO=/ruta/material-de-pago npm run vistas -- tienda    la tienda (o un producto: tienda/me-llamo-error)
+//   FUENTES_PAGO=/ruta/material-de-pago npm run vistas -- tienda    la tienda (o un producto: tienda/ortografia-por-reglas)
 //
 // 1. Material gratuito. Lee cada PDF de public/descargas y guarda en public/vistas/<id>/ la página 1 y las
 //    siguientes, hasta 5 (sin la hoja «Cómo montarlo», que ya sale en la ficha). Si la ficha tiene el campo

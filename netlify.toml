@@ -78,3 +78,72 @@
   from = "/mi-bolsa/"
   to = "/mi-mochila/"
   status = 301
+
+# Los cuentos salieron de la web y del repositorio público el 04/12/2026 (José): se guardan en el repositorio
+# privado. Quien tenga guardada una dirección antigua (también los enlaces de los correos de la mochila) llega
+# al catálogo o a la tienda.
+[[redirects]]
+  from = "/material-gratuito/me-llamo-error-pictogramas/"
+  to = "/material-gratuito/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/descargas/me-llamo-error-pictogramas.pdf"
+  to = "/material-gratuito/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/material-gratuito/me-llamo-valor-pictogramas/"
+  to = "/material-gratuito/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/descargas/me-llamo-valor-pictogramas.pdf"
+  to = "/material-gratuito/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/material-gratuito/me-llamo-bocadillo-pictogramas/"
+  to = "/material-gratuito/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/descargas/me-llamo-bocadillo-pictogramas.pdf"
+  to = "/material-gratuito/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tienda/me-llamo-error/"
+  to = "/tienda/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tienda/me-llamo-valor/"
+  to = "/tienda/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tienda/me-llamo-bocadillo/"
+  to = "/tienda/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tienda/caracola-de-la-calma/"
+  to = "/tienda/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tienda/cola-con-cola/"
+  to = "/tienda/"
+  status = 301
+  force = true

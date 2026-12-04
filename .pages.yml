@@ -324,7 +324,7 @@ content:
       - name: fuente
         label: Archivo de pago en la carpeta privada
         type: string
-        description: "Ruta dentro de la carpeta privada del material de pago, por ejemplo libros/me-llamo-error.pdf. Ese archivo no se sube nunca aquí: las fotos se hacen con npm run vistas -- tienda."
+        description: "Ruta dentro de la carpeta privada del material de pago, por ejemplo cuadernillo-ortografia/ortografia-por-reglas.pdf. Ese archivo no se sube nunca aquí: las fotos se hacen con npm run vistas -- tienda."
       - name: solo_muestra
         label: La fuente es solo una muestra
         type: boolean
