@@ -17,7 +17,7 @@ Logo: marca/simbolo.svg (una bombilla con un niño dentro) y los PNG de la carpe
 - Accesible: contraste AA, textos claros, todo usable con teclado e imágenes con texto alternativo.
 - Sin cookies de seguimiento. Las visitas se cuentan con Umami Cloud, sin cookies ni datos personales (José, 26/11/2026).
 - En castellano de España.
-- La web no pide que le avisen de errores (Carlos y José, 04/12/2026): en Contacto, en las páginas y en los PDF no se lee «si encuentras un error» ni «un fallo». Para escribirnos se ofrece contar dudas, ideas de material o cómo lo han usado.
+- La web no pide que le avisen de errores (Carlos y José, 04/12/2026): en Contacto, en las páginas y en los PDF no se lee «si encuentras un error», «si ves un error» ni «un fallo». Para escribirnos se ofrece contar dudas, ideas de material o cómo lo han usado.
 
 ## Estado (octubre de 2026)
 - Prioridad: la web y el material gratuito.
