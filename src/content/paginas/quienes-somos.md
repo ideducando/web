@@ -2,7 +2,7 @@
 titulo: "Quiénes somos"
 entradilla: "Un proyecto pequeño de la Región de Murcia que hace el material que nos habría gustado encontrar cuando lo necesitábamos."
 descripcion: "IdEducando: material gratuito de Pedagogía Terapéutica e Infantil para docentes y familias, y recursos para opositar en la Región de Murcia."
-actualizado: 2026-10-28
+actualizado: 2026-12-04
 borrador: false
 ---
 
@@ -47,6 +47,6 @@ Somos un equipo de la Región de Murcia: maestras especialistas en Pedagogía Te
 
 ## Escríbenos
 
-Si echas en falta un material, encuentras un error o quieres contarnos cómo lo has usado en tu aula o en casa, escríbenos a [hola@ideducando.es](mailto:hola@ideducando.es).
+Si echas en falta un material o quieres contarnos cómo lo has usado en tu aula o en casa, escríbenos a [hola@ideducando.es](mailto:hola@ideducando.es).
 
 También estamos en [Instagram](https://www.instagram.com/ideducando/) y en [Pinterest](https://www.pinterest.com/ideducando/), como @ideducando.
