@@ -25,7 +25,7 @@ La regla alcanza también a lo que se hace con ellos: los materiales con pictogr
 
 Solo el Gobierno de Aragón, su titular, puede autorizar un uso comercial, y tiene que hacerlo por escrito. Sus condiciones de uso prohíben cualquier otro uso «sin la autorización por escrito de los titulares del “Copyright”».
 
-Nosotros no tenemos ese permiso: lo consultamos con ARASAAC en octubre de 2026 y nos confirmó que no lo da para vender sus pictogramas. Por eso:
+Nosotros no tenemos ese permiso. Por eso:
 
 - Todo nuestro material con pictogramas de ARASAAC es gratis y lo será siempre ([por qué](/quienes-somos/#gratis-siempre)).
 - Nada de la [tienda](/tienda/) lleva pictogramas de ARASAAC.
