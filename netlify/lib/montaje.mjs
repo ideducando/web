@@ -15,8 +15,9 @@ const PRODUCTO = /^(material|tienda):[a-z0-9-]{1,100}$/;
 // «version» es la fecha de su campo «actualizado» (la prueba lo comprueba con npm test) y «cambio» cuenta las
 // veces que la página cambia ese mismo día (1, 2, 3…); con una fecha nueva vuelve a 1. La 1 del 4/12/2026 decía
 // «IdEducando solo se hace responsable del montaje de su material y no comercializa los pictogramas de ARASAAC»;
-// la 2 empieza con «Pido a IdEducando que me imprima y monte este material».
-export const CONDICIONES = { ruta: '/condiciones-del-montaje/', version: '2026-12-04', cambio: 2 };
+// la 2 empieza con «Pido a IdEducando que me imprima y monte este material»; la 3 dice qué se cobra: el material
+// de la tienda, que es idea nuestra, y el trabajo de montarlo, con su tiempo y su esfuerzo; del gratuito, solo el montaje.
+export const CONDICIONES = { ruta: '/condiciones-del-montaje/', version: '2026-12-04', cambio: 3 };
 
 /** El nombre, limpio; vacío si no vale. */
 export function limpiarNombre(texto) {

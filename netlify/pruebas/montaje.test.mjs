@@ -117,7 +117,7 @@ describe('el aviso que llega a hola@', () => {
 
   test('dice que ha aceptado las condiciones y qué versión', () => {
     const aviso = correoMontaje({ base: WEB, ...leerPeticion(campos(BASICO)).datos, producto: CATALOGO[0] });
-    assert.match(aviso.textContent, /Condiciones: las ha aceptado \(versión 2 del 4\/12\/2026\) https:\/\/www\.ideducando\.es\/condiciones-del-montaje\//);
+    assert.match(aviso.textContent, /Condiciones: las ha aceptado \(versión 3 del 4\/12\/2026\) https:\/\/www\.ideducando\.es\/condiciones-del-montaje\//);
     assert.match(aviso.htmlContent, /href="https:\/\/www\.ideducando\.es\/condiciones-del-montaje\/"/);
   });
 

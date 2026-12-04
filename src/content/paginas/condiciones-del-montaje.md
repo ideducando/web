@@ -8,9 +8,10 @@ borrador: false
 
 ## Qué cobramos y qué no
 
-- **Cobramos el trabajo de montarlo**: imprimir, recortar, plastificar, encuadernar y poner el velcro o las anillas. También lo que se gasta al hacerlo, como el papel y las fundas de plastificar.
+- **Cobramos nuestro material.** Lo de la [tienda](/tienda/) es idea nuestra y lo hacemos nosotros, sin pictogramas de ARASAAC. Es de pago: pagas el material y, si además lo quieres montado, el montaje.
+- **Cobramos el trabajo de montarlo**: el tiempo y el esfuerzo de imprimir, recortar, plastificar, encuadernar y poner el velcro o las anillas. También lo que se gasta al hacerlo, como el papel y las fundas de plastificar.
+- **El material gratuito sigue siendo gratis.** Puedes descargarlo e imprimirlo tú siempre que quieras. Si nos pides que te lo montemos, pagas solo el montaje. Pedirlo montado es para quien no tiene tiempo o no tiene con qué hacerlo.
 - **Los pictogramas de ARASAAC son gratis y no se pueden comercializar.** No los cobramos nunca: no son nuestros y su licencia no deja venderlos.
-- **El PDF sigue siendo gratis.** Puedes descargarlo e imprimirlo tú siempre que quieras. Pedirlo montado es para quien no tiene tiempo o le falta material para hacerlo.
 - **Aún no hay precios en la web.** Cuando nos dejas tus datos, el equipo se pone en contacto contigo para hablar de tu encargo.
 
 ## Por qué no se pueden vender los pictogramas de ARASAAC
@@ -36,7 +37,7 @@ En el formulario de «¿Lo necesitas montado?» hay una casilla que dice: «Pido
 
 1. **Nos lo pides tú.** Eres tú quien nos pide que te imprimamos y montemos el material que quieras, con los pictogramas que elijas. Si eliges los de ARASAAC, la petición es tuya.
 2. **Es para tu uso, sin fines comerciales.** Para trabajar con él en casa o en el cole. No lo vas a vender ni a meter en un producto de pago.
-3. **Sabes lo que pagas.** El trabajo de montarlo y lo que se gasta al hacerlo. Los pictogramas de ARASAAC y el PDF, nunca.
+3. **Sabes lo que pagas.** El trabajo de montarlo, con su tiempo y su esfuerzo, y lo que se gasta al hacerlo. Si es material de la tienda, también el material, que es idea nuestra. Los pictogramas de ARASAAC, nunca.
 
 ## Por qué te lo pedimos
 
