@@ -130,6 +130,14 @@ describe('el aviso que llega a hola@', () => {
     assert.match(aviso.textContent, /nunca los pictogramas/);
   });
 
+  test('deja claro que lo pide esa persona y que ARASAAC es gratis y no se puede comercializar', () => {
+    const datos = leerPeticion(campos({ ...BASICO, correo: '', telefono: '612345678' })).datos;
+    const aviso = correoMontaje({ base: WEB, ...datos, producto: CATALOGO[1] });
+    assert.match(aviso.textContent, /os pide que le imprimáis y montéis «/);
+    assert.match(aviso.textContent, /pictogramas de ARASAAC, que son gratis y no se pueden comercializar/);
+    assert.match(aviso.textContent, /Lo pide esta persona para su uso/);
+  });
+
   test('lo que viene del catálogo también se escapa', () => {
     const raro = { ...CATALOGO[0], titulo: 'Juego <b>& </b>' };
     const aviso = correoMontaje({ base: WEB, ...leerPeticion(campos(BASICO)).datos, producto: raro });
