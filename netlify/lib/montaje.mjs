@@ -10,6 +10,11 @@ const NOMBRE = /^[\p{L}\p{M}][\p{L}\p{M} '’.-]{0,79}$/u;
 // «material:agenda-visual» o «tienda:kit-para-montar»: de dónde viene y su identificador.
 const PRODUCTO = /^(material|tienda):[a-z0-9-]{1,100}$/;
 
+// Condiciones del montaje (José, 04/12/2026): la casilla es obligatoria y el aviso a hola@ dice qué versión
+// aceptó la persona. Si cambia la página src/content/paginas/condiciones-del-montaje.md, la fecha de aquí
+// tiene que ser la de su campo «actualizado»: la prueba lo comprueba (npm test).
+export const CONDICIONES = { ruta: '/condiciones-del-montaje/', version: '2026-12-04' };
+
 /** El nombre, limpio; vacío si no vale. */
 export function limpiarNombre(texto) {
   const nombre = String(texto ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
@@ -42,7 +47,8 @@ export function telefonoParaLeer(telefono) {
 
 /**
  * Comprueba el formulario (URLSearchParams). Devuelve { error } con el nombre del campo que falla, o
- * { datos: { nombre, correo, telefono, producto } } con todo limpio.
+ * { datos: { nombre, correo, telefono, producto } } con todo limpio. Sin aceptar las condiciones del
+ * montaje y la política de privacidad no pasa nada.
  */
 export function leerPeticion(campos) {
   const nombre = limpiarNombre(campos.get('nombre'));
@@ -55,6 +61,7 @@ export function leerPeticion(campos) {
   if (telefono === null) return { error: 'telefono' };
   if (!correo && !telefono) return { error: 'contacto' };
 
+  if (campos.get('condiciones') !== 'si') return { error: 'condiciones' };
   if (campos.get('privacidad') !== 'si') return { error: 'privacidad' };
 
   const producto = String(campos.get('producto') ?? '').trim();

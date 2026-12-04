@@ -4,7 +4,7 @@
 // de la marca. Lo que llega del formulario se escapa antes de entrar en el correo, y los enlaces salen
 // siempre de los catálogos de la web.
 import { REMITENTE } from './brevo.mjs';
-import { telefonoParaLeer, telefonoParaLlamar } from './montaje.mjs';
+import { CONDICIONES, telefonoParaLeer, telefonoParaLlamar } from './montaje.mjs';
 
 const COLOR = {
   crema: '#FFF6E6',
@@ -219,11 +219,16 @@ export function correoMontaje({ base, nombre, correo, telefono, producto }) {
   const donde = producto.origen === 'tienda' ? 'Tienda' : 'Material gratuito';
   const enlace = (href, texto) => `<a href="${escapar(href)}" style="color:${COLOR.enlace};">${escapar(texto)}</a>`;
   const sinDato = 'No lo ha dejado';
+  // La versión de las condiciones que aceptó, «4/12/2026», con el enlace a la página.
+  const [ano, mes, dia] = CONDICIONES.version.split('-').map(Number);
+  const version = `${dia}/${mes}/${ano}`;
+  const condiciones = absoluta(CONDICIONES.ruta);
   const filas = [
     ['Nombre', escapar(nombre)],
     ['Correo', correo ? enlace(`mailto:${correo}`, correo) : sinDato],
     ['Teléfono', telefono ? enlace(`tel:${telefonoParaLlamar(telefono)}`, telefonoParaLeer(telefono)) : sinDato],
     ['Material', `${enlace(absoluta(producto.ficha), producto.titulo)} (${donde})`],
+    ['Condiciones', `Las ha aceptado: ${enlace(condiciones, 'condiciones del montaje')} (versión del ${version})`],
   ];
   const celda = `border-top:1px solid ${COLOR.linea};vertical-align:top;`;
   const tabla =
@@ -240,8 +245,9 @@ export function correoMontaje({ base, nombre, correo, telefono, producto }) {
   const contestar = correo
     ? 'Para contestar por correo, responde a este mensaje: le llega a esa persona.'
     : 'No ha dejado correo: llámala o escríbele al teléfono.';
+  // Como una copistería (José, 02/12 y 04/12/2026): se cobra el trabajo de montarlo, nunca los pictogramas.
   const arasaac = producto.arasaac
-    ? 'Lleva pictogramas de ARASAAC: el PDF es gratis siempre. Hasta tener por escrito la respuesta de ARASAAC, no se cobra por montarlo.'
+    ? 'Lleva pictogramas de ARASAAC: el PDF es gratis siempre. Se cobra solo el trabajo de montarlo y lo que se gasta al hacerlo, nunca los pictogramas ni el contenido del material, como dicen las condiciones que ha aceptado.'
     : '';
   const borrar = 'Cuando cerréis la petición, borrad este correo: en la política de privacidad decimos que la guardamos como mucho un año.';
   const { html: pieHtml, texto: pieTexto } = pie(base, 'Te llega porque alguien ha rellenado «¿Lo necesitas montado?» en la web.');
@@ -261,6 +267,7 @@ export function correoMontaje({ base, nombre, correo, telefono, producto }) {
     `Correo: ${correo || sinDato}`,
     `Teléfono: ${telefono ? telefonoParaLeer(telefono) : sinDato}`,
     `Material: ${producto.titulo} (${donde}) ${absoluta(producto.ficha)}`,
+    `Condiciones: las ha aceptado (versión del ${version}) ${condiciones}`,
     '',
     contestar,
     ...(arasaac ? ['', arasaac] : []),

@@ -1,10 +1,18 @@
 // Pruebas de «¿Lo necesitas montado?»: npm test.
 // No mandan ningún correo: el catálogo de la web y Brevo se sustituyen por respuestas de mentira.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { after, before, describe, test } from 'node:test';
 import montaje, { AVISOS_AL_DIA } from '../functions/montaje.mjs';
 import { correoMontaje } from '../lib/correos.mjs';
-import { leerPeticion, limpiarNombre, limpiarTelefono, telefonoParaLeer, telefonoParaLlamar } from '../lib/montaje.mjs';
+import {
+  CONDICIONES,
+  leerPeticion,
+  limpiarNombre,
+  limpiarTelefono,
+  telefonoParaLeer,
+  telefonoParaLlamar,
+} from '../lib/montaje.mjs';
 
 const WEB = 'https://www.ideducando.es';
 const CATALOGO = [
@@ -26,7 +34,13 @@ const CATALOGO = [
 ];
 
 const campos = (datos) => new URLSearchParams(datos);
-const BASICO = { nombre: 'María López', correo: 'maria@ejemplo.es', privacidad: 'si', producto: 'material:agenda-visual' };
+const BASICO = {
+  nombre: 'María López',
+  correo: 'maria@ejemplo.es',
+  condiciones: 'si',
+  privacidad: 'si',
+  producto: 'material:agenda-visual',
+};
 
 describe('lo que llega del formulario', () => {
   test('vale con el correo o con el teléfono', () => {
@@ -58,6 +72,19 @@ describe('lo que llega del formulario', () => {
     assert.deepEqual(leerPeticion(campos({ ...BASICO, telefono: '612 34' })), { error: 'telefono' });
   });
 
+  test('sin aceptar las condiciones del montaje, no', () => {
+    assert.deepEqual(leerPeticion(campos({ ...BASICO, condiciones: '' })), { error: 'condiciones' });
+    const { condiciones, ...sinCasilla } = BASICO;
+    assert.deepEqual(leerPeticion(campos(sinCasilla)), { error: 'condiciones' });
+    assert.deepEqual(leerPeticion(campos({ ...BASICO, condiciones: 'on' })), { error: 'condiciones' });
+  });
+
+  test('la versión de las condiciones es la fecha de su página', () => {
+    const pagina = readFileSync(new URL('../../src/content/paginas/condiciones-del-montaje.md', import.meta.url), 'utf8');
+    assert.equal(pagina.match(/^actualizado:\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1], CONDICIONES.version);
+    assert.equal(CONDICIONES.ruta, '/condiciones-del-montaje/');
+  });
+
   test('privacidad y producto', () => {
     assert.deepEqual(leerPeticion(campos({ ...BASICO, privacidad: '' })), { error: 'privacidad' });
     assert.deepEqual(leerPeticion(campos({ ...BASICO, producto: '../secreto' })), { error: 'producto' });
@@ -87,6 +114,12 @@ describe('el aviso que llega a hola@', () => {
     assert.doesNotMatch(aviso.textContent, /ARASAAC/);
   });
 
+  test('dice que ha aceptado las condiciones y qué versión', () => {
+    const aviso = correoMontaje({ base: WEB, ...leerPeticion(campos(BASICO)).datos, producto: CATALOGO[0] });
+    assert.match(aviso.textContent, /Condiciones: las ha aceptado \(versión del 4\/12\/2026\) https:\/\/www\.ideducando\.es\/condiciones-del-montaje\//);
+    assert.match(aviso.htmlContent, /href="https:\/\/www\.ideducando\.es\/condiciones-del-montaje\/"/);
+  });
+
   test('sin correo, se contesta desde hola@ y se recuerda lo de ARASAAC', () => {
     const datos = leerPeticion(campos({ ...BASICO, correo: '', telefono: '612345678' })).datos;
     const aviso = correoMontaje({ base: WEB, ...datos, producto: CATALOGO[1] });
@@ -94,6 +127,7 @@ describe('el aviso que llega a hola@', () => {
     assert.match(aviso.htmlContent, /tel:\+34612345678/);
     assert.match(aviso.textContent, /Teléfono: 612 345 678/);
     assert.match(aviso.textContent, /ARASAAC/);
+    assert.match(aviso.textContent, /nunca los pictogramas/);
   });
 
   test('lo que viene del catálogo también se escapa', () => {
@@ -166,6 +200,13 @@ describe('la función de Netlify', () => {
   test('a los robots se les contesta como si nada', async () => {
     const respuesta = await pedir({ ...BASICO, sitio_web: 'https://spam.example' });
     assert.deepEqual(await respuesta.json(), { enviado: true });
+    assert.equal(enviados.length, 0);
+  });
+
+  test('sin aceptar las condiciones, error 400 y no manda nada', async () => {
+    const respuesta = await pedir({ ...BASICO, condiciones: '' });
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), { error: 'condiciones' });
     assert.equal(enviados.length, 0);
   });
 
