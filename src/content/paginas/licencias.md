@@ -1,7 +1,7 @@
 ---
 titulo: "Licencias y créditos"
 entradilla: "Todos nuestros materiales gratuitos se pueden descargar y usar en el aula y en casa. Aquí tienes lo que permite cada licencia y cómo citarlos."
-actualizado: 2026-11-24
+actualizado: 2026-12-04
 borrador: false
 ---
 
@@ -27,6 +27,8 @@ Siempre que:
 - **Compartas tus adaptaciones con la misma licencia.**
 
 Es la misma licencia de los pictogramas de ARASAAC, como pide ARASAAC para lo que se hace con ellos.
+
+Si nos pides uno montado, cobramos solo el trabajo de montarlo, nunca los pictogramas: lo explicamos en las [condiciones del montaje](/condiciones-del-montaje/).
 
 ### Sin pictogramas de ARASAAC: todos los derechos reservados
 

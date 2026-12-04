@@ -4,6 +4,9 @@
 // formulario de ese material, con su nombre arriba: el nombre y el correo o el teléfono, al menos uno. La petición
 // llega a hola@ con la función de Netlify netlify/functions/montaje.mjs, que añade el material y su enlace.
 // La web no guarda nada y no anuncia precios. Sin JavaScript, el botón abre un correo a hola@ con el mensaje empezado.
+// Condiciones (José, 04/12/2026): sin marcar la casilla del recuadro amarillo no se envía nada. Dice que IdEducando solo
+// se hace responsable del montaje de su material y no comercializa los pictogramas de ARASAAC, y enlaza a
+// /condiciones-del-montaje/, donde se explica todo. El correo de quien no tiene JavaScript ya lleva la misma frase.
 import sitio from '../data/sitio.json';
 import { ruta } from '../lib/rutas';
 import Icono from './Icono.astro';
@@ -18,6 +21,7 @@ interface Props {
 
 const { producto, titulo, gratis = false } = Astro.props;
 const corto = titulo.split(/:\s/)[0];
+const condiciones = ruta('/condiciones-del-montaje/');
 const lineas = [
   'Hola, equipo de IdEducando:',
   '',
@@ -25,6 +29,8 @@ const lineas = [
   '',
   'Me llamo: ',
   'Mi teléfono, si preferís llamarme: ',
+  '',
+  `Acepto las condiciones del montaje: ${new URL(condiciones, Astro.site).href}`,
   '',
   'Gracias.',
 ];
@@ -107,6 +113,14 @@ const enlace =
         <input id="montado-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" />
       </div>
 
+      <div class="casilla montado__condiciones">
+        <input id="montado-condiciones" name="condiciones" type="checkbox" value="si" required />
+        <label for="montado-condiciones">
+          IdEducando solo se hace responsable del montaje de su material y no comercializa los pictogramas de
+          ARASAAC. <strong>Acepto las <a href={condiciones}>condiciones del montaje</a>.</strong>
+        </label>
+      </div>
+
       <div class="casilla">
         <input id="montado-privacidad" name="privacidad" type="checkbox" value="si" required />
         <label for="montado-privacidad">
@@ -182,6 +196,7 @@ const enlace =
     correo: 'Revisa tu correo: parece que le falta algo, como la @ o el final (.es, .com…).',
     telefono: 'Revisa el teléfono: escribe solo los números, 9 cifras o con el prefijo si es de fuera de España.',
     contacto: 'Déjanos tu correo o tu teléfono para poder contestarte.',
+    condiciones: 'Para pedirlo montado necesitamos que aceptes las condiciones del montaje.',
     privacidad: 'Para contactarte necesitamos que aceptes la política de privacidad.',
     producto: 'No encontramos este material. Recarga la página y vuelve a probar.',
     prisa: 'Has hecho varios intentos seguidos. Espera unos minutos y vuelve a probar.',
@@ -206,6 +221,8 @@ const enlace =
       nombre: elemento<HTMLInputElement>('#montado-nombre'),
       correo: elemento<HTMLInputElement>('#montado-correo'),
       telefono: elemento<HTMLInputElement>('#montado-telefono'),
+      condiciones: elemento<HTMLInputElement>('#montado-condiciones'),
+      privacidad: elemento<HTMLInputElement>('#montado-privacidad'),
     };
 
     // Con JavaScript, el botón abre el formulario aquí mismo; sin él, queda el enlace que abre un correo.
@@ -462,6 +479,14 @@ const enlace =
     height: 1.35rem;
     margin: 0.15rem 0 0;
     accent-color: var(--azul);
+  }
+
+  /* El recuadro de las condiciones: que se vea antes de enviar. Fondo claro para que el enlace llegue al contraste AA. */
+  .montado__condiciones {
+    padding: 0.75rem 0.9rem;
+    border: 3px solid var(--amarillo);
+    border-radius: var(--radio-pequeno);
+    background: var(--papel);
   }
 
   /* Campo trampa para robots: fuera de la vista y del orden del teclado. */

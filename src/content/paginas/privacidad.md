@@ -1,7 +1,7 @@
 ---
 titulo: "Privacidad"
 entradilla: "Esta web no te sigue: no usa cookies de seguimiento y cuenta las visitas sin saber quién eres. Aquí te contamos qué datos tratamos y para qué."
-actualizado: 2026-12-01
+actualizado: 2026-12-04
 borrador: false
 ---
 
@@ -45,7 +45,7 @@ Lo mismo vale para el botón «Ponte en contacto con nosotros» de la [tienda](/
 
 En las fichas del material que hay que montar y en la [tienda](/tienda/) puedes pedirnos que te contactemos para tenerlo montado.
 
-**Qué datos.** Tu nombre, tu correo o tu teléfono (al menos uno de los dos) y el material que te interesa.
+**Qué datos.** Tu nombre, tu correo o tu teléfono (al menos uno de los dos), el material que te interesa y que has aceptado las [condiciones del montaje](/condiciones-del-montaje/).
 
 **Para qué.** Para ponernos en contacto contigo y hablar de tu petición. No te apuntamos a ninguna lista ni te mandamos publicidad.
 
