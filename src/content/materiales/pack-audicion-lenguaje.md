@@ -7,11 +7,11 @@ etapas: [infantil, primaria]
 necesidades: [tdl, dificultades-aprendizaje]
 edades: "De 3 a 8 años"
 formato: "PDF imprimible (A4)"
-paginas: 21
+paginas: 20
 archivo: /descargas/pack-audicion-lenguaje.pdf
 portada: /portadas/pack-audicion-lenguaje.webp
 portada_alt: "Portada del material: el título «Pack de Audición y Lenguaje» sobre fondo crema, una ruleta con los pictogramas de ratón, rana, rosa, perro, burro y gorro con su flecha, y tres tarjetas de loto: sol, taza y fresa"
-vistas: [1, 5, 6, 11, 17]
+vistas: [1, 4, 5, 10, 16]
 tiempo: "1 hora y media para imprimir, plastificar y recortar los lotos y las ruletas"
 necesitas:
   - "9 hojas de cartulina blanca A4 de 160 g: 6 para los lotos y 3 para las ruletas"
@@ -23,9 +23,9 @@ necesitas:
   - "1 punzón, 1 rollo de cinta adhesiva y 1 rotulador permanente"
   - "Tijeras e impresora, mejor a color"
 imprimir:
-  - "Páginas 11 a 19 en cartulina, a color y al 100 % («Tamaño real»): así cada tarjeta mide 46 × 46 mm y tapa su casilla, y cada ruleta mide 108 mm."
-  - "Páginas 6 a 10 y 20 en folio, una copia por alumno o alumna: el registro, las fichas de conciencia fonológica y la nota para su familia."
-  - "Las páginas 3 a 5 y la 21 se pueden leer en pantalla."
+  - "Páginas 10 a 18 en cartulina, a color y al 100 % («Tamaño real»): así cada tarjeta mide 46 × 46 mm y tapa su casilla, y cada ruleta mide 108 mm."
+  - "Páginas 5 a 9 y 19 en folio, una copia por alumno o alumna: el registro, las fichas de conciencia fonológica y la nota para su familia."
+  - "Las páginas 2 a 4 y la 20 se pueden leer en pantalla."
 pasos:
   - "Plastifica cada hoja de cartulina entera, en su funda."
   - "Lotos: corta por la línea de puntos larga para separar el tablero de las tarjetas. Después, recorta las 6 tarjetas por su línea de puntos y redondea las esquinas."
@@ -38,6 +38,7 @@ cuidados:
   - "Los encuadernadores, las tarjetas y las fichas son piezas pequeñas: lejos de quien todavía se lleva cosas a la boca, y siempre con un adulto cerca."
   - "Si la flecha gira mal, afloja un poco las patas del encuadernador."
   - "Se limpian con un paño húmedo."
+montaje_pdf: false
 fuentes:
   - "Bosch, L. (1983). El desarrollo fonológico infantil: una prueba para su evaluación. Anuario de Psicología, 28, 85-114. hdl.handle.net/2445/121447"
   - "McLeod, S. y Crowe, K. (2018). Children's consonant acquisition in 27 languages: A cross-linguistic review. American Journal of Speech-Language Pathology, 27(4), 1546-1571. DOI: 10.1044/2018_AJSLP-17-0100"
@@ -64,14 +65,14 @@ Está pensado sobre todo para el alumnado con trastorno del desarrollo del lengu
 
 ## Qué incluye
 
-1. **Guía para el maestro o la maestra de AL** (páginas 3 y 4): qué hay en el pack, en qué orden usarlo, cómo se juega, cuánto tiempo y cuándo consultar con el equipo de orientación.
-2. **Tabla orientativa** (página 5): a qué edad suelen salir los sonidos, con el aviso de que no sirve para diagnosticar.
-3. **Registro de articulación** (páginas 6 y 7): cada sonido al principio, en medio y al final de la palabra, los grupos, los diptongos y un resumen. Con un código sencillo para anotar los errores: omisión, sustitución, distorsión y adición.
-4. **Conciencia fonológica en tres niveles** (páginas 8 a 10): las sílabas, el primer sonido y, al final, unir y separar sonidos con letras.
-5. **Seis lotos** (páginas 11 a 16), cada uno con un tablero de 6 casillas y sus 6 tarjetas para recortar: la s, la z, la r suave, la rr, los grupos con l y los grupos con r.
-6. **Seis ruletas** (páginas 17 a 19), de los mismos sonidos y con otras palabras, con una flecha que se sujeta con un encuadernador.
-7. **Nota para las familias** en lectura fácil (página 20), con un hueco para escribir qué sonido y qué palabras se trabajan esa semana.
-8. **Fuentes y créditos** (página 21).
+1. **Guía para el maestro o la maestra de AL** (páginas 2 y 3): qué hay en el pack, en qué orden usarlo, cómo se juega, cuánto tiempo y cuándo consultar con el equipo de orientación.
+2. **Tabla orientativa** (página 4): a qué edad suelen salir los sonidos, con el aviso de que no sirve para diagnosticar.
+3. **Registro de articulación** (páginas 5 y 6): cada sonido al principio, en medio y al final de la palabra, los grupos, los diptongos y un resumen. Con un código sencillo para anotar los errores: omisión, sustitución, distorsión y adición.
+4. **Conciencia fonológica en tres niveles** (páginas 7 a 9): las sílabas, el primer sonido y, al final, unir y separar sonidos con letras.
+5. **Seis lotos** (páginas 10 a 15), cada uno con un tablero de 6 casillas y sus 6 tarjetas para recortar: la s, la z, la r suave, la rr, los grupos con l y los grupos con r.
+6. **Seis ruletas** (páginas 16 a 18), de los mismos sonidos y con otras palabras, con una flecha que se sujeta con un encuadernador.
+7. **Nota para las familias** en lectura fácil (página 19), con un hueco para escribir qué sonido y qué palabras se trabajan esa semana.
+8. **Fuentes y créditos** (página 20).
 
 ## Cómo usarlo
 
