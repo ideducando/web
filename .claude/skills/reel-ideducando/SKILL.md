@@ -42,8 +42,10 @@ Se repasan antes de escribir el guion y otra vez con las muestras.
 - Nada de precios: la web no vende todavía. Lo montado y lo de la tienda se piden escribiendo, sin cifras.
 - Montado (José, 02/12/2026): se monta con los pictogramas que elija cada persona y se cobra el trabajo de
   montarlo (imprimir, plastificar, encuadernar, poner anillas y velcro, enviar), como hace una copistería. Los
-  pictogramas de ARASAAC no se venden nunca. En los reels se dice «con los pictogramas de tu elección», sin nombrar
-  RORESMO ni ARASAAC, y en las escenas solo salen dibujos propios de la biblioteca. Lo gratuito sigue gratis.
+  pictogramas de ARASAAC no se venden nunca. En los reels y en redes (José, 04/12/2026) se dice que lo montamos
+  «con los pictogramas que tú decidas» y, siempre que se hable del montaje, que «los pictogramas de ARASAAC son
+  gratis y no se pueden comercializar», en la voz y en el texto del post. RORESMO no se nombra. En las escenas solo
+  salen dibujos propios de la biblioteca. Lo gratuito sigue gratis.
 - RORESMO, nuestros pictogramas, es un trabajo en construcción: no sale en los reels hasta que José lo diga.
 - Si el reel enseña páginas o portadas con pictogramas de ARASAAC (capturas de la web o del material), el texto
   del post lleva su crédito, porque su licencia (CC BY-NC-SA) lo exige: «Los símbolos pictográficos utilizados son
@@ -229,6 +231,10 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
 - 02/12 (v2 del montado): se monta «con los pictogramas de tu elección», sin nombrar RORESMO ni ARASAAC; el montaje
   se cobra como trabajo, igual que en una copistería, y ARASAAC no se vende nunca. RORESMO pasa a ser un trabajo en
   construcción. Sustituye a la idea del 26/11 de montar solo con RORESMO.
+- 04/12: «mantén la regla con los pictogramas que esa persona decida mencionando que ARASAAC son gratis y no se
+  puede comercializar» → «con los pictogramas que tú decidas» y, cada vez que se hable del montaje, «los pictogramas
+  de ARASAAC son gratis y no se pueden comercializar», en la voz y en el texto del post. RORESMO sigue sin nombrarse.
+  El ejemplo `ejemplos/lo-necesitas-montado` es la v2, de antes de esta regla: su guion no lleva esa frase.
 - 02/12, envío: «envío rápido y seguro», sin nombrar empresa ni plazo hasta que se contrate un servicio.
 
 ## Si algo falla

@@ -4,9 +4,11 @@
 // formulario de ese material, con su nombre arriba: el nombre y el correo o el teléfono, al menos uno. La petición
 // llega a hola@ con la función de Netlify netlify/functions/montaje.mjs, que añade el material y su enlace.
 // La web no guarda nada y no anuncia precios. Sin JavaScript, el botón abre un correo a hola@ con el mensaje empezado.
-// Condiciones (José, 04/12/2026): sin marcar la casilla del recuadro amarillo no se envía nada. Dice que IdEducando solo
-// se hace responsable del montaje de su material y no comercializa los pictogramas de ARASAAC, y enlaza a
-// /condiciones-del-montaje/, donde se explica todo. El correo de quien no tiene JavaScript ya lleva la misma frase.
+// Condiciones (José, 04/12/2026): sin marcar la casilla del recuadro amarillo no se envía nada. Enfoque de José: es la
+// persona la que nos pide que le imprimamos y montemos el material, y decimos siempre que los pictogramas de ARASAAC
+// son gratis y no se pueden comercializar. La casilla lo dice así, añade que IdEducando solo se hace responsable del
+// montaje de su material y enlaza a /condiciones-del-montaje/, donde se explica todo. El correo de quien no tiene
+// JavaScript lleva las mismas frases.
 import sitio from '../data/sitio.json';
 import { ruta } from '../lib/rutas';
 import Icono from './Icono.astro';
@@ -25,11 +27,12 @@ const condiciones = ruta('/condiciones-del-montaje/');
 const lineas = [
   'Hola, equipo de IdEducando:',
   '',
-  `Me gustaría tener «${corto}» montado.`,
+  `Os pido que me imprimáis y montéis «${corto}».`,
   '',
   'Me llamo: ',
   'Mi teléfono, si preferís llamarme: ',
   '',
+  'Sé que los pictogramas de ARASAAC son gratis y no se pueden comercializar, y que IdEducando solo se hace responsable del montaje de su material.',
   `Acepto las condiciones del montaje: ${new URL(condiciones, Astro.site).href}`,
   '',
   'Gracias.',
@@ -63,8 +66,8 @@ const enlace =
     <h2 id="titulo-montado" tabindex="-1"><Icono nombre="manos" />¿Lo necesitas montado?</h2>
     <p class="montado__material"><span>Material</span><strong>{corto}</strong></p>
     <p class="montado__intro">
-      Si no tienes tiempo o te falta material para montarlo, déjanos tus datos y nos ponemos en contacto contigo para
-      hablar de «{corto}».
+      Si no tienes tiempo o te falta material para montarlo, pídenos que te lo imprimamos y montemos: déjanos tus datos
+      y nos ponemos en contacto contigo para hablar de «{corto}».
       {gratis && ' El PDF sigue siendo gratis.'}
     </p>
 
@@ -116,8 +119,9 @@ const enlace =
       <div class="casilla montado__condiciones">
         <input id="montado-condiciones" name="condiciones" type="checkbox" value="si" required />
         <label for="montado-condiciones">
-          IdEducando solo se hace responsable del montaje de su material y no comercializa los pictogramas de
-          ARASAAC. <strong>Acepto las <a href={condiciones}>condiciones del montaje</a>.</strong>
+          Pido a IdEducando que me imprima y monte este material. Los pictogramas de ARASAAC son gratis y no se pueden
+          comercializar: IdEducando solo se hace responsable del montaje de su material.{' '}
+          <strong>Acepto las <a href={condiciones}>condiciones del montaje</a>.</strong>
         </label>
       </div>
 

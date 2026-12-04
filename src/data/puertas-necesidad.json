@@ -276,8 +276,7 @@
         "dialogos-para-completar",
         "ruleta-historias-invierno",
         "frase-y-dibujo",
-        "cartilla-trabadas",
-        "me-llamo-bocadillo-pictogramas"
+        "cartilla-trabadas"
       ],
       "murcia": [
         {
@@ -415,8 +414,7 @@
         "frase-y-dibujo",
         "estaciones-matematicas-otono",
         "mercadillo-de-clase",
-        "derechos-infancia-lectura-facil",
-        "me-llamo-error-pictogramas"
+        "derechos-infancia-lectura-facil"
       ],
       "murcia": [
         {
@@ -749,8 +747,7 @@
             "material": "detectives-letras"
           },
           {
-            "texto": "Recordadle que equivocarse es parte de aprender, también para quien aprende deprisa.",
-            "material": "me-llamo-error-pictogramas"
+            "texto": "Recordadle que equivocarse es parte de aprender, también para quien aprende deprisa."
           }
         ]
       },

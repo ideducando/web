@@ -219,16 +219,17 @@ export function correoMontaje({ base, nombre, correo, telefono, producto }) {
   const donde = producto.origen === 'tienda' ? 'Tienda' : 'Material gratuito';
   const enlace = (href, texto) => `<a href="${escapar(href)}" style="color:${COLOR.enlace};">${escapar(texto)}</a>`;
   const sinDato = 'No lo ha dejado';
-  // La versión de las condiciones que aceptó, «4/12/2026», con el enlace a la página.
+  // La versión de las condiciones que aceptó, «del 4/12/2026» o, si la página cambió más de una vez ese día,
+  // «2 del 4/12/2026», con el enlace a la página.
   const [ano, mes, dia] = CONDICIONES.version.split('-').map(Number);
-  const version = `${dia}/${mes}/${ano}`;
+  const version = `${CONDICIONES.cambio > 1 ? `${CONDICIONES.cambio} ` : ''}del ${dia}/${mes}/${ano}`;
   const condiciones = absoluta(CONDICIONES.ruta);
   const filas = [
     ['Nombre', escapar(nombre)],
     ['Correo', correo ? enlace(`mailto:${correo}`, correo) : sinDato],
     ['Teléfono', telefono ? enlace(`tel:${telefonoParaLlamar(telefono)}`, telefonoParaLeer(telefono)) : sinDato],
     ['Material', `${enlace(absoluta(producto.ficha), producto.titulo)} (${donde})`],
-    ['Condiciones', `Las ha aceptado: ${enlace(condiciones, 'condiciones del montaje')} (versión del ${version})`],
+    ['Condiciones', `Las ha aceptado: ${enlace(condiciones, 'condiciones del montaje')} (versión ${version})`],
   ];
   const celda = `border-top:1px solid ${COLOR.linea};vertical-align:top;`;
   const tabla =
@@ -241,13 +242,14 @@ export function correoMontaje({ base, nombre, correo, telefono, producto }) {
       )
       .join('\n') +
     '\n</table>';
-  const entrada = `${nombre} quiere «${producto.titulo}» montado y pide que os pongáis en contacto.`;
+  const entrada = `${nombre} os pide que le imprimáis y montéis «${producto.titulo}» y que os pongáis en contacto.`;
   const contestar = correo
     ? 'Para contestar por correo, responde a este mensaje: le llega a esa persona.'
     : 'No ha dejado correo: llámala o escríbele al teléfono.';
-  // Como una copistería (José, 02/12 y 04/12/2026): se cobra el trabajo de montarlo, nunca los pictogramas.
+  // Como una copistería (José, 02/12 y 04/12/2026): es la persona la que nos pide que le imprimamos y montemos el
+  // material; se cobra el trabajo de montarlo, nunca los pictogramas de ARASAAC, que son gratis y no se pueden comercializar.
   const arasaac = producto.arasaac
-    ? 'Lleva pictogramas de ARASAAC: el PDF es gratis siempre. Se cobra solo el trabajo de montarlo y lo que se gasta al hacerlo, nunca los pictogramas ni el contenido del material, como dicen las condiciones que ha aceptado.'
+    ? 'Lleva pictogramas de ARASAAC, que son gratis y no se pueden comercializar. Lo pide esta persona para su uso: se cobra solo el trabajo de montarlo y lo que se gasta al hacerlo, nunca los pictogramas ni el contenido del material, como dicen las condiciones que ha aceptado.'
     : '';
   const borrar = 'Cuando cerréis la petición, borrad este correo: en la política de privacidad decimos que la guardamos como mucho un año.';
   const { html: pieHtml, texto: pieTexto } = pie(base, 'Te llega porque alguien ha rellenado «¿Lo necesitas montado?» en la web.');
@@ -267,7 +269,7 @@ export function correoMontaje({ base, nombre, correo, telefono, producto }) {
     `Correo: ${correo || sinDato}`,
     `Teléfono: ${telefono ? telefonoParaLeer(telefono) : sinDato}`,
     `Material: ${producto.titulo} (${donde}) ${absoluta(producto.ficha)}`,
-    `Condiciones: las ha aceptado (versión del ${version}) ${condiciones}`,
+    `Condiciones: las ha aceptado (versión ${version}) ${condiciones}`,
     '',
     contestar,
     ...(arasaac ? ['', arasaac] : []),

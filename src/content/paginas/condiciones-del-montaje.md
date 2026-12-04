@@ -1,7 +1,7 @@
 ---
 titulo: "Condiciones del montaje"
-entradilla: "Montamos nuestro material como lo haría una copistería: cobramos el trabajo de montarlo, nunca los pictogramas de ARASAAC. Aquí tienes por qué y qué aceptas al pedirnos un material montado."
-descripcion: "Qué cobra IdEducando al montar un material, por qué los pictogramas de ARASAAC no se pueden vender y qué aceptas al pedirlo montado."
+entradilla: "Eres tú quien nos pide que te imprimamos y montemos el material que quieras. Lo hacemos como una copistería: cobramos el trabajo de montarlo y nunca los pictogramas de ARASAAC, que son gratis y no se pueden comercializar."
+descripcion: "Qué cobra IdEducando cuando le pides que te imprima y monte un material, por qué los pictogramas de ARASAAC son gratis y no se pueden vender, y qué aceptas al pedirlo."
 actualizado: 2026-12-04
 borrador: false
 ---
@@ -9,7 +9,7 @@ borrador: false
 ## Qué cobramos y qué no
 
 - **Cobramos el trabajo de montarlo**: imprimir, recortar, plastificar, encuadernar y poner el velcro o las anillas. También lo que se gasta al hacerlo, como el papel y las fundas de plastificar.
-- **Los pictogramas de ARASAAC no los cobramos nunca.** No son nuestros y su licencia no deja venderlos.
+- **Los pictogramas de ARASAAC son gratis y no se pueden comercializar.** No los cobramos nunca: no son nuestros y su licencia no deja venderlos.
 - **El PDF sigue siendo gratis.** Puedes descargarlo e imprimirlo tú siempre que quieras. Pedirlo montado es para quien no tiene tiempo o le falta material para hacerlo.
 - **Aún no hay precios en la web.** Cuando nos dejas tus datos, el equipo se pone en contacto contigo para hablar de tu encargo.
 
@@ -32,9 +32,9 @@ Nosotros no tenemos ese permiso. Por eso:
 
 ## Qué aceptas al pedirlo montado
 
-En el formulario de «¿Lo necesitas montado?» hay una casilla que dice: «IdEducando solo se hace responsable del montaje de su material y no comercializa los pictogramas de ARASAAC. Acepto las condiciones del montaje». Sin marcarla no se puede enviar la petición. Al marcarla, nos confirmas que:
+En el formulario de «¿Lo necesitas montado?» hay una casilla que dice: «Pido a IdEducando que me imprima y monte este material. Los pictogramas de ARASAAC son gratis y no se pueden comercializar: IdEducando solo se hace responsable del montaje de su material. Acepto las condiciones del montaje». Sin marcarla no se puede enviar la petición. Al marcarla, nos confirmas que:
 
-1. **Los pictogramas los eliges tú.** Si quieres un material con pictogramas de ARASAAC, eres tú quien nos pide que lo montemos así.
+1. **Nos lo pides tú.** Eres tú quien nos pide que te imprimamos y montemos el material que quieras, con los pictogramas que elijas. Si eliges los de ARASAAC, la petición es tuya.
 2. **Es para tu uso, sin fines comerciales.** Para trabajar con él en casa o en el cole. No lo vas a vender ni a meter en un producto de pago.
 3. **Sabes lo que pagas.** El trabajo de montarlo y lo que se gasta al hacerlo. Los pictogramas de ARASAAC y el PDF, nunca.
 
@@ -42,7 +42,7 @@ En el formulario de «¿Lo necesitas montado?» hay una casilla que dice: «IdEd
 
 Porque los pictogramas de ARASAAC no son nuestros y no queremos ganar dinero con ellos. Cuando nos pides un material montado, el encargo es tuyo: tú eliges los pictogramas y tú vas a usar el material. Nosotros hacemos el trabajo de montarlo, como una copistería que imprime y plastifica lo que le encargas.
 
-Con tu confirmación queda claro, para ti y para nosotros, qué se paga y qué no. IdEducando no se hace responsable del uso del material montado que no respete su licencia.
+Por eso lo decimos siempre: los pictogramas de ARASAAC son gratis y no se pueden comercializar. Con tu confirmación queda claro, para ti y para nosotros, qué se paga y qué no. IdEducando no se hace responsable del uso del material montado que no respete su licencia.
 
 ## Si tienes dudas
 

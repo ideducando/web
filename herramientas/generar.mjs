@@ -234,24 +234,6 @@ const DOCUMENTOS = [
     palabras: 'grafomotricidad, trazo, preescritura, letras, números, zurdos, motricidad fina, rotulador de pizarra, Infantil, Primaria',
   },
   {
-    id: 'me-llamo-error-pictogramas',
-    asunto:
-      'Me llamo Error, versión con pictogramas de ARASAAC: el cuento ilustrado para equivocarse y aprender, con cada frase apoyada en pictogramas, y guía para el adulto',
-    palabras: 'cuento, pictogramas, ARASAAC, lectura con apoyos, errores, frustración, TEA, TDL, comunicación aumentativa, Infantil, Primaria',
-  },
-  {
-    id: 'me-llamo-valor-pictogramas',
-    asunto:
-      'Me llamo Valor, versión con pictogramas de ARASAAC: el cuento ilustrado para cuidar lo tuyo y lo de los demás, con cada frase apoyada en pictogramas, y guía para el adulto',
-    palabras: 'cuento, pictogramas, ARASAAC, lectura con apoyos, cuidar las cosas, empatía, reparar, TEA, TDL, comunicación aumentativa, Infantil, Primaria',
-  },
-  {
-    id: 'me-llamo-bocadillo-pictogramas',
-    asunto:
-      'Me llamo Bocadillo, versión con pictogramas de ARASAAC: el cuento ilustrado para atreverse a preguntar y a contar, con cada frase apoyada en pictogramas, y guía para el adulto',
-    palabras: 'cuento, pictogramas, ARASAAC, lectura con apoyos, comunicación, preguntar, emociones, TEA, TDL, comunicación aumentativa, Infantil, Primaria',
-  },
-  {
     id: 'manana-en-clase',
     asunto:
       'Mañana en clase: fichas rápidas para el TEA, el TDAH, el TDL y la discapacidad intelectual, con señales, ajustes que funcionan, errores frecuentes, frases que ayudan y a quién pedir ayuda en la Región de Murcia',

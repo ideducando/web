@@ -93,7 +93,7 @@ const tienda = defineCollection({
     // Cómo se podrá conseguir: descarga, kit para montar, ya montado, en papel…
     formatos: z.array(z.string()).min(1),
     estado: z.enum(claves(ESTADOS_TIENDA)),
-    // Portada de 1200 × 900, nítida. Dentro de public/, por ejemplo /tienda/me-llamo-error/portada.webp.
+    // Portada de 1200 × 900, nítida. Dentro de public/, por ejemplo /tienda/ortografia-por-reglas/portada.webp.
     portada: z.string(),
     portada_alt: z.string().min(10),
     // Páginas de la muestra, en orden. Las bloqueadas se ven borrosas a propósito y no llevan alt:

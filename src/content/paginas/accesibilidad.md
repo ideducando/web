@@ -1,7 +1,7 @@
 ---
 titulo: "Accesibilidad"
 entradilla: "Queremos que cualquier persona pueda usar esta web y nuestros materiales, también con lector de pantalla, solo con teclado o con baja visión."
-actualizado: 2026-10-26
+actualizado: 2026-12-04
 borrador: false
 ---
 
@@ -21,8 +21,8 @@ Cumplir el nivel AA de las Pautas de Accesibilidad para el Contenido Web (WCAG) 
 
 ## Cómo lo comprobamos
 
-Cada cambio de la web pasa una revisión automática con axe-core, una herramienta que busca fallos de accesibilidad, en el móvil y en el ordenador, también con el motor de Safari. En octubre de 2026 la revisamos además a mano, solo con el teclado. Nos falta probarla con lectores de pantalla (NVDA y VoiceOver): si usas uno y algo falla, cuéntanoslo.
+Cada cambio de la web pasa una revisión automática con axe-core, una herramienta que revisa la accesibilidad, en el móvil y en el ordenador, también con el motor de Safari. En octubre de 2026 la revisamos además a mano, solo con el teclado. Nos falta probarla con lectores de pantalla (NVDA y VoiceOver): si usas uno, cuéntanos cómo te va.
 
-## Si algo no funciona
+## Si necesitas ayuda
 
-Escríbenos a [hola@ideducando.es](mailto:hola@ideducando.es) contándonos qué página, qué querías hacer y qué ayuda técnica usas. Te contestaremos y lo arreglaremos lo antes posible.
+Escríbenos a [hola@ideducando.es](mailto:hola@ideducando.es) contándonos qué página, qué querías hacer y qué ayuda técnica usas. Te contestaremos y te ayudaremos lo antes posible.

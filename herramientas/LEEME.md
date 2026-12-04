@@ -52,7 +52,7 @@ La tienda enseña lo que será de pago. Sus fuentes no están en este repositori
 
 ```bash
 FUENTES_PAGO=/ruta/a/material-de-pago npm run vistas -- tienda
-FUENTES_PAGO=/ruta/a/material-de-pago npm run vistas -- tienda/me-llamo-error   # solo uno
+FUENTES_PAGO=/ruta/a/material-de-pago npm run vistas -- tienda/ortografia-por-reglas   # solo uno
 ```
 
 - Cada producto dice en su ficha (`src/content/tienda/`) qué archivo usar (`fuente`) y qué páginas enseñar (`muestra`).

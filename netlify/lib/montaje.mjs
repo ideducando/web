@@ -11,9 +11,12 @@ const NOMBRE = /^[\p{L}\p{M}][\p{L}\p{M} '’.-]{0,79}$/u;
 const PRODUCTO = /^(material|tienda):[a-z0-9-]{1,100}$/;
 
 // Condiciones del montaje (José, 04/12/2026): la casilla es obligatoria y el aviso a hola@ dice qué versión
-// aceptó la persona. Si cambia la página src/content/paginas/condiciones-del-montaje.md, la fecha de aquí
-// tiene que ser la de su campo «actualizado»: la prueba lo comprueba (npm test).
-export const CONDICIONES = { ruta: '/condiciones-del-montaje/', version: '2026-12-04' };
+// aceptó la persona. Si cambia la página src/content/paginas/condiciones-del-montaje.md, cambia también esto:
+// «version» es la fecha de su campo «actualizado» (la prueba lo comprueba con npm test) y «cambio» cuenta las
+// veces que la página cambia ese mismo día (1, 2, 3…); con una fecha nueva vuelve a 1. La 1 del 4/12/2026 decía
+// «IdEducando solo se hace responsable del montaje de su material y no comercializa los pictogramas de ARASAAC»;
+// la 2 empieza con «Pido a IdEducando que me imprima y monte este material».
+export const CONDICIONES = { ruta: '/condiciones-del-montaje/', version: '2026-12-04', cambio: 2 };
 
 /** El nombre, limpio; vacío si no vale. */
 export function limpiarNombre(texto) {

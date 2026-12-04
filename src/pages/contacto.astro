@@ -5,15 +5,15 @@ import Icono from '../components/Icono.astro';
 import sitio from '../data/sitio.json';
 import { ruta } from '../lib/rutas';
 
+// Sin «He encontrado un error»: Carlos pidió quitarlo el 04/12/2026 porque no queda bien, y José lo pasó.
 const asuntos = [
   { titulo: 'Echo en falta un material', texto: 'Cuéntanos la necesidad, la edad y para qué lo usarías.' },
-  { titulo: 'He encontrado un error', texto: 'Dinos la página o la ficha y qué falla. Lo corregimos y actualizamos la fecha.' },
   { titulo: 'Tengo una duda de oposiciones', texto: 'Si es sobre Murcia, mira antes la guía y el calendario; si no está ahí, pregúntanos.' },
   { titulo: 'Quiero contar cómo lo he usado', texto: 'Nos encanta saber qué funciona en un aula real y qué cambiarías.' },
 ];
 ---
 
-<Base titulo="Contacto" descripcion="Escribe a IdEducando: dudas, errores, ideas de material o tu experiencia en el aula.">
+<Base titulo="Contacto" descripcion="Escribe a IdEducando: dudas, ideas de material o tu experiencia en el aula.">
   <Intro
     titulo="Contacto"
     entradilla="Nos lees y te leemos. Escríbenos y te contestamos en cuanto podamos."
