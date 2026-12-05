@@ -1858,41 +1858,6 @@
         color: var(--suave);
       }
 
-      .seguir {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 3mm;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .seguir li {
-        display: grid;
-        grid-template-columns: 17mm minmax(0, 1fr);
-        align-items: center;
-        gap: 2mm;
-        margin: 0;
-        padding: 1.6mm;
-        border: 0.4mm solid var(--linea);
-        border-radius: 3mm;
-        line-height: 1.26;
-        break-inside: avoid;
-      }
-
-      .seguir img {
-        width: 17mm;
-        height: 13mm;
-        object-fit: cover;
-        border-radius: 1.4mm;
-      }
-
-      .seguir strong {
-        display: block;
-        font-family: var(--titulos);
-        font-size: 12pt;
-        line-height: 1.15;
-      }
     </style>
   </head>
   <body>
@@ -1922,9 +1887,6 @@
       <div class="pegatina" aria-hidden="true"><div>6 lotos<b>6 ruletas</b>con pictogramas</div></div>
     </section>
 
-    <!-- Cómo montarlo: la rellena herramientas/generar.mjs con los datos de la ficha -->
-    <section class="montaje" data-montaje></section>
-
     <!-- ======================================================================
          GUÍA 1. QUÉ HAY Y EN QUÉ ORDEN
          ====================================================================== -->
@@ -1945,22 +1907,22 @@
       <ol class="orden">
         <li class="c-coral">
           <img src="pictogramas/2474.png" alt="" />
-          <span><b>La tabla de los sonidos</b><small>Página 5</small>A qué edad suelen salir los sonidos. Sirve para situarse y
+          <span><b>La tabla de los sonidos</b><small>Página 4</small>A qué edad suelen salir los sonidos. Sirve para situarse y
             no sirve para diagnosticar.</span>
         </li>
         <li class="c-azul">
           <img src="pictogramas/6998.png" alt="" />
-          <span><b>El registro de articulación</b><small>Páginas 6 y 7</small>Cada sonido al principio, en medio y al final de
+          <span><b>El registro de articulación</b><small>Páginas 5 y 6</small>Cada sonido al principio, en medio y al final de
             la palabra, los grupos y los diptongos. Con él eliges qué trabajar.</span>
         </li>
         <li class="c-verde">
           <img src="pictogramas/4563.png" alt="" />
-          <span><b>La conciencia fonológica</b><small>Páginas 8 a 10</small>Tres niveles: las sílabas, el primer sonido y, al
+          <span><b>La conciencia fonológica</b><small>Páginas 7 a 9</small>Tres niveles: las sílabas, el primer sonido y, al
             final, los sonidos con letras. Va a la vez que lo demás.</span>
         </li>
         <li class="c-amarillo">
           <img src="pictogramas/6006.png" alt="" />
-          <span><b>Los lotos y las ruletas</b><small>Páginas 11 a 19</small>Para practicar la s, la z, la r suave, la rr y los
+          <span><b>Los lotos y las ruletas</b><small>Páginas 10 a 18</small>Para practicar la s, la z, la r suave, la rr y los
             grupos con l y con r: primero en palabras y después en frases.</span>
         </li>
       </ol>
@@ -2001,7 +1963,7 @@
 
       <p class="de-donde">
         <strong>De dónde sale.</strong> El orden de los niveles de conciencia fonológica sigue a Anthony y Francis (2005) y a
-        Míguez-Álvarez y otros (2022). Las fuentes completas están en la página 21. Lo que no lleva fuente es propuesta de
+        Míguez-Álvarez y otros (2022). Las fuentes completas están en la página 20. Lo que no lleva fuente es propuesta de
         IdEducando.
       </p>
     </section>
@@ -2149,7 +2111,7 @@
         </ul>
       </div>
       <p class="de-donde">
-        <strong>De dónde sale.</strong> Bosch (1983), figura 4, y McLeod y Crowe (2018). Fuentes completas en la página 21.
+        <strong>De dónde sale.</strong> Bosch (1983), figura 4, y McLeod y Crowe (2018). Fuentes completas en la página 20.
       </p>
     </section>
 
@@ -2229,7 +2191,7 @@
       <p class="de-donde">
         <strong>De dónde sale.</strong> Las palabras son una selección propia de IdEducando: de uso diario y fáciles de
         dibujar. No copian las listas de ninguna prueba publicada. Los grupos, los diptongos y los sonidos con l o r delante de
-        otra consonante son los de la tabla de la página 5.
+        otra consonante son los de la tabla de la página 4.
       </p>
     </section>
 
@@ -2471,9 +2433,6 @@
         los tableros y la línea de las edades son de IdEducando. Licencia CC BY-NC-SA 4.0: puedes copiarlo y adaptarlo
         citando a IdEducando, sin fines comerciales y con la misma licencia.
       </p>
-
-      <h2>Para seguir, gratis en ideducando.es</h2>
-      <ul class="seguir" id="seguir"></ul>
     </section>
 
     <script>
@@ -2550,8 +2509,8 @@
         },
       ];
 
-      // Los lotos van en las páginas 11 a 16 y las ruletas, en la 17 a la 19. Si cambia el orden de las hojas,
-      // hay que cambiar esos números en la guía (páginas 3 y 4) y en la ficha.
+      // Los lotos van en las páginas 10 a 15 y las ruletas, en la 16 a la 18. Si cambia el orden de las hojas,
+      // hay que cambiar esos números en la guía (páginas 2 y 3) y en la ficha.
 
       // Comprobación: 6 palabras en cada loto y en cada ruleta, sin repetir ninguna en todo el pack.
       const usadas = new Set();
@@ -2933,19 +2892,6 @@
         .map(([j, k, estilo]) => `<ul class="c-${j.color}" style="margin:0;padding:0;list-style:none">${tarjetaLoto(j.loto[k], 'position:absolute;' + estilo)}</ul>`)
         .join('');
 
-      // ---------------------------------------------------------------------
-      // Para seguir: tres materiales de AL
-      // ---------------------------------------------------------------------
-      document.getElementById('seguir').innerHTML = [
-        ['tren-de-las-silabas', 'El tren de las sílabas', 'Sílabas y primer sonido.'],
-        ['cartilla-trabadas', 'Cartilla de sílabas trabadas', 'Doce grupos, de pl a tr.'],
-        ['diptongos-manipulativos', 'Diptongos manipulativos', 'Qué vocales van juntas.'],
-      ]
-        .map(
-          ([id, t, d]) =>
-            `<li><img src="../../public/portadas/${id}.webp" alt="" /><span><strong><a href="https://www.ideducando.es/material-gratuito/${id}/">${t}</a></strong>${d}</span></li>`,
-        )
-        .join('');
 
       // Iconos sueltos
       for (const el of document.querySelectorAll('[data-icono]')) el.outerHTML = dibujo(el.dataset.icono, el.className);

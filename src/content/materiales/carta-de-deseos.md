@@ -1,5 +1,5 @@
 ---
-titulo: "Carta de deseos con pictogramas"
+titulo: "Carta de deseos"
 resumen: "Para que cada peque diga qué desea escribiendo, dibujando o pegando pictogramas, también si usa un sistema de comunicación. En tres niveles, con versiones opcionales para los Reyes Magos y Papá Noel."
 seccion: aula
 tipo: plantilla

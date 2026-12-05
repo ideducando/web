@@ -264,7 +264,7 @@ const DOCUMENTOS = [
   },
   {
     id: 'carta-de-deseos',
-    asunto: 'Carta de deseos con pictogramas: para escribir, dibujar o pegar lo que deseo, con versión para los Reyes Magos o Papá Noel',
+    asunto: 'Carta de deseos: para escribir, dibujar o pegar lo que deseo, con versión para los Reyes Magos o Papá Noel',
     palabras: 'carta, deseos, Navidad, Reyes Magos, escritura, comunicación, CAA, pictogramas, ARASAAC, Infantil, Primaria',
   },
   {

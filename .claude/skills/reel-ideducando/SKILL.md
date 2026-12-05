@@ -209,10 +209,13 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
 2. Manda la copia ligera a José con `SendUserFile` (`display: render`). Notion no admite archivos de más de
    5 MiB (megabytes binarios), así que el vídeo nunca va a Notion.
 3. En Notion, en «Redes: plan y publicaciones» (`4294efdd3bef81409222dba277be5d57`): el texto del post, el texto
-   alternativo (lo que se ve, escena a escena), los hashtags y la fecha propuesta.
+   alternativo (lo que se ve, escena a escena), los hashtags y la fecha propuesta. Como mucho 5 hashtags: es lo
+   que pone la ayuda de Metricool para Instagram.
 4. En «Coordinación: Nube y Local» (`4214efdd3bef819794a2ca76f85ed5bf`): la petición a IdEducando LOCAL para
    programarlo en Metricool (cuenta de Lilia, marca IdEducando) cuando José dé el visto bueno. Nube no puede
-   escribir a Local de otra forma.
+   escribir a Local de otra forma. El vídeo le llega a Local cuando José lo descarga en su ordenador o lo sube al
+   chat de Local. Metricool tiene «Publicar ahora» y no da hueco para el texto alternativo de los reels: ese texto
+   se queda en Notion (Local, 04/12).
 5. Guarda `guion.py` e `index.html` del reel en `ejemplos/<nombre>/` en un PR: así el reel se puede rehacer.
 
 ## Historial y decisiones de José
@@ -222,6 +225,7 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
 | «Presentación» | v1 y v2 (25/11), v3 (26/11, «Y si lo necesitas montado…»), con música v2 (02/12) | La agenda visual montada en una hora, paso a paso. 73 s. |
 | «Somos IdEducando» | v1 y v2 (25/11), v3 y v4 (26/11: montado y RORESMO), con música (26/11) | La web por dentro: catálogo, necesidades, Mi mochila, consejos, tienda. |
 | «¿Lo necesitas montado?» | v1 y v2 (02/12; v2: «con los pictogramas de tu elección») | Gratis en la web o montado y enviado a casa, al cole o al centro. Ejemplo en `ejemplos/lo-necesitas-montado`. |
+| «Carta de deseos» | v1 y v2 (04/12; v2: la campana de notificaciones al final). Publicado en Instagram el 04/12 a las 23:10 | La carta de deseos de la web, con sus tres niveles y sus 44 deseos, gratis siempre. Enseña páginas del PDF, con el crédito de ARASAAC en el texto del post. 55 s. Ejemplo en `ejemplos/carta-de-deseos`. |
 
 - 02/12: «no le has puesto ninguna música de fondo» → todos los reels llevan `musica-1.mp3`.
 - 02/12: «La canción suena muy bajo y al principio no se escucha nada» → los niveles de `mezclar.py`: unos 10 dB
@@ -236,6 +240,8 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
   de ARASAAC son gratis y no se pueden comercializar», en la voz y en el texto del post. RORESMO sigue sin nombrarse.
   El ejemplo `ejemplos/lo-necesitas-montado` es la v2, de antes de esta regla: su guion no lleva esa frase.
 - 02/12, envío: «envío rápido y seguro», sin nombrar empresa ni plazo hasta que se contrate un servicio.
+- 04/12 (carta de deseos v2): al final, «Si no te quieres perder ninguno de nuestros materiales, dale a la campana
+  de notificaciones» (José). Esa frase se generó aparte y se pegó en la toma vieja, como explica el paso 4.
 
 ## Si algo falla
 
