@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IdEducando · Carta de deseos</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="escena">
+  <div id="fondo"></div>
+  <div id="franja"></div>
+  <div id="subs"></div>
+  <div id="visual"></div>
+  <div id="firma"><img src="recursos/simbolo.svg" alt=""><span>@ideducando</span></div>
+</div>
+<script src="datos.js"></script>
+<script src="biblioteca.js"></script>
+<script>
+// Reel «Carta de deseos» (José, 04/12/2026, para publicarlo esa misma noche). v2: 13 frases, 13 escenas, 52,2 s de
+// voz; la última, la de la campana de notificaciones, se añadió después (José: «si no te quieres perder ninguno de
+// nuestros materiales dale a la campana de notificaciones»).
+// Enseña páginas del PDF de la carta (recursos/pagina-NN.jpg, a 1000 px, con pdftoppm desde
+// public/descargas/carta-de-deseos.pdf) y tres recortes: las tres maneras (pág. 2), «al parque» (pág. 12) y
+// «abrazos» (pág. 13). La campana enseña además las portadas de dos materiales que están en la web
+// (recursos/portada-<material>.jpg, desde public/vistas/<material>/pagina-01.webp). Llevan pictogramas de ARASAAC:
+// el texto del post lleva su crédito. No habla del montaje.
+
+// Una página del PDF como hoja de papel (ancho en px; el A4 mide 1 × 1,414).
+function hoja(padre, n, ancho) {
+  const h = crea('div', 'abs', padre);
+  Object.assign(h.style, { width: `${ancho}px`, height: `${Math.round(ancho * 1.414)}px`, background: '#fff', borderRadius: '12px', boxShadow: 'var(--sombra)', overflow: 'hidden' });
+  const img = crea('img', '', h);
+  img.src = `recursos/pagina-${String(n).padStart(2, '0')}.jpg`; img.alt = '';
+  Object.assign(img.style, { width: '100%', height: '100%', display: 'block' });
+  return h;
+}
+// Una tarjeta recortada del PDF, sobre cartulina blanca.
+function recorte(padre, src, ancho) {
+  const c = crea('div', 'abs', padre);
+  Object.assign(c.style, { width: `${ancho}px`, background: '#fff', borderRadius: '24px', boxShadow: 'var(--sombra)', padding: '16px', boxSizing: 'border-box' });
+  const img = crea('img', '', c); img.src = src; img.alt = '';
+  Object.assign(img.style, { width: '100%', display: 'block' });
+  return c;
+}
+function pastilla(padre, html, fondo, tam = 44, borde = '') {
+  const p = crea('div', 'pastilla', padre, html);
+  p.style.background = fondo; p.style.fontSize = `${tam}px`;
+  if (borde) p.style.border = `5px solid ${borde}`;
+  const svg = p.querySelector('svg');
+  if (svg) svg.style.cssText = `width:${Math.round(tam * 1.2)}px;height:${Math.round(tam * 1.2)}px`;
+  return p;
+}
+const COLORES = ['#2f6fd6', '#1fa67a', '#f6c12e', '#e8553e', '#8c4fb8', '#f5961f'];
+function confeti(el) {
+  const piezas = [];
+  for (let i = 0; i < 34; i++) {
+    const c = crea('div', 'confeti', el); c.style.background = COLORES[i % COLORES.length];
+    piezas.push({ c, x0: 80 + ((i * 53) % 920), v: 220 + ((i * 37) % 200), g: (i * 29) % 360 });
+  }
+  return piezas;
+}
+function pintaConfeti(piezas, t, t0) {
+  piezas.forEach((c, i) => {
+    const dt = t - t0;
+    if (dt < 0) { c.c.style.visibility = 'hidden'; return; }
+    pon(c.c, { x: c.x0 + Math.sin(dt * 3 + i) * 30, y: -40 + c.v * dt + 260 * dt * dt, r: c.g + dt * 280, o: clamp(1.8 - dt) });
+  });
+}
+
+// La portada en el primer fotograma (500 px de ancho): el cierre vuelve aquí para que el reel se vea en bucle.
+const POS_PORTADA = { x: 290, y: 150, r: -2 };
+
+// 1. Gancho: la portada de la carta y la pregunta
+escena(0, F(0).f + 0.3, (el) => {
+  const portada = hoja(el, 1, 500);
+  const brillo1 = dibujo(el, MAS.destello, 110), brillo2 = dibujo(el, MAS.destello, 80);
+  const preg = dibujo(el, MAS.pregunta, 190);
+  const tDes = T(0, 'deseos'), tNo = T(0, 'no');
+  return (t) => {
+    pon(portada, { ...POS_PORTADA, s: 1 + 0.012 * Math.sin(t * 2) });
+    pon(brillo1, { x: 150, y: 110, ...sale(t, tDes - 0.1), r: t * 40 });
+    pon(brillo2, { x: 850, y: 600, ...sale(t, tDes + 0.15), r: -t * 50 });
+    pon(preg, { x: 820, y: 50 + flota(t, 1), ...sale(t, tNo - 0.08), r: 8 });
+  };
+});
+
+// 2. Cada peque, a su manera: las tres maneras de la página 2 (pego o señalo, dibujo, escribo)
+escena(F(1).i - 0.25, F(1).f + 0.3, (el) => {
+  const plant = chip(el, 'Esta plantilla', 'azul'); plant.style.fontSize = '44px';
+  const tres = crea('img', 'abs', el); tres.src = 'recursos/tres-maneras.png'; tres.alt = '';
+  Object.assign(tres.style, { width: '1000px', borderRadius: '24px', boxShadow: 'var(--sombra)', background: '#fff' });
+  const manera = pastilla(el, `${MAS.corazon}<span>A su manera</span>`, 'var(--coral-t)', 60, 'var(--coral)');
+  const tPla = T(1, 'plantilla'), tMan = T(1, 'manera');
+  return (t, a) => {
+    pon(plant, { x: 60, y: 50, ...sale(t, a + 0.1), r: -3 });
+    pon(tres, { x: 40, y: 200, ...sale(t, tPla, 0.5) });
+    pon(manera, { x: 300, y: 590 + flota(t, 2) * 0.5, ...sale(t, tMan - 0.15), r: 2 });
+  };
+});
+
+// 3. Tres niveles: las páginas 3, 4 y 5, y cada una se enciende cuando se nombra
+escena(F(2).i - 0.25, F(2).f + 0.3, (el) => {
+  const titulo = chip(el, '3 niveles', 'amarillo'); titulo.style.fontSize = '50px';
+  const NIVELES = [[3, 'Pictogramas', 'azul', 'pictogramas'], [4, 'Frases', 'morado', 'frases'], [5, 'Sus palabras', 'naranja', 'palabras']];
+  const cols = NIVELES.map(([n, texto, color, palabra], k) => {
+    const h = hoja(el, n, 300);
+    const c = chip(el, `${k + 1} · ${texto}`, color);
+    Object.assign(c.style, { width: '310px', textAlign: 'center', boxSizing: 'border-box', padding: '12px 6px', fontSize: '34px' });
+    return { h, c, x: 45 + k * 345, r: [-4, 0, 4][k], tw: T(2, palabra) };
+  });
+  const tTres = T(2, 'tres');
+  return (t) => {
+    pon(titulo, { x: 395, y: 20, ...sale(t, tTres - 0.1), r: -2 });
+    cols.forEach((c, k) => {
+      const entra = aparece(t, tTres + 0.1 + k * 0.15, 0.42);
+      const foco = clamp((t - c.tw + 0.1) / 0.25);
+      const pulso = 1 + 0.05 * Math.sin(Math.PI * clamp((t - c.tw + 0.1) / 0.5));
+      pon(c.h, { x: c.x, y: 140, s: entra * pulso, o: (entra > 0 ? 1 : 0) * mezcla(0.45, 1, foco), r: c.r });
+      pon(c.c, { x: c.x - 5, y: 630, ...sale(t, c.tw - 0.08) });
+    });
+  };
+});
+
+// 4. Quien no pega, señala: el dedo toca «al parque» y la tarjeta vuela al hueco de «Quiero ir»
+escena(F(3).i - 0.25, F(3).f + 0.3, (el) => {
+  const W = 460, K = W / 450; // las medidas salen de las páginas a 450 px de ancho
+  const P12 = { x: 40, y: 110 }, P3 = { x: 570, y: 110 };
+  const recortes = hoja(el, 12, W), carta = hoja(el, 3, W);
+  // «al parque» en la hoja 1 de recortes (recursos/parque.png): de x 23,4 a 120,6 y de y 350,1 a 450,9
+  const fw = 97.2 * K, fh = 100.8 * K;
+  const DESDE = { x: P12.x + 23.4 * K, y: P12.y + 350.1 * K };
+  // el hueco «Pega o dibuja» de «Quiero ir» en la carta: de x 213 a 310 y de y 265 a 370
+  const HASTA = { x: P3.x + 261.5 * K - fw / 2, y: P3.y + 317.5 * K - fh / 2 };
+  const hueco = crea('div', 'abs', el);
+  Object.assign(hueco.style, { width: `${fw - 8}px`, height: `${fh - 8}px`, background: '#fff', border: '3px dashed #c9bda6', borderRadius: '10px', boxSizing: 'border-box' });
+  const ficha = crea('img', 'abs', el); ficha.src = 'recursos/parque.png'; ficha.alt = ''; ficha.style.width = `${fw}px`;
+  const onda = crea('div', 'onda', el), dedo = crea('div', 'dedo', el);
+  const cSen = chip(el, 'Señala', 'amarillo'), cAdu = chip(el, 'Un adulto lo pega', 'verde');
+  [cSen, cAdu].forEach((c) => (c.style.fontSize = '40px'));
+  const tSen = T(3, 'senala'), tAdu = T(3, 'adulto');
+  return (t, a) => {
+    pon(recortes, { ...P12, ...sale(t, a + 0.05, 0.45) });
+    pon(carta, { ...P3, ...sale(t, a + 0.2, 0.45) });
+    const levanta = salida(prog(t, tSen + 0.1, 0.3));
+    const vuela = suave(prog(t, tAdu, 0.65));
+    const posa = salida(prog(t, tAdu + 0.6, 0.2));
+    pon(hueco, { x: DESDE.x + 4, y: DESDE.y + 4, o: t > tSen + 0.1 ? 1 : 0 });
+    pon(ficha, {
+      x: mezcla(DESDE.x, HASTA.x, vuela),
+      y: mezcla(DESDE.y, HASTA.y, vuela) - Math.sin(Math.PI * vuela) * 120,
+      s: mezcla(mezcla(1, 1.35, levanta), 0.95, vuela),
+      o: t > tSen - 0.05 ? 1 : 0,
+      r: mezcla(0, -6, levanta) * (1 - posa),
+    });
+    ficha.style.filter = levanta > 0 && posa < 1 ? 'drop-shadow(0 14px 18px rgb(30 43 85 / .35))' : 'none';
+    const cx = DESDE.x + fw / 2, cy = DESDE.y + fh / 2;
+    onda.style.left = dedo.style.left = `${cx}px`; onda.style.top = dedo.style.top = `${cy}px`;
+    const pT = prog(t, tSen, 0.6);
+    pon(onda, { s: mezcla(0.6, 3.2, salida(pT)), o: pT > 0 && pT < 1 ? 1 - pT : 0 });
+    pon(dedo, { s: mezcla(1.25, 0.9, salida(prog(t, tSen - 0.2, 0.2))), o: t > tSen - 0.2 && t < tSen + 0.5 ? 1 : 0 });
+    pon(cSen, { x: 100, y: 20, ...sale(t, tSen - 0.05), r: -3 });
+    pon(cAdu, { x: 580, y: 20, ...sale(t, tAdu - 0.05), r: 2 });
+  };
+});
+
+// 5. 44 deseos para recortar: las tres hojas de recortes y las tijeras
+escena(F(4).i - 0.25, F(4).f + 0.3, (el) => {
+  const hojas = [12, 13, 14].map((n) => hoja(el, n, 290));
+  const num = crea('div', 'titular', el, '44');
+  const lab = pastilla(el, '<span>deseos para recortar</span>', 'var(--amarillo)', 44);
+  const linea = crea('div', 'abs', el);
+  Object.assign(linea.style, { width: '880px', height: '0px', borderTop: '7px dashed var(--marino)' });
+  const tij = dibujo(el, SVG.tijeras, 140);
+  const t44 = T(4, '44'), tDes = T(4, 'deseos'), tRec = T(4, 'recortar');
+  return (t, a) => {
+    hojas.forEach((h, k) => pon(h, { x: 70 + k * 330, y: k === 1 ? 270 : 290, ...sale(t, a + 0.1 + k * 0.12, 0.45), r: [-5, 0, 5][k] }));
+    pon(num, { x: 70, y: 20, ...sale(t, t44 - 0.1, 0.5), r: -3 });
+    pon(lab, { x: 400, y: 95, ...sale(t, tDes - 0.05), r: 2 });
+    const p = prog(t, tRec - 0.15, 1.0);
+    linea.style.clipPath = `inset(0 ${100 - p * 100}% 0 0)`;
+    pon(linea, { x: 100, y: 790, o: p > 0 ? 0.55 : 0 });
+    pon(tij, { x: mezcla(40, 880, p), y: 720 + Math.sin(t * 16) * 5, o: p > 0 ? 1 : 0, r: Math.sin(t * 16) * 10 });
+  };
+});
+
+// 6. Primero, los que no se compran: «abrazos» y «al parque», recortados del PDF
+escena(F(5).i - 0.25, F(5).f + 0.3, (el) => {
+  const tit = pastilla(el, `${MAS.corazon}<span>Los que no se compran</span>`, 'var(--coral-t)', 46, 'var(--coral)');
+  const abr = recorte(el, 'recursos/abrazos.png', 380), par = recorte(el, 'recursos/parque.png', 380);
+  const tAbr = T(5, 'abrazo'), tPar = T(5, 'parque');
+  return (t, a) => {
+    pon(tit, { x: 215, y: 40, ...sale(t, a + 0.15), r: -2 });
+    pon(abr, { x: 110, y: 220 + flota(t, 0) * 0.6, ...sale(t, tAbr - 0.12, 0.5), r: -4 });
+    pon(par, { x: 590, y: 220 + flota(t, 2) * 0.6, ...sale(t, tPar - 0.12, 0.5), r: 4 });
+  };
+});
+
+// 7. Si falta alguien importante, se dibuja: el lápiz dibuja a una persona en la casilla en blanco
+escena(F(6).i - 0.25, F(6).f + 0.3, (el) => {
+  const tit = pastilla(el, `${MAS.corazon}<span>Alguien importante</span>`, 'var(--morado-t)', 46, 'var(--morado)');
+  const CX = 320, CY = 170;
+  const casilla = crea('div', 'abs', el);
+  Object.assign(casilla.style, { width: '440px', height: '440px', background: '#fff', border: '6px dashed #c9bda6', borderRadius: '30px', boxShadow: 'var(--sombra)', boxSizing: 'border-box' });
+  casilla.innerHTML = `<svg viewBox="0 0 200 200" style="position:absolute;left:24px;top:24px;width:380px;height:380px" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 62 A28 28 0 1 1 72 62 A28 28 0 1 1 128 62" stroke="#1e2b55" stroke-width="7"/>
+    <path d="M90 55 L90 58" stroke="#1e2b55" stroke-width="7"/>
+    <path d="M110 55 L110 58" stroke="#1e2b55" stroke-width="7"/>
+    <path d="M89 70 Q100 81 111 70" stroke="#1e2b55" stroke-width="6"/>
+    <path d="M100 90 L100 142" stroke="#1e2b55" stroke-width="7"/>
+    <path d="M100 106 L68 82" stroke="#1e2b55" stroke-width="7"/>
+    <path d="M100 106 L132 82" stroke="#1e2b55" stroke-width="7"/>
+    <path d="M100 142 L78 182" stroke="#1e2b55" stroke-width="7"/>
+    <path d="M100 142 L122 182" stroke="#1e2b55" stroke-width="7"/>
+    <path d="M162 36 C162 26 178 26 178 39 C178 50 162 58 162 64 C162 58 146 50 146 39 C146 26 162 26 162 36 Z" stroke="#e8553e" stroke-width="6"/>
+  </svg>`;
+  const trazos = [...casilla.querySelectorAll('path')].map((p) => ({ p, l: p.getTotalLength() }));
+  trazos.forEach(({ p, l }) => { p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+  const total = trazos.reduce((s, x) => s + x.l, 0);
+  const lapiz = dibujo(el, ICONOS.lapiz, 120);
+  const nota = chip(el, 'Casilla en blanco', 'azul'); nota.style.fontSize = '40px';
+  const tImp = T(6, 'importante'), tDib = T(6, 'dibuja'), tCas = T(6, 'casilla');
+  return (t, a) => {
+    pon(tit, { x: 265, y: 30, ...sale(t, Math.max(a + 0.1, tImp - 0.35)), r: -2 });
+    pon(casilla, { x: CX, y: CY, ...sale(t, a + 0.15, 0.45) });
+    const p = suave(prog(t, tDib - 0.1, 1.4));
+    let resto = p * total, punta = null;
+    trazos.forEach(({ p: trazo, l }) => {
+      const hecho = clamp(resto / l); resto -= l;
+      trazo.style.strokeDashoffset = l * (1 - hecho);
+      if (hecho > 0 && hecho < 1 && !punta) punta = trazo.getPointAtLength(l * hecho);
+    });
+    // la punta del lápiz está en (91, 97) de sus 120 px
+    if (punta) pon(lapiz, { x: CX + 30 + punta.x * 1.9 - 91, y: CY + 30 + punta.y * 1.9 - 97, o: 1 });
+    else pon(lapiz, { o: 0 });
+    pon(nota, { x: 340, y: 650, ...sale(t, tCas - 0.1), r: 1.5 });
+  };
+});
+
+// 8. Versión para los Reyes Magos y para Papá Noel (páginas 6 y 9)
+escena(F(7).i - 0.25, F(7).f + 0.3, (el) => {
+  const reyes = hoja(el, 6, 410), noel = hoja(el, 9, 410);
+  const cR = chip(el, 'Reyes Magos', 'morado'), cN = chip(el, 'Papá Noel', 'coral');
+  [cR, cN].forEach((c) => (c.style.fontSize = '40px'));
+  const quien = pastilla(el, '<span>Para quien los celebre</span>', 'var(--amarillo)', 44);
+  const tRey = T(7, 'reyes'), tPap = T(7, 'papa'), tCel = T(7, 'celebre');
+  return (t, a) => {
+    pon(reyes, { x: 75, y: 120, ...sale(t, a + 0.15, 0.5), r: -3 });
+    pon(noel, { x: 595, y: 120, ...sale(t, tPap - 0.15, 0.5), r: 3 });
+    pon(cR, { x: 143, y: 740, ...sale(t, tRey) });
+    pon(cN, { x: 684, y: 740, ...sale(t, tPap + 0.05) });
+    pon(quien, { x: 257, y: 15, ...sale(t, tCel - 0.15), r: -1.5 });
+  };
+});
+
+// 9. Con pictogramas o escrita, vale lo mismo (páginas 3 y 5)
+escena(F(8).i - 0.25, F(8).f + 0.3, (el) => {
+  const picto = hoja(el, 3, 390), escrita = hoja(el, 5, 390);
+  const igual = crea('div', 'titular', el, '=');
+  const cor = dibujo(el, MAS.corazon, 120);
+  const vale = pastilla(el, '<span>Vale lo mismo</span>', 'var(--amarillo)', 48);
+  const cP = chip(el, 'Con pictogramas', 'azul'), cE = chip(el, 'Escrita', 'morado');
+  const tPic = T(8, 'pictogramas'), tVal = T(8, 'vale'), tMis = T(8, 'mismo'), tEsc = T(8, 'escrita');
+  return (t, a) => {
+    pon(picto, { x: 45, y: 150, ...sale(t, a + 0.15, 0.5), r: -3 });
+    pon(cP, { x: 87, y: 735, ...sale(t, tPic) });
+    pon(escrita, { x: 645, y: 150, ...sale(t, tVal - 0.25, 0.5), r: 3 });
+    pon(cE, { x: 755, y: 735, ...sale(t, tEsc - 0.05) });
+    pon(igual, { x: 472, y: 330, ...sale(t, tMis - 0.1, 0.5) });
+    pon(cor, { x: 480, y: 190 + flota(t, 1) * 0.5, ...sale(t, tMis + 0.15) });
+    pon(vale, { x: 345, y: 20, ...sale(t, tVal - 0.1), r: -2 });
+  };
+});
+
+// 10. Gratis, y lo será siempre
+escena(F(9).i - 0.25, F(9).f + 0.3, (el) => {
+  const gratis = crea('div', 'pastilla', el, '<span>Gratis</span>');
+  Object.assign(gratis.style, { background: 'var(--amarillo)', font: "900 130px/1 'Outfit', sans-serif", padding: '30px 70px' });
+  const siempre = pastilla(el, `${MAS.corazon}<span>Siempre</span>`, 'var(--morado-t)', 70, 'var(--morado)');
+  const conf = confeti(el);
+  const tGra = T(9, 'gratis'), tSie = T(9, 'siempre');
+  return (t) => {
+    pon(gratis, { x: 245, y: 170, ...sale(t, tGra - 0.12, 0.5), r: -4 });
+    pon(siempre, { x: 330, y: 470, ...sale(t, tSie - 0.12, 0.45), r: 2 });
+    pintaConfeti(conf, t, tGra);
+  };
+});
+
+// 11. El lema
+escena(F(10).i - 0.25, F(10).f + 0.45, (el) => {
+  const rayos = crea('div', 'abs', el);
+  Object.assign(rayos.style, { width: '640px', height: '640px', left: '220px', top: '0px', borderRadius: '50%', background: 'repeating-conic-gradient(from 0deg, rgb(246 193 46 / .35) 0 10deg, transparent 10deg 30deg)' });
+  const bombilla = crea('img', 'abs', el); bombilla.src = 'recursos/simbolo.svg'; bombilla.style.cssText = 'width:330px;height:330px;left:375px;top:150px';
+  const lema = crea('div', 'lema', el, '<span>Cada peque,</span><br><span>una idea.</span>');
+  const [l1, l2] = lema.querySelectorAll('span');
+  const t1 = T(10, 'cada'), t2 = T(10, 'una');
+  return (t, a) => {
+    pon(rayos, { r: t * 18, s: aparece(t, a, 0.6) });
+    pon(bombilla, { s: aparece(t, a + 0.05, 0.5), r: Math.sin(t * 3) * 3 });
+    pon(lema, { x: 0, y: 520 });
+    l1.style.opacity = salida(prog(t, t1 - 0.05, 0.3)); l2.style.opacity = salida(prog(t, t2 - 0.05, 0.3));
+  };
+});
+
+// 12. Cierre: ideducando.es y la portada de la carta, que sigue en la escena de la campana
+const PORTADA_CIERRE = { x: 290, y: 236, s: 0.6, r: 3 };
+escena(F(11).i - 0.25, F(11).f + 0.3, (el) => {
+  const boton = crea('div', 'pastilla', el, `${SVG.descarga}<span>ideducando.es</span>`);
+  Object.assign(boton.style, { background: 'var(--azul)', color: '#fff', font: "900 78px/1 'Outfit', sans-serif", padding: '30px 54px' });
+  boton.querySelector('svg').style.cssText = 'width:80px;height:80px';
+  const portada = hoja(el, 1, 500);
+  const tDes = T(11, 'descargala'), tUrl = T(11, 'ideducando');
+  return (t) => {
+    const bo = aparece(t, tDes - 0.05, 0.45);
+    const pulso = t > tUrl ? 1 + 0.04 * Math.sin((t - tUrl) * 6) : 1;
+    pon(boton, { x: 150, y: 70, s: bo * pulso, o: bo > 0 ? 1 : 0 });
+    const po = aparece(t, tDes + 0.3, 0.5);
+    pon(portada, { ...PORTADA_CIERRE, s: PORTADA_CIERRE.s * po, o: po > 0 ? 1 : 0 });
+  };
+});
+
+// 13. La campana (v2, José, 04/12/2026): «Si no te quieres perder ninguno de nuestros materiales, dale a la campana
+// de notificaciones». Debajo, tres materiales que ya están en la web: pausas activas, la carta y el registro de
+// sesiones. El dedo toca la campana, suena y sale el aviso. En los últimos 0,6 s todo se va menos la portada de la
+// carta, que crece hasta su sitio del primer fotograma: el reel se ve en bucle.
+const CAMPANA = `<svg viewBox="0 0 200 200">
+  <circle cx="100" cy="18" r="10" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
+  <path d="M100 28C70 28 54 50 54 84v38c0 14-14 22-24 34h140c-10-12-24-20-24-34V84c0-34-16-56-46-56z" fill="${C.amarillo}" stroke="${C.marino}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M75 57c-6 10-8 22-8 36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+  <rect x="22" y="152" width="156" height="20" rx="10" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
+  <circle cx="100" cy="183" r="12" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
+</svg>`;
+const ONDAS = `<svg viewBox="0 0 100 200"><path d="M18 62q20 38 0 76" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/><path d="M48 34q36 66 0 132" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/></svg>`;
+function portadaDe(padre, material, ancho) {
+  const h = hoja(padre, 1, ancho);
+  h.querySelector('img').src = `recursos/portada-${material}.jpg`;
+  return h;
+}
+escena(F(12).i - 0.25, D + 1, (el) => {
+  const izq = portadaDe(el, 'pausas-activas-de-pie-y-sentados', 500);
+  const der = portadaDe(el, 'registro-sesiones-pt-al', 500);
+  const ondaI = dibujo(el, ONDAS, 100, 200), ondaD = dibujo(el, ONDAS, 100, 200);
+  const campana = dibujo(el, CAMPANA, 270);
+  campana.style.transformOrigin = '50% 9%'; // cuelga del aro: crece y se balancea desde ahí
+  const aviso = crea('div', 'abs', campana, '1');
+  Object.assign(aviso.style, { left: '0', top: '0', width: '100px', height: '100px', boxSizing: 'border-box', borderRadius: '50%', background: 'var(--coral)', color: '#fff', border: '6px solid #fff', font: "900 60px/88px 'Outfit', sans-serif", textAlign: 'center', boxShadow: 'var(--sombra)' });
+  const sigue = crea('div', 'pastilla', el, `<img src="recursos/simbolo.svg" style="width:60px;height:60px" alt=""><span>Síguenos: @ideducando</span>`);
+  Object.assign(sigue.style, { background: 'var(--morado-t)', border: '5px solid var(--morado)', fontSize: '42px' });
+  const onda = crea('div', 'onda', el), dedo = crea('div', 'dedo', el);
+  onda.style.left = dedo.style.left = '578px'; onda.style.top = dedo.style.top = '168px';
+  const portada = hoja(el, 1, 500);
+  const ALTO = Math.round(500 * 1.414);
+  const tNue = T(12, 'nuestros'), tMat = T(12, 'materiales'), tDal = T(12, 'dale');
+  const tCam = T(12, 'campana'), tNot = T(12, 'notificaciones');
+  return (t, a, b) => {
+    const bucle = suave(prog(t, D - 0.6, 0.5));
+    const fuera = 1 - bucle;
+    // la portada de la carta pasa del sitio del cierre al centro del abanico
+    const mv = suave(prog(t, a + 0.1, 0.7));
+    const base = { x: 290, y: mezcla(PORTADA_CIERRE.y, 146, mv), s: mezcla(PORTADA_CIERRE.s, 0.4, mv), r: mezcla(PORTADA_CIERRE.r, 0, mv) };
+    const si = sale(t, tNue - 0.08), sd = sale(t, tMat + 0.05);
+    pon(izq, { x: 110, y: 172, s: 0.36 * si.s, o: si.o * fuera, r: -8 });
+    pon(der, { x: 470, y: 172, s: 0.36 * sd.s, o: sd.o * fuera, r: 8 });
+    // la campana: entra colgada, se encoge un poco con el toque y suena (balanceo que se apaga)
+    const dt = t - tCam;
+    const toque = Math.sin(Math.PI * prog(t, tDal, 0.25));
+    const balanceo = dt > 0 ? 16 * Math.exp(-1.5 * dt) * Math.sin(dt * 13) : 0;
+    const ca = sale(t, a + 0.15, 0.5);
+    pon(campana, { x: 405, y: 10, s: ca.s * (1 - 0.05 * toque), o: ca.o * fuera, r: 2 * Math.sin(t * 2) + balanceo });
+    const av = sale(t, tCam + 0.08, 0.4);
+    pon(aviso, { x: 150, y: 4, s: av.s, o: av.o * fuera });
+    const ciclo = dt > 0 ? (dt / 0.5) % 1 : 0;
+    const oo = dt > 0 && dt < 1.5 ? salida(1 - ciclo) * fuera : 0;
+    const so = 0.8 + 0.35 * ciclo;
+    pon(ondaD, { x: 692, y: 40, s: so, o: oo });
+    pon(ondaI, { x: 288, y: 40, sx: -so, sy: so, o: oo });
+    // el dedo toca la campana en «dale»
+    const pT = prog(t, tDal, 0.5);
+    pon(onda, { s: mezcla(0.6, 3.2, salida(pT)), o: pT > 0 && pT < 1 ? 1 - pT : 0 });
+    pon(dedo, { s: mezcla(1.25, 0.9, salida(prog(t, tDal - 0.2, 0.2))), o: t > tDal - 0.2 && t < tDal + 0.5 ? 1 : 0 });
+    const sg = sale(t, tNot + 0.35, 0.42);
+    pon(sigue, { x: 240, y: 700, s: sg.s, o: sg.o * fuera, r: -1.2 });
+    // la escena crece un 3,5 % mientras dura (desde el centro, 540 × 450): se compensa para casar con el fotograma 0
+    const z = mezcla(1, 1.035, prog(t, a, Math.max(1, b - a)));
+    const xFin = 540 + (POS_PORTADA.x + 250 - 540) / z - 250;
+    const yFin = 450 + (POS_PORTADA.y + ALTO / 2 - 450) / z - ALTO / 2;
+    pon(portada, {
+      x: mezcla(base.x, xFin, bucle),
+      y: mezcla(base.y, yFin, bucle),
+      s: mezcla(base.s, 1 / z, bucle),
+      r: mezcla(base.r, POS_PORTADA.r, bucle),
+    });
+  };
+});
+
+arranca();
+</script>
+</body>
+</html>
