@@ -110,6 +110,6 @@ Si hay comida, preguntad antes por alergias e intolerancias y evitad que se comp
 
 ## Sobre los dibujos y los pictogramas
 
-El aplauso con las manos en alto, la tarjeta del plan de descanso, el escenario de la portada y las notas de música son dibujos de IdEducando. Los pictogramas vienen de [ARASAAC](https://arasaac.org), y su licencia (CC BY-NC-SA) obliga a citar este texto, que el material ya incluye: «Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para ARASAAC (https://arasaac.org), que los distribuye bajo Licencia Creative Commons BY-NC-SA».
+La tarjeta del plan de descanso, el escenario de la portada y las notas de música son dibujos de IdEducando. Todos los pictogramas vienen de [ARASAAC](https://arasaac.org), y su licencia (CC BY-NC-SA) obliga a citar este texto, que el material ya incluye: «Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para ARASAAC (https://arasaac.org), que los distribuye bajo Licencia Creative Commons BY-NC-SA».
 
 Como todo lo que lleva pictogramas de ARASAAC, este material es gratis y lo será siempre: IdEducando nace para ayudar a quien acompaña a un peque con necesidades específicas. Además, la licencia de los pictogramas no deja venderlo.
