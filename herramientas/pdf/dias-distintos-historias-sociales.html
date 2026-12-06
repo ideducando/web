@@ -805,6 +805,15 @@
         height: 7mm;
       }
 
+      /* «Anota cómo va» empieza hoja nueva: así se imprime sola y la tabla no se parte */
+      .hoja-nueva {
+        break-before: page;
+      }
+
+      .registro {
+        break-inside: avoid;
+      }
+
       .guia .creditos {
         margin-top: 3mm;
         font-size: 8pt;
@@ -944,9 +953,6 @@
       <div class="etiqueta-kit" aria-hidden="true"><div><span data-icono="estrella"></span>Con plantilla y tarjetas para la agenda</div></div>
     </section>
 
-    <!-- Cómo montarlo: la rellena herramientas/generar.mjs con los datos de la ficha -->
-    <section class="montaje" data-montaje></section>
-
     <!-- Las seis historias se generan con el guion del final, a partir de la lista HISTORIAS -->
     <div id="historias"></div>
 
@@ -1041,25 +1047,10 @@
         otros, 2021). Las de este kit se inspiran en sus criterios, pero ella no las ha revisado.
       </p>
 
-      <div class="caja caja--azul" id="evidencia">
-        <h3>Qué dice la evidencia</h3>
-        <p>
-          Las narrativas sociales, el nombre general de estas historias, figuran entre las 28 prácticas basadas en la
-          evidencia para alumnado con TEA de 0 a 22 años: las respaldan 21 estudios publicados entre 1990 y 2017, casi todos
-          de caso único (Hume y otros, 2021). Esa revisión contó los estudios con resultados positivos, pero no midió el
-          tamaño del efecto ni incluyó los estudios sin efecto. Los metaanálisis encuentran resultados muy variables (Reynhout
-          y Carter, 2006), mejores para reducir conductas problemáticas que para enseñar habilidades sociales (Kokina y Kern,
-          2010). Uno reciente calcula un efecto moderado, con 61 participantes en total y sin datos sobre si se mantiene (Guo
-          y otros, 2026). Es un apoyo sencillo, con evidencia todavía limitada: úsalo junto a la agenda visual (los apoyos
-          visuales también figuran entre esas prácticas) y observa si a tu alumno o alumna le ayuda.
-        </p>
-      </div>
-
       <h2>Cómo están escritas</h2>
       <p>
         Siguen las pautas de lectura fácil de la norma UNE 153101:2018 EX: frases cortas, una idea por frase, presente y
-        palabras de uso diario. Aún no las hemos validado con personas lectoras, como prevé la norma, y por eso no llevan su
-        logotipo. Usan «a veces» y «normalmente» en lugar de «siempre» y «nunca»: un día puede cambiar algo.
+        palabras de uso diario. Usan «a veces» y «normalmente» en lugar de «siempre» y «nunca»: un día puede cambiar algo.
       </p>
 
       <h2>Cómo y cuándo leerlas</h2>
@@ -1131,46 +1122,6 @@
         </ul>
       </div>
 
-      <h2>El simulacro, paso a paso</h2>
-      <p id="norma-simulacro">
-        En los centros públicos, la Orden de 13 de noviembre de 1984 pide un simulacro de evacuación cada curso, en los tres
-        primeros meses. Ni el alumnado ni el profesorado saben el día ni la hora, pero la dirección avisa antes a las
-        familias, el ejercicio se explica al alumnado con varios días de antelación y una persona se encarga de evacuar al
-        alumnado con discapacidad o con dificultades motoras. Desde el 11 de octubre de 2026, la Directriz Básica de
-        autoprotección (Orden INT/1068/2026) sustituye a la Norma Básica de Autoprotección (Real Decreto 393/2007): pide al
-        menos un simulacro al año en los centros con plan de autoprotección y medidas para proteger a las personas de alta
-        vulnerabilidad, entre ellas el alumnado con discapacidad cognitiva o sensorial y los niños y niñas de hasta 6 años. Tu
-        comunidad autónoma puede tener instrucciones propias: pide el plan de autoprotección de tu centro.
-      </p>
-      <p>
-        La alarma puede ser lo más difícil: un metaanálisis estima que alrededor del 41 % de las personas con TEA tiene
-        hiperacusia, es decir, tolera mal sonidos que a la mayoría no le molestan (Williams y otros, 2021). Algunas ideas
-        prácticas:
-      </p>
-      <ol>
-        <li>
-          <strong>Habla con la dirección.</strong> Pregunta en qué semanas puede haber simulacro y acordad cómo anticipárselo
-          a este alumno o alumna.
-        </li>
-        <li>
-          <strong>Decidid quién le acompaña</strong>, y quién lo hará si esa persona falta. Que quede escrito en el plan del
-          centro.
-        </li>
-        <li><strong>Avisa a la familia</strong> y dale la historia para leerla también en casa.</li>
-        <li>
-          <strong>Practicad el sonido.</strong> Grabad la alarma y escuchadla juntos, primero muy baja. Subid el volumen poco
-          a poco, solo si lo lleva bien, y parad si se agobia.
-        </li>
-        <li>
-          <strong>Recorred el camino</strong> hasta el punto de encuentro un día tranquilo y haced allí la foto de la historia.
-        </li>
-        <li>
-          <strong>Cascos a mano.</strong> Si los usa, que estén siempre en el mismo sitio, cerca de la puerta: en el simulacro
-          nadie vuelve a por sus cosas.
-        </li>
-        <li><strong>Después, celebradlo.</strong> Volved a leer la historia y comentad qué salió bien.</li>
-      </ol>
-
       <h2>Ideas para adaptarlo</h2>
       <p>
         Siguiendo el Diseño Universal para el Aprendizaje (DUA), que propone varias formas de presentar la información y de
@@ -1198,7 +1149,7 @@
         adultos que salgan.
       </p>
 
-      <h2>Anota cómo va</h2>
+      <h2 class="hoja-nueva">Anota cómo va</h2>
       <p>Así sabrás si la historia le ayuda. Escribe solo iniciales y guarda la hoja en el centro.</p>
       <table class="registro">
         <thead>
@@ -1226,16 +1177,10 @@
         <p id="fuentes-dias">
           Fuentes: Hume, K. y otros (2021), <em>Journal of Autism and Developmental Disorders</em>, 51(11), 4013-4032; Gray,
           C. A. y Garand, J. D. (1993), <em>Focus on Autistic Behavior</em>, 8(1), 1-10; Gray, C., Faherty, C., Timmins, S. y
-          Lanou, A. (2023), <em>Social Stories 10.4 Criteria</em>, carolgraysocialstories.com; Reynhout, G. y Carter, M.
-          (2006), <em>Journal of Autism and Developmental Disorders</em>, 36(4), 445-469; Kokina, A. y Kern, L. (2010),
-          <em>Journal of Autism and Developmental Disorders</em>, 40(7), 812-826; Guo, T. y otros (2026), <em>Frontiers in
-          Psychology</em>, 17, 1855311; Williams, Z. J., Suzman, E. y Woynaroski, T. G. (2021), <em>Ear and Hearing</em>,
-          42(5), 1137-1150; Orden de 13 de noviembre de 1984 sobre evacuación de centros docentes, Boletín Oficial del Estado
-          (BOE) núm. 276, de 17 de noviembre de 1984; Orden INT/1068/2026, de 7 de octubre (Directriz Básica de
-          Planificación de Protección Civil de autoprotección), BOE núm. 252, de 10 de octubre de 2026, apartado 2.5.2 y anexos
-          II y V; Real Decreto 393/2007, Norma Básica de Autoprotección, que dejó de aplicarse el 10
-          de octubre de 2026; UNE 153101:2018 EX, <em>Lectura Fácil. Pautas y recomendaciones para la elaboración de
-          documentos</em>; CAST (2024), <em>Universal Design for Learning Guidelines 3.0</em>.
+          Lanou, A. (2023), <em>Social Stories 10.4 Criteria</em>, carolgraysocialstories.com; Orden de 13 de noviembre de 1984
+          sobre evacuación de centros docentes, Boletín Oficial del Estado (BOE) núm. 276, de 17 de noviembre de 1984; UNE
+          153101:2018 EX, <em>Lectura Fácil. Pautas y recomendaciones para la elaboración de documentos</em>; CAST (2024),
+          <em>Universal Design for Learning Guidelines 3.0</em>.
         </p>
         <p>
           Pictogramas: «Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido creados por

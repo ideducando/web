@@ -1250,33 +1250,6 @@
         height: 8.5mm;
       }
 
-      .sino {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 1mm 6mm;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .sino li {
-        display: contents;
-      }
-
-      .sino span:last-child {
-        white-space: nowrap;
-      }
-
-      .marca {
-        display: inline-block;
-        width: 4.2mm;
-        height: 4.2mm;
-        margin: 0 1.2mm 0 3mm;
-        vertical-align: -0.6mm;
-        border: 0.45mm solid var(--marino);
-        border-radius: 1mm;
-      }
-
       .nota-privada {
         margin: 3mm 0 0;
         padding: 2mm 3mm;
@@ -1472,9 +1445,6 @@
       <div class="escenario" aria-hidden="true" id="escenario"></div>
       <div class="pegatina" aria-hidden="true"><div>Con plan de descanso</div></div>
     </section>
-
-    <!-- Cómo montarlo: la rellena herramientas/generar.mjs con los datos de la ficha -->
-    <section class="montaje" data-montaje></section>
 
     <!-- ======================================================================
          DE UN VISTAZO
@@ -1704,7 +1674,7 @@
     <section class="hoja equipo c-azul">
       <div class="cabeza">
         <div>
-          <p class="antetitulo">Para el equipo · Rellenadla con la familia</p>
+          <p class="antetitulo">Para el equipo</p>
           <h1>Lo que le ayuda en la fiesta</h1>
         </div>
         <img src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
@@ -1738,13 +1708,6 @@
         </tbody>
       </table>
 
-      <h2>Salud y fotos</h2>
-      <ul class="sino">
-        <li><span>Alergia o intolerancia a algún alimento o al látex. Si la hay, se sigue su plan.</span><span><i class="marca"></i>Sí<i class="marca"></i>No</span></li>
-        <li><span>Epilepsia o molestias con las luces que parpadean.</span><span><i class="marca"></i>Sí<i class="marca"></i>No</span></li>
-        <li><span>La familia autoriza fotos y vídeos del cole.</span><span><i class="marca"></i>Sí<i class="marca"></i>No</span></li>
-      </ul>
-
       <h2>Después de la fiesta: qué fue bien y qué cambiamos</h2>
       <div class="renglon"></div>
       <div class="renglon"></div>
@@ -1771,7 +1734,7 @@
       <h2>Antes de la fiesta</h2>
       <h3>Dos semanas antes</h3>
       <ol>
-        <li>Habla con la familia y rellenad juntos la ficha de la página <span data-pagina="equipo"></span>.</li>
+        <li>Rellena la ficha de la página <span data-pagina="equipo"></span>.</li>
         <li>
           Decide con el equipo dónde estará el rincón de descanso y quién le acompaña. Que sea un sitio tranquilo cerca de la
           fiesta, como una clase vacía o la biblioteca, y que sea siempre el mismo.
@@ -2108,20 +2071,20 @@
       // actualizarlos aquí y en «Qué imprimir» de la ficha.
       // ---------------------------------------------------------------------
       const PAGINAS = {
-        historia: 4,
-        agenda: 6,
-        tarjetas: 7,
-        tarjetas2: 8,
-        participar: 9,
-        descanso: 10,
-        llevar: 11,
-        rincon: 12,
-        cartel: 13,
-        avisos: 14,
-        equipo: 15,
-        guia: 16,
-        familias: 19,
-        fuentes: 20,
+        historia: 3,
+        agenda: 5,
+        tarjetas: 6,
+        tarjetas2: 7,
+        participar: 8,
+        descanso: 9,
+        llevar: 10,
+        rincon: 11,
+        cartel: 12,
+        avisos: 13,
+        equipo: 14,
+        guia: 15,
+        familias: 18,
+        fuentes: 19,
       };
 
       // ---------------------------------------------------------------------
@@ -2405,13 +2368,13 @@
         ['coral', 31937, 'Cuando necesito descansar', 'El plan de descanso y ocho tarjetas para pedir lo que necesita.', 'descanso', 'llevar'],
         ['coral', 39269, 'Rincón de descanso', 'Cartel para la puerta del sitio tranquilo.', 'rincon'],
         ['naranja', 'd:aplauso', 'En esta fiesta', 'Cartel para la entrada y seis tarjetas de aviso para quien presenta.', 'cartel', 'avisos'],
-        ['azul', 28003, 'Lo que le ayuda en la fiesta', 'Ficha para el equipo, para rellenar con la familia.', 'equipo'],
+        ['azul', 28003, 'Lo que le ayuda en la fiesta', 'Ficha para el equipo con lo que le cuesta y lo que le ayuda.', 'equipo'],
         ['verde', 2392, 'Guía para el docente y nota para las familias', 'Para leer antes de empezar.', 'guia', 'familias'],
       ];
 
       // Cuándo usar cada pieza: [color, título, tareas]
       const CUANDO = [
-        ['amarillo', 'Dos semanas antes', ['Habla con la familia y rellenad juntos la ficha.', 'Elige el rincón de descanso y su adulto.']],
+        ['amarillo', 'Dos semanas antes', ['Rellena la ficha del equipo.', 'Elige el rincón de descanso y su adulto.']],
         ['azul', 'La semana de la fiesta', ['Leed la historia cada día.', 'Elegid cómo participa.', 'Ensayad en el sitio real.']],
         ['coral', 'El día', ['Repasad la agenda.', 'Colgad los carteles.', 'Su tarjeta y sus cascos, a mano.']],
         ['verde', 'Después', ['Comentad cómo fue.', 'Apunta qué funcionó.']],
