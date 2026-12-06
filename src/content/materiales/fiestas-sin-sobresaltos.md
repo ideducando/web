@@ -7,11 +7,11 @@ etapas: [infantil, primaria]
 necesidades: [tea, toda-la-clase, conducta, discapacidad-auditiva, discapacidad-intelectual]
 edades: "De 3 a 12 años"
 formato: "PDF imprimible (A4)"
-paginas: 20
+paginas: 19
 archivo: /descargas/fiestas-sin-sobresaltos.pdf
 portada: /portadas/fiestas-sin-sobresaltos.webp
 portada_alt: "Portada del material: un escenario con telón rojo y banderines de colores. En el centro, un niño aplaude con las manos en alto; a un lado baila una pareja, ella en silla de ruedas, y al otro hay instrumentos de música. Abajo, unos cascos y un niño que descansa en un sillón"
-vistas: [1, 4, 6, 9, 11, 13]
+vistas: [1, 3, 5, 8, 10, 12]
 tiempo: "1 hora y cuarto para imprimir, plastificar, recortar y pegar el velcro (la foto del rincón, aparte)"
 necesitas:
   - "11 hojas de cartulina blanca A4 de 160 g"
@@ -24,11 +24,11 @@ necesitas:
   - "1 rotulador de pizarra y 1 pegamento de barra"
   - "Plastificadora, tijeras, masilla adhesiva e impresora, mejor a color"
 imprimir:
-  - "Páginas 4 a 14: en cartulina, a color y al 100 % («Tamaño real»)."
-  - "Página 15 (ficha del equipo) en folio, y la 19, una por familia."
-  - "Las páginas 16 a 18 y la 20, en pantalla."
+  - "Páginas 3 a 13: en cartulina, a color y al 100 % («Tamaño real»)."
+  - "Página 14 (ficha del equipo) en folio, y la 18, una por familia."
+  - "Las páginas 15 a 17 y la 19, en pantalla."
 pasos:
-  - "Antes de plastificar, pega la foto del rincón en la página 10."
+  - "Antes de plastificar, pega la foto del rincón en la página 9."
   - "Plastifica cada cartulina en su funda."
   - "Recorta por la línea de puntos las tarjetas que vayas a usar y redondea las esquinas."
   - "Velcro rugoso en los 14 círculos grises de la agenda y suave detrás de cada tarjeta."
@@ -39,6 +39,7 @@ resultado: "la historia, la agenda con 45 tarjetas, el plan de descanso, 8 tarje
 cuidados:
   - "El velcro y la anilla son piezas pequeñas: lejos de quien aún se lleva cosas a la boca."
   - "Mejor la tarjeta en el bolsillo o con la pinza en la ropa que colgada del cuello."
+montaje_pdf: false
 fuentes:
   - "Hume, K. y otros (2021). Evidence-based practices for children, youth, and young adults with autism: Third generation review. Journal of Autism and Developmental Disorders, 51(11), 4013-4032. DOI: 10.1007/s10803-020-04844-2"
   - "CAST (2024). Las Directrices del Diseño Universal para el Aprendizaje, versión 3.0: consideraciones 1.2, 4.1, 7.1 y 7.4. udlguidelines.cast.org/es"
@@ -53,6 +54,7 @@ fuentes:
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-11-08
+actualizado: 2026-12-06
 destacado: false
 borrador: false
 ---
@@ -71,12 +73,12 @@ Con este material, contáis la fiesta antes de que llegue y preparáis un plan: 
 4. **Plan de descanso** y **ocho tarjetas para llevar**, del tamaño de una tarjeta de crédito, como «Necesito descansar» o «Quiero mis cascos».
 5. **Dos carteles**: el del rincón de descanso y el de la entrada de la fiesta, que invita a aplaudir con las manos en alto.
 6. **Seis tarjetas de aviso** para quien presenta, que anuncian la música, el aplauso, un ruido fuerte, las luces, un descanso y el final.
-7. **Ficha para el equipo**, para rellenar con la familia.
+7. **Ficha para el equipo**, con lo que le cuesta y lo que le ayuda.
 8. **Guía para el docente** y **nota para las familias**.
 
 ## Cómo usarlo
 
-1. Dos semanas antes, habla con la familia y rellenad la ficha del equipo. Elige el rincón de descanso y quién le acompaña.
+1. Dos semanas antes, rellena la ficha del equipo. Elige el rincón de descanso y quién le acompaña.
 2. Rellena los huecos de la historia con rotulador de pizarra y leedla una vez al día durante la semana de la fiesta.
 3. Elegid juntos cómo participa y practicad el plan de descanso en un día normal.
 4. Ensayad en el sitio real, con la música primero baja.
@@ -108,6 +110,6 @@ Si hay comida, preguntad antes por alergias e intolerancias y evitad que se comp
 
 ## Sobre los dibujos y los pictogramas
 
-El aplauso con las manos en alto, la tarjeta del plan de descanso, el escenario de la portada y las notas de música son dibujos de IdEducando. Los pictogramas vienen de [ARASAAC](https://arasaac.org), y su licencia (CC BY-NC-SA) obliga a citar este texto, que el material ya incluye: «Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para ARASAAC (https://arasaac.org), que los distribuye bajo Licencia Creative Commons BY-NC-SA».
+La tarjeta del plan de descanso, el escenario de la portada y las notas de música son dibujos de IdEducando. Todos los pictogramas vienen de [ARASAAC](https://arasaac.org), y su licencia (CC BY-NC-SA) obliga a citar este texto, que el material ya incluye: «Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para ARASAAC (https://arasaac.org), que los distribuye bajo Licencia Creative Commons BY-NC-SA».
 
 Como todo lo que lleva pictogramas de ARASAAC, este material es gratis y lo será siempre: IdEducando nace para ayudar a quien acompaña a un peque con necesidades específicas. Además, la licencia de los pictogramas no deja venderlo.

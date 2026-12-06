@@ -24,14 +24,16 @@ incluye:
   - "La hoja de montaje, con el tiempo, los pasos y los cuidados"
 orden: 60
 fecha: 2026-11-04
-actualizado: 2026-11-24
+actualizado: 2026-12-06
 borrador: false
 ---
 
 Montar un material lleva su tiempo, y lo que más cuesta suele ser encontrar el velcro, las fundas y las anillas en la medida justa. En cada kit irá todo contado y cortado para un material concreto, con su hoja de montaje paso a paso.
 
-Lo pensamos para los materiales con dibujos y pictogramas propios. Los que llevan pictogramas de ARASAAC seguirán siendo gratis y se descargan en Material gratuito.
+Eres tú quien nos pide el kit del material que quieras, impreso con los pictogramas que elijas. Lo hacemos como una copistería: cobramos el trabajo de imprimirlo y prepararlo, y lo que va dentro, como el velcro y las fundas. Si es material de la tienda, también el material, que es idea nuestra. El material gratuito sigue siendo gratis: si nos pides su kit, pagas solo el trabajo y lo que lleva dentro.
+
+Los pictogramas de ARASAAC son gratis y no se pueden comercializar, así que no los cobramos nunca. Te lo explicamos en las [condiciones del montaje](/condiciones-del-montaje/).
 
 ## En qué punto está
 
-Estamos calculando costes y buscando proveedores, y repasando lo que pide la ley para vender productos físicos antes de ofrecerlo. Si te interesa, escríbenos: lo que nos pidáis decide por qué materiales empezamos.
+Aún no hay precios en la web. Estamos calculando costes y buscando proveedores, y repasando lo que pide la ley para vender productos físicos. Si te interesa, escríbenos: lo que nos pidáis decide por qué materiales empezamos.

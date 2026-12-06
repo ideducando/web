@@ -7,7 +7,7 @@ etapas: [infantil, primaria]
 necesidades: [tea, conducta, discapacidad-intelectual, tdl, toda-la-clase]
 edades: "De 3 a 10 años"
 formato: "PDF imprimible (A4)"
-paginas: 14
+paginas: 13
 archivo: /descargas/dias-distintos-historias-sociales.pdf
 portada: /portadas/dias-distintos-historias-sociales.webp
 portada_alt: "Portada del material: un calendario con seis días de colores marcados con una estrella y un dibujo cada uno: una alarma, una persona nueva, una fiesta, la lluvia, un autobús y un reloj"
@@ -22,9 +22,9 @@ necesitas:
   - "Impresora, mejor a color: cada historia tiene su color y la estrella amarilla avisa del cambio"
   - "1 par de cascos para el ruido, si el alumno o la alumna ya los usa"
 imprimir:
-  - "Páginas 3 a 8 (las seis historias) y 10 (las tarjetas): en cartulina, a color."
+  - "Páginas 2 a 7 (las seis historias) y 9 (las tarjetas): en cartulina, a color."
   - "Imprime al 100 % («Tamaño real»), sin «Ajustar a la página», para que las tarjetas midan 44 × 21 mm y 60 × 23 mm y quepan en la agenda."
-  - "Página 9 (plantilla): en folio, para escribir las tuyas. Las páginas 11 a 14 se leen en pantalla; imprime la 13 para anotar cómo va y la 14 para casa."
+  - "Página 8 (plantilla): en folio, para escribir las tuyas. Las páginas 10 a 13 se leen en pantalla; imprime la 12 para anotar cómo va y la 13 para casa."
 pasos:
   - "Imprime las historias que vayas a usar y la hoja de tarjetas en cartulina, a color y al 100 %."
   - "Antes de plastificar, pega en cada historia la foto del sitio. En las tarjetas en blanco, pega el pictograma y escribe la palabra que necesites."
@@ -39,6 +39,7 @@ cuidados:
   - "Los círculos de velcro son piezas pequeñas: guárdalos lejos de quien todavía se lleva cosas a la boca."
   - "Haz las fotos sin alumnado y con permiso de los adultos que salgan."
   - "El rotulador de pizarra se borra con un paño seco. Para limpiar el plástico, basta un paño con agua y jabón."
+montaje_pdf: false
 fuentes:
   - "Hume, K. y otros (2021). Evidence-based practices for children, youth, and young adults with autism: Third generation review. Journal of Autism and Developmental Disorders, 51(11), 4013-4032"
   - "Gray, C. A. y Garand, J. D. (1993). Social Stories: Improving responses of students with autism with accurate social information. Focus on Autistic Behavior, 8(1), 1-10"
@@ -46,15 +47,13 @@ fuentes:
   - "Reynhout, G. y Carter, M. (2006). Social Stories for children with disabilities. Journal of Autism and Developmental Disorders, 36(4), 445-469"
   - "Kokina, A. y Kern, L. (2010). Social Story interventions for students with autism spectrum disorders: A meta-analysis. Journal of Autism and Developmental Disorders, 40(7), 812-826"
   - "Guo, T. y otros (2026). The effects of social story interventions on individuals with Autism Spectrum Disorders and influencing factors: a meta-analysis of single-case experimental studies. Frontiers in Psychology, 17, 1855311"
-  - "Williams, Z. J., Suzman, E. y Woynaroski, T. G. (2021). Prevalence of decreased sound tolerance (hyperacusis) in individuals with autism spectrum disorder: A meta-analysis. Ear and Hearing, 42(5), 1137-1150"
   - "Orden de 13 de noviembre de 1984 sobre evacuación de Centros docentes de Educación General Básica, Bachillerato y Formación Profesional. BOE núm. 276, de 17 de noviembre de 1984"
-  - "Orden INT/1068/2026, de 7 de octubre, por la que se publica el Acuerdo del Consejo de Ministros de 6 de octubre de 2026, por el que se aprueba la Directriz Básica de Planificación de Protección Civil de autoprotección. BOE núm. 252, de 10 de octubre de 2026, apartado 2.5.2 y anexos II y V"
   - "UNE 153101:2018 EX. Lectura Fácil. Pautas y recomendaciones para la elaboración de documentos"
   - "CAST (2024). Universal Design for Learning Guidelines version 3.0. udlguidelines.cast.org"
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-10-19
-actualizado: 2026-10-19
+actualizado: 2026-12-06
 destacado: true
 borrador: false
 ---
@@ -71,7 +70,7 @@ Cada historia cuenta el día en primera persona, con frases cortas y pictogramas
 2. En cada historia, **un hueco para la fecha**, cinco estrellas para colorear cada vez que la leéis, el recuadro **«Mi plan»** para rodear una o dos ideas que le ayudan y un espacio para **una foto de vuestro cole**.
 3. **Una plantilla en blanco**, «Mi historia de un día distinto», con pautas al margen para escribir las tuyas.
 4. **25 tarjetas «Hoy hay un cambio»** en dos tamaños, que encajan en las casillas de la agenda visual de IdEducando: la estrella amarilla avisa de que hoy hay algo distinto.
-5. **Guía para docentes**: qué es una historia social, qué dice la evidencia, cómo leerlas y escribirlas, errores frecuentes y cómo preparar un simulacro.
+5. **Guía para docentes**: qué es una historia social, cómo leerlas y escribirlas, errores frecuentes, ideas para adaptarlas y una tabla para anotar cómo va.
 6. **Nota para las familias**, con un mensaje del cole para rellenar.
 
 ## Cómo usarlo
@@ -84,11 +83,11 @@ Cada historia cuenta el día en primera persona, con frases cortas y pictogramas
 
 ## Si hay un simulacro
 
-En los centros públicos, la Orden de 13 de noviembre de 1984 pide un simulacro de evacuación cada curso, en los tres primeros meses, sin anunciar el día ni la hora. La guía explica qué dice esa orden y la nueva Directriz Básica de autoprotección de octubre de 2026, y da ideas prácticas: hablar con la dirección, decidir quién acompaña al alumno o la alumna, avisar a la familia y practicar antes con el sonido de la alarma grabado y muy bajo.
+En los centros públicos, la Orden de 13 de noviembre de 1984 pide un simulacro de evacuación cada curso, en los tres primeros meses, sin anunciar el día ni la hora.
 
 ## Qué dice la evidencia
 
-Las narrativas sociales figuran entre las prácticas basadas en la evidencia para el alumnado con TEA, aunque la mayoría de los estudios son de caso único y los resultados varían mucho de un estudio a otro. Por eso proponemos usarlas como un apoyo más, junto a la agenda visual, y observar si ayudan a cada alumno o alumna. La guía lo explica con detalle y con sus fuentes.
+Las narrativas sociales figuran entre las prácticas basadas en la evidencia para el alumnado con TEA, aunque la mayoría de los estudios son de caso único y los resultados varían mucho de un estudio a otro. Por eso proponemos usarlas como un apoyo más, junto a la agenda visual, y observar si ayudan a cada alumno o alumna.
 
 Las historias se inspiran en los criterios de Carol Gray, que creó las historias sociales: muchas más frases que describen que frases que orientan. *Social Stories* es una marca suya y ella no ha revisado este material.
 
