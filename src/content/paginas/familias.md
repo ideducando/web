@@ -6,7 +6,7 @@ actualizado: 2026-12-07
 borrador: false
 ---
 
-**Todo lo que lleva pictogramas de ARASAAC es gratis y lo será siempre.** Queremos ayudar a quien acompaña a un peque con necesidades específicas. Te lo contamos en [quiénes somos](/quienes-somos/#gratis-siempre).
+**Todo lo que lleva pictogramas de ARASAAC es gratis y lo será siempre.** Queremos ayudar a quien acompaña a un peque con necesidades específicas. Te contamos por qué en [licencias y créditos](/licencias/#con-pictogramas-de-arasaac-cc-by-nc-sa-40).
 
 ## Por dónde empezar
 

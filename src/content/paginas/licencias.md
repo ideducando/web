@@ -13,7 +13,7 @@ Si tienes una duda concreta, como subir un material al aula virtual o usarlo en 
 
 ### Con pictogramas de ARASAAC: CC BY-NC-SA 4.0
 
-Son gratis y lo serán siempre, porque IdEducando existe para ayudar a quien los necesita ([por qué](/quienes-somos/#gratis-siempre)).
+Son gratis y lo serán siempre, porque IdEducando existe para ayudar a quien los necesita.
 
 Los materiales que llevan pictogramas de ARASAAC se publican con la licencia **Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional** ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)). Significa que puedes:
 

@@ -28,7 +28,7 @@ Solo el Gobierno de Aragón, su titular, puede autorizar un uso comercial, y tie
 
 Nosotros no tenemos ese permiso. Por eso:
 
-- Todo nuestro material con pictogramas de ARASAAC es gratis y lo será siempre ([por qué](/quienes-somos/#gratis-siempre)).
+- Todo nuestro material con pictogramas de ARASAAC es gratis y lo será siempre ([por qué](/licencias/#con-pictogramas-de-arasaac-cc-by-nc-sa-40)).
 - Nada de la [tienda](/tienda/) lleva pictogramas de ARASAAC.
 
 ## Qué aceptas al pedirlo montado
