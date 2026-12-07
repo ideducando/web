@@ -32,7 +32,7 @@ incluye:
   - "Registro sencillo para ver si la historia ayuda, antes y después"
   - "Plantilla para escribir una historia nueva"
   - "Fuentes de lo que dice la guía"
-gratis: "Mientras tanto, tienes gratis historias sociales con pictogramas en Material gratuito."
+gratis: "Mientras tanto, tienes gratis historias sociales con pictogramas en Materiales."
 relacionado: dias-distintos-historias-sociales
 orden: 20
 fecha: 2026-11-04

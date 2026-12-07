@@ -25,18 +25,18 @@ const grupo = DIMENSIONES[dimension];
 const opciones = Object.entries(grupo.opciones as Record<string, { nombre: string; descripcion: string; color: string }>)
   .map(([clave, op]) => ({ clave, ...op, n: materiales.filter((m) => encajaEn(m, dimension, clave)).length }))
   .filter((o) => o.n > 0);
-const titulo = `Material gratuito: ${grupo.plural.toLowerCase()}`;
+const titulo = `Materiales: ${grupo.plural.toLowerCase()}`;
 ---
 
 <Base
   titulo={titulo}
-  descripcion={`El material gratuito de IdEducando ordenado por ${grupo.nombre.toLowerCase()}: elige una opción y mira sus materiales.`}
+  descripcion={`Los materiales de IdEducando ordenados por ${grupo.nombre.toLowerCase()}: elige una opción y mira lo que hay.`}
   indexable={false}
 >
   <Intro
     titulo={grupo.plural}
     entradilla="Elige una opción para ver sus materiales. En el catálogo puedes combinar varias a la vez."
-    camino={[{ texto: 'Material gratuito', enlace: '/material-gratuito/' }, { texto: grupo.plural }]}
+    camino={[{ texto: 'Materiales', enlace: '/material-gratuito/' }, { texto: grupo.plural }]}
   />
 
   <section class="contenedor indice" aria-label={grupo.plural}>

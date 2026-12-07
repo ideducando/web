@@ -65,7 +65,7 @@ La convocatoria deja usar papel y materiales manipulativos. Como la unidad sale 
 - **La tecnología, impresa.** En PT, el «uso coherente de las tecnologías aplicadas a la educación» vale 0,4 puntos en la unidad (anexo XXII, p. 1754), y en Infantil las medidas para incorporar las tecnologías valen 0,2 en la programación (anexo XVII, p. 1722). Como no podrás encender nada, lleva capturas o fichas impresas de lo que usarías.
 - **Nada que identifique a alumnos reales**: ni fotos ni nombres.
 
-Si buscas ideas para la caja, el [material gratuito de IdEducando](/material-gratuito/) está pensado para imprimirse y manipularse. Úsalo como punto de partida y adáptalo a tu unidad.
+Si buscas ideas para la caja, los [materiales de IdEducando](/material-gratuito/) están pensados para imprimirse y manipularse. Úsalos como punto de partida y adáptalos a tu unidad.
 
 ## La hora de preparación
 

@@ -1,7 +1,9 @@
 ---
-// Tarjeta de un material del catálogo, como el producto de una tienda donde todo cuesta 0 €.
+// Tarjeta de un material del catálogo, como el producto de una tienda.
 // La tarjeta lleva a la ficha, donde se ve por dentro y se añade a la mochila (José, 04/11/2026: primero
 // se mira el producto y después se elige). Si ya está en la mochila, la tarjeta lo enseña con un sello.
+// Debajo del título, sus estrellas (José, 07/12/2026): «que desde afuera pueda verse cuando scroleas cuál
+// material acumula más o menos estrellas». La media sale con 5 valoraciones o más, como en la ficha.
 import type { CollectionEntry } from 'astro:content';
 import Icono from './Icono.astro';
 import { ETAPAS, NECESIDADES, SECCIONES, TIPOS } from '../data/taxonomias';
@@ -48,14 +50,13 @@ const resto = etiquetas.length - visibles.length;
           <div class="material__sin-portada" aria-hidden="true" />
         )
       }
-      <span
-        class:list={[
-          'material__precio',
-          { 'material__precio--pronto': !disponible, 'solo-lectores': Boolean(d.portada) },
-        ]}
-      >
-        {disponible ? 'Gratis' : 'Próximamente'}
-      </span>
+      {
+        !disponible && (
+          <span class:list={['material__precio', 'material__precio--pronto', { 'solo-lectores': Boolean(d.portada) }]}>
+            Próximamente
+          </span>
+        )
+      }
       {
         disponible && (
           <span class="material__sello" data-mochila-sello hidden data-pagefind-ignore>
@@ -73,6 +74,31 @@ const resto = etiquetas.length - visibles.length;
       <Titulo class="material__titulo">
         <a class="enlace-tarjeta" href={enlace}>{d.titulo}</a>
       </Titulo>
+      {
+        disponible && (
+          <p
+            class="material__valoracion"
+            data-valoracion-tarjeta={material.id}
+            data-lista={ruta('/api/valoraciones')}
+            data-pagefind-ignore
+            hidden
+          >
+            <span class="material__estrellas" aria-hidden="true">
+              <span class="material__estrellas-fondo">
+                {[1, 2, 3, 4, 5].map(() => (
+                  <Icono nombre="estrella" />
+                ))}
+              </span>
+              <span class="material__estrellas-lleno" data-valoracion-relleno>
+                {[1, 2, 3, 4, 5].map(() => (
+                  <Icono nombre="estrella" />
+                ))}
+              </span>
+            </span>
+            <span data-valoracion-texto />
+          </p>
+        )
+      }
       <p class="material__resumen">{d.resumen}</p>
       {
         conMedidas && (
@@ -97,6 +123,7 @@ const resto = etiquetas.length - visibles.length;
 <script>
   // Sello «En tu mochila» en las tarjetas de lo que ya se ha elegido. Se añade y se quita desde la ficha.
   import { alCambiarMochila, leerMochila } from '../scripts/mochila';
+  import { numeroMedia, pedirResumenes } from '../scripts/valoraciones';
 
   const pintar = () => {
     const mochila = leerMochila();
@@ -110,6 +137,33 @@ const resto = etiquetas.length - visibles.length;
 
   pintar();
   alCambiarMochila(pintar);
+
+  // Estrellas de cada tarjeta: una sola petición para toda la página (la misma que usa la ficha). Si no se
+  // puede leer (sin conexión, o en el ordenador sin las funciones de Netlify), las tarjetas se quedan sin ellas.
+  const conEstrellas = [...document.querySelectorAll<HTMLElement>('[data-valoracion-tarjeta]')];
+  if (conEstrellas.length) {
+    pedirResumenes(conEstrellas[0].dataset.lista!).then((todas) => {
+      if (!todas) return;
+      for (const linea of conEstrellas) {
+        const resumen = todas[linea.dataset.valoracionTarjeta ?? ''];
+        const votos = resumen?.votos ?? 0;
+        const texto = linea.querySelector<HTMLElement>('[data-valoracion-texto]')!;
+        const relleno = linea.querySelector<HTMLElement>('[data-valoracion-relleno]')!;
+        texto.replaceChildren();
+        if (resumen && typeof resumen.media === 'number') {
+          // «4,6 · 12 valoraciones»; el lector de pantalla oye «Valoración media: 4,6 de 5 · 12 valoraciones».
+          const oculto = (t: string) => Object.assign(document.createElement('span'), { className: 'solo-lectores', textContent: t });
+          texto.append(oculto('Valoración media: '), numeroMedia(resumen.media), oculto(' de 5'), ` · ${votos} valoraciones`);
+          relleno.style.width = `${(resumen.media / 5) * 100}%`;
+          linea.dataset.conMedia = '';
+        } else {
+          texto.textContent = votos === 0 ? 'Aún sin valoraciones' : votos === 1 ? '1 valoración' : `${votos} valoraciones`;
+          relleno.style.width = '0%';
+        }
+        linea.hidden = false;
+      }
+    });
+  }
 </script>
 
 <style>
@@ -212,6 +266,55 @@ const resto = etiquetas.length - visibles.length;
 
   .material__titulo {
     font-size: 1.25rem;
+  }
+
+  /* Estrellas: cinco de fondo, con borde, y encima las mismas en amarillo, recortadas según la media. */
+  .material__valoracion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.45rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+
+  .material__valoracion[data-con-media] {
+    color: var(--marino);
+  }
+
+  .material__estrellas {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+
+  .material__estrellas-fondo,
+  .material__estrellas-lleno {
+    display: inline-flex;
+  }
+
+  .material__estrellas-lleno {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    overflow: hidden;
+  }
+
+  .material__estrellas :global(svg) {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .material__estrellas-fondo :global(svg) {
+    color: var(--texto-suave);
+    fill: var(--blanco);
+  }
+
+  .material__estrellas-lleno :global(svg) {
+    color: var(--marino);
+    fill: var(--amarillo);
   }
 
   .material__resumen {

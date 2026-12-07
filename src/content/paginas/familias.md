@@ -1,7 +1,7 @@
 ---
 titulo: "Para familias"
 entradilla: "Material para trabajar en casa con tu hijo o tu hija, sobre todo si tiene alguna necesidad específica de apoyo. Es el mismo que usan las seños en clase."
-descripcion: "Material gratuito de PT e Infantil para usar en casa, como el calendario del cole o las pausas activas, con su hoja para montarlo."
+descripcion: "Material de apoyo para usar en casa con tu peque, de Infantil y Primaria, como el calendario del cole o las pausas activas, con su hoja para montarlo."
 actualizado: 2026-12-07
 borrador: false
 ---

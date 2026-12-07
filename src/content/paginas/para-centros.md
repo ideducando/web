@@ -8,7 +8,7 @@ borrador: false
 
 ## Qué es IdEducando
 
-IdEducando publica material gratuito de Pedagogía Terapéutica (PT) e Infantil para el aula y para casa: agendas visuales, historias sociales, juegos, plantillas y guías. Lo preparan y lo revisan maestras especialistas en PT de la Región de Murcia. Todo se descarga en PDF y se usa en papel.
+IdEducando publica material de apoyo de Pedagogía Terapéutica (PT) y Audición y Lenguaje (AL) para Infantil y Primaria, para el aula y para casa: agendas visuales, historias sociales, juegos, plantillas y guías. Lo preparan y lo revisan maestras especialistas en PT de la Región de Murcia. Todo se descarga en PDF y se usa en papel.
 
 ## Sin cuentas y sin datos del alumnado
 

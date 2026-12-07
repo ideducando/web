@@ -37,7 +37,7 @@ incluye:
   - "5 fundas de plastificar A4 de 125 micras"
   - "74 círculos de velcro de 1,5 cm, 37 rugosos y 37 suaves, y 4 de 2 cm"
   - "La hoja de montaje, con el tiempo, los pasos y los cuidados"
-gratis: "El PDF de la agenda es gratis: si prefieres imprimirla y montarla tú, la tienes en Material gratuito."
+gratis: "El PDF de la agenda es gratis: si prefieres imprimirla y montarla tú, la tienes en Materiales."
 relacionado: agenda-visual-semanal
 orden: 58
 fecha: 2026-11-04

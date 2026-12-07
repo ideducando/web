@@ -38,7 +38,7 @@ const opcion = opciones[valor];
 const hermanas = Object.entries(opciones)
   .filter(([clave]) => materiales.some((m) => encajaEn(m, dimension, clave)))
   .map(([clave, op]) => ({ clave, nombre: op.nombre, color: op.color }));
-const titulo = `Material gratuito: ${opcion.nombre}`;
+const titulo = `Materiales: ${opcion.nombre}`;
 
 // Puerta de entrada de cada necesidad (B-008, paso 1). Si el archivo de datos aún no existe, la página sale como antes.
 const datosPuertas = Object.values(
@@ -57,14 +57,14 @@ const listaOrdenada = puerta
 
 <Base
   titulo={titulo}
-  descripcion={`${opcion.descripcion} Material gratuito para descargar.`}
+  descripcion={`${opcion.descripcion} Material para descargar en PDF.`}
   indexable={false}
 >
   <Intro
     titulo={titulo}
     entradilla={opcion.descripcion}
     camino={[
-      { texto: 'Material gratuito', enlace: '/material-gratuito/' },
+      { texto: 'Materiales', enlace: '/material-gratuito/' },
       { texto: grupo.plural, enlace: `/material-gratuito/${dimension}/` },
       { texto: opcion.nombre },
     ]}

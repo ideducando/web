@@ -1,7 +1,7 @@
 ---
 titulo: "Quiénes somos"
 entradilla: "Un proyecto pequeño de la Región de Murcia que hace el material que nos habría gustado encontrar cuando lo necesitábamos."
-descripcion: "IdEducando: material de apoyo para Pedagogía Terapéutica y Audición y Lenguaje, para docentes y familias de toda España."
+descripcion: "IdEducando: material de apoyo para Pedagogía Terapéutica y Audición y Lenguaje, de Infantil y Primaria, para docentes, familias y quien lo necesite en toda España."
 actualizado: 2026-12-07
 borrador: false
 ---
@@ -10,7 +10,7 @@ borrador: false
 
 IdEducando junta dos palabras: **idea** y **educando**. Nuestro subtítulo lo resume: *aprendizaje inclusivo y creativo*.
 
-Hacemos **material de apoyo para Pedagogía Terapéutica (PT) y Audición y Lenguaje (AL)**, para docentes y familias de toda España: apoyos visuales, plantillas, juegos y fichas pensadas para la diversidad, en el aula y en casa.
+Hacemos **material de apoyo para Pedagogía Terapéutica (PT) y Audición y Lenguaje (AL)**: apoyos visuales, plantillas, juegos y fichas pensadas para la diversidad, en el aula y en casa. Es para Infantil y también para Primaria, para docentes, familias, amigos y para todo el que quiera usarlo o, sobre todo, lo necesite, en cualquier parte de España.
 
 ## Cómo queremos ser
 

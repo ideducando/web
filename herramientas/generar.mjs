@@ -6,6 +6,8 @@
 //   npm run pdf -- agenda-visual-semanal   (solo un documento)
 //   npm run pdf -- og-imagen               (solo la imagen para compartir)
 //   npm run pdf -- pin-imagen              (solo el cartel vertical para Pinterest)
+//   IDE_SOLO_PORTADAS=1 npm run pdf        (solo las portadas y las imágenes para redes, con los PDF que ya
+//                                           hay: sirve cuando cambia el dibujo de la portada y no los PDF)
 //
 // Qué hace:
 //   1. Abre cada documento HTML de pdf/ en Chromium y lo imprime como PDF etiquetado
@@ -30,6 +32,7 @@ const carpetaPdf = join(aqui, 'pdf');
 // Para probar un PDF sin tocar la web: IDE_SALIDA=/otra/carpeta npm run pdf -- id.
 // Deja el PDF en esa carpeta y no rehace portadas ni la imagen para redes.
 const salidaAparte = process.env.IDE_SALIDA;
+const soloPortadas = Boolean(process.env.IDE_SOLO_PORTADAS);
 const descargas = salidaAparte ?? join(raiz, 'public', 'descargas');
 const portadas = join(raiz, 'public', 'portadas');
 // Carpeta temporal propia de cada ejecución: así se pueden generar varios documentos a la vez
@@ -471,7 +474,7 @@ const navegador = await chromium.launch({ args: ['--font-render-hinting=none'] }
 // 1 y 2. PDF y miniaturas
 // ---------------------------------------------------------------------------
 
-for (const doc of DOCUMENTOS) {
+for (const doc of soloPortadas ? [] : DOCUMENTOS) {
   if (elegidos.length && !elegidos.includes(doc.id)) continue;
   if (doc.antes) await doc.antes();
 
@@ -711,7 +714,7 @@ rmSync(temporal, { recursive: true, force: true });
 // ---------------------------------------------------------------------------
 
 // IDE_SIN_VISTAS=1 se las salta, por ejemplo cuando se generan varios PDF a la vez.
-if (!salidaAparte && !process.env.IDE_SIN_VISTAS) {
+if (!salidaAparte && !soloPortadas && !process.env.IDE_SIN_VISTAS) {
   const hechos = DOCUMENTOS.map((d) => d.id).filter((id) => !elegidos.length || elegidos.includes(id));
   if (hechos.length) execFileSync('node', [join(aqui, 'vistas.mjs'), ...hechos], { stdio: 'inherit' });
 }
@@ -775,14 +778,14 @@ function portadaProducto(miniatura, color) {
     .pegatina { position: absolute; right: 110px; top: 90px; width: 190px; height: 190px; border-radius: 50%;
       background: #f6c12e; display: grid; place-content: center; text-align: center; transform: rotate(8deg);
       box-shadow: 0 6px 0 rgb(30 43 85 / .18); font-family: 'Outfit'; }
-    .pegatina b { display: block; font-size: 46px; line-height: 1; }
-    .pegatina span { font-size: 24px; font-weight: 600; }
+    .pegatina b { display: block; font-size: 64px; line-height: 1; }
+    .pegatina span { font-size: 22px; font-weight: 600; }
   </style></head><body>
     <div class="circulo" style="width:520px;height:520px;left:-160px;top:-180px;background:${color.circulo1}"></div>
     <div class="circulo" style="width:420px;height:420px;right:-120px;bottom:-160px;background:${color.circulo2}"></div>
     <div class="hoja detras" id="detras"></div>
     <div class="hoja delante" id="delante"><img src="${src}" alt=""></div>
-    <div class="pegatina"><b>GRATIS</b><span>PDF</span></div>
+    <div class="pegatina"><b>PDF</b><span>para imprimir</span></div>
     <div class="rayos"></div>
     <script>
       const img = document.querySelector('img');
@@ -867,7 +870,7 @@ function imagenRedes() {
   </style></head><body>
     <div class="circulo" style="width:360px;height:360px;right:-90px;top:-120px;background:#fdf0c7"></div>
     <div class="circulo" style="width:300px;height:300px;left:-130px;bottom:-150px;background:#dcf3ea"></div>
-    <div class="cabecera"><img src="${logo}" alt=""><p>${escapar(lema)}<small>Material gratuito de PT e Infantil</small></p></div>
+    <div class="cabecera"><img src="${logo}" alt=""><p>${escapar(lema)}<small>Material de apoyo para Infantil y Primaria</small></p></div>
     <div class="muestras">${muestras}</div>
     ${credito ? `<div class="credito">${escapar(credito)}</div>` : ''}
     <div class="rayos"></div>
@@ -899,7 +902,7 @@ function imagenPinterest() {
     <div class="circulo" style="width:520px;height:520px;right:-170px;top:-190px;background:#fdf0c7"></div>
     <div class="circulo" style="width:420px;height:420px;left:-190px;bottom:180px;background:#dcf3ea"></div>
     <img class="logo" src="${logo}" alt="">
-    <p>${escapar(lema)}<small>Material gratuito de PT e Infantil</small></p>
+    <p>${escapar(lema)}<small>Material de apoyo para Infantil y Primaria</small></p>
     <div class="muestras">${muestras}</div>
     ${credito ? `<div class="credito">${escapar(credito)}</div>` : ''}
     <div class="web">ideducando.es</div>

@@ -31,6 +31,9 @@ function recordarVoto(id: string, estrellas: number) {
 
 const decimal = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
+/** La media con una cifra decimal y coma: «4,6». */
+export const numeroMedia = (media: number) => decimal.format(media);
+
 /** «4,6 de 5 (12 valoraciones)», o null si todavía no hay media. */
 export function textoMedia({ votos, media }: Resumen): string | null {
   if (typeof media !== 'number') return null;
