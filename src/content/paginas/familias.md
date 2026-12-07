@@ -2,11 +2,11 @@
 titulo: "Para familias"
 entradilla: "Material para trabajar en casa con tu hijo o tu hija, sobre todo si tiene alguna necesidad específica de apoyo. Es el mismo que usan las seños en clase."
 descripcion: "Material gratuito de PT e Infantil para usar en casa, como el calendario del cole o las pausas activas, con su hoja para montarlo."
-actualizado: 2026-12-03
+actualizado: 2026-12-07
 borrador: false
 ---
 
-**Todo lo que lleva pictogramas de ARASAAC es gratis y lo será siempre.** Estamos aquí para ayudar a quien acompaña a un peque con necesidades específicas, y el dinero no tiene que ser un freno. Te lo contamos en [quiénes somos](/quienes-somos/#gratis-siempre).
+**Todo lo que lleva pictogramas de ARASAAC es gratis y lo será siempre.** Queremos ayudar a quien acompaña a un peque con necesidades específicas. Te lo contamos en [quiénes somos](/quienes-somos/#gratis-siempre).
 
 ## Por dónde empezar
 

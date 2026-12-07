@@ -1,6 +1,6 @@
 {
-  "nota": "Material que no sale en la web hasta que el equipo lo revise (José, 03/12/2026). Va igual que la columna «En la web» de la tabla «Revisión de materiales» de Notion: ⛔ Bloqueado. Para que un material vuelva a la web, se quita de esta lista. Los grupos son los de la columna «Categoría». El grupo «tienda» son productos de src/content/tienda que no salen en la tienda. Los cuentos ya no están en este repositorio: José los sacó de la web y del repositorio público el 04/12/2026 y se guardan en el repositorio privado.",
-  "actualizado": "2026-12-04",
+  "nota": "Material que no sale en la web hasta que el equipo lo revise (José, 03/12/2026). Va igual que la columna «En la web» de la tabla «Revisión de materiales» de Notion: ⛔ Bloqueado. Para que un material vuelva a la web, se quita de esta lista. Los grupos son los de la columna «Categoría». El grupo «tienda» son productos de src/content/tienda que no salen en la tienda: desde el 07/12/2026 están todos, y cada uno vuelve cuando el equipo lo revise (José). Los cuentos ya no están en este repositorio: José los sacó de la web y del repositorio público el 04/12/2026 y se guardan en el repositorio privado.",
+  "actualizado": "2026-12-07",
   "gratis": [
     "agenda-que-no-acaba-en-un-cajon",
     "alto-contraste-aula",
@@ -61,5 +61,17 @@
     "tarjetas-trazo",
     "tren-de-las-silabas"
   ],
-  "tienda": []
+  "tienda": [
+    "asesoria-videollamada",
+    "cuaderno-seno-pt",
+    "cuaderno-trabajo-autonomo",
+    "historias-sociales-dia-a-dia",
+    "kit-agenda-visual",
+    "kit-para-montar",
+    "libro-manipulativo-motricidad",
+    "ortografia-por-reglas",
+    "planificador-oposicion-murcia",
+    "suministros-para-montar",
+    "ya-montado"
+  ]
 }

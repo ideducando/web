@@ -2079,6 +2079,8 @@
         </p>
         <p>Licencia CC BY-NC-SA 4.0: puedes copiarlo y adaptarlo citando a IdEducando, sin fines comerciales.</p>
       </div>
+      <!-- «¿Te ha servido?» (herramientas/generar.mjs): al final de la guía, porque el documento acaba con las cartas para las familias. -->
+      <div data-valorar></div>
     </section>
 
     <!-- ======================================================================
@@ -2397,7 +2399,7 @@
           )
           .join('');
         const lado = id === 'ar' ? ' dir="rtl"' : '';
-        return `<section class="carta l-${id}${sola ? ' carta--sola' : ''}"${lado}>
+        return `<section class="carta l-${id}${sola ? ' carta--sola' : ''}"${lado} data-sin-valorar>
           <div class="rayos"></div>
           <div class="carta__cabecera">${LOGO}<div class="carta__nombre"><p class="antetitulo">Para la familia</p><h1 class="lengua">Carta en ${nombre}</h1>${propio}</div></div>
           ${par(`<p class="titular titulo-carta">${c.titulo}</p>`, '', `<p class="titular titulo-carta">${es.titulo}</p>`)}

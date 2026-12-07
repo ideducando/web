@@ -2,7 +2,7 @@
 titulo: "Quiénes somos"
 entradilla: "Un proyecto pequeño de la Región de Murcia que hace el material que nos habría gustado encontrar cuando lo necesitábamos."
 descripcion: "IdEducando: material gratuito de Pedagogía Terapéutica e Infantil para docentes y familias, y recursos para opositar en la Región de Murcia."
-actualizado: 2026-12-04
+actualizado: 2026-12-07
 borrador: false
 ---
 
@@ -19,7 +19,7 @@ Hacemos dos cosas:
 
 IdEducando nace para ayudar a quien acompaña a un peque con necesidades específicas de apoyo, sea su madre, su padre, su seño o un amigo de la familia. Por eso **todo el material que lleva pictogramas de ARASAAC es gratis y lo será siempre**.
 
-Además, la licencia de ARASAAC no permite venderlo. Aunque lo permitiera, lo regalaríamos igual: cuando una familia necesita un tablero de comunicación o una historia social, lo necesita ya, y el dinero no tiene que ser un freno.
+Además, la licencia de ARASAAC no permite venderlo. Aunque lo permitiera, lo regalaríamos igual: cuando una familia necesita un tablero de comunicación o una historia social, lo necesita ya, y queremos ayudarla.
 
 Los libros que algún día vendamos con ilustraciones tendrán siempre su versión gratuita con pictogramas.
 
@@ -31,7 +31,7 @@ Las guías para opositar son de la Región de Murcia, y el material sirve en cua
 
 ## Cómo trabajamos
 
-**Gratis y sin anuncios.** Hoy todo el material cuesta 0 €, y lo que lleva pictogramas de ARASAAC lo será siempre. Para descargar no hace falta crear una cuenta: solo pedimos un correo para mandarte el material. No ponemos anuncios y no vendemos ni cedemos tus datos.
+**Gratis y sin anuncios.** Lo que lleva pictogramas de ARASAAC es gratis y lo será siempre. Para descargar no hace falta crear una cuenta: solo pedimos un correo para mandarte el material. No ponemos anuncios y no vendemos ni cedemos tus datos.
 
 **Con fuentes.** Cada material tiene una ficha técnica con la edad, las necesidades a las que responde, en qué se apoya y cuándo lo revisamos por última vez.
 
