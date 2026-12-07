@@ -2,13 +2,30 @@
 <html lang="es-ES">
   <head>
     <meta charset="utf-8" />
-    <title>Mi primer día en el cole nuevo: cuento para anticipar el cambio · IdEducando</title>
+    <title>Mi primer día en el cole nuevo · IdEducando</title>
     <link rel="stylesheet" href="comun.css" />
     <style>
+      /* Logo de IdEducando arriba a la derecha en todas las hojas (Lilia, 07/12/2026). La portada ya lleva el suyo, y
+         en las hojas del cuento va dentro de cada página A5 (.logo-pagina): al cortar la hoja, cada una tiene el suyo. */
+      @page {
+        @top-right {
+          content: '';
+          width: 40mm;
+          background-image: url('../../marca/09-logo-horizontal-transparente.png');
+          background-repeat: no-repeat;
+          background-size: auto 8mm;
+          background-position: right bottom 3mm;
+        }
+      }
+
       /* Chromium no siempre aplica a la primera hoja el margen cero de la portada cuando lleva
          imágenes, y la portada sale corrida hacia abajo y a la derecha. Esta regla lo asegura. */
       @page :first {
         margin: 0;
+
+        @top-right {
+          content: none;
+        }
 
         @bottom-left {
           content: none;
@@ -23,6 +40,10 @@
       @page cuento {
         size: A4 landscape;
         margin: 7mm;
+
+        @top-right {
+          content: none;
+        }
 
         @bottom-left {
           content: none;
@@ -54,14 +75,27 @@
         border-left: 0.35mm dashed var(--suave);
       }
 
+      /* Arriba, 12 mm para el logo. El recuadro de la imagen sigue midiendo lo mismo: el texto tiene sitio de sobra. */
       .pagina {
         position: relative;
         display: flex;
         flex-direction: column;
-        padding: 7mm 10mm 6mm;
+        padding: 12mm 10mm 6mm;
         min-width: 0;
         min-height: 0;
         overflow: hidden;
+      }
+
+      .logo-pagina {
+        position: absolute;
+        top: 3.5mm;
+        right: 10mm;
+        height: 6mm;
+        width: auto;
+      }
+
+      .tapa .logo-pagina {
+        top: 5mm;
       }
 
       .panel {
@@ -174,7 +208,7 @@
 
       .tapa .rayos {
         height: 3mm;
-        margin: -7mm -10mm 8mm;
+        margin: -12mm -10mm 8mm;
       }
 
       .tapa h2 {
@@ -286,6 +320,14 @@
         padding: 3mm 4mm;
       }
 
+      /* Texto justificado en la guía (Lilia, 07/12/2026). El del cuento sigue alineado a la izquierda: lo pide la
+         lectura fácil y cada frase va en su propia línea. */
+      .guia p,
+      .guia li {
+        text-align: justify;
+        hyphens: auto;
+      }
+
       .guia .creditos {
         margin-top: 2mm;
         font-size: 8pt;
@@ -322,9 +364,6 @@
       <div class="escena-grande" aria-hidden="true" id="escena-grande"></div>
       <div class="etiqueta-version" aria-hidden="true">2 versiones: dibujos y fotos</div>
     </section>
-
-    <!-- Cómo montarlo: la rellena herramientas/generar.mjs con los datos de la ficha -->
-    <section class="montaje" data-montaje></section>
 
     <!-- Las hojas del cuento se generan con el guion del final -->
     <div id="version-dibujos"></div>
@@ -372,7 +411,7 @@
         <li>Imprime a una cara y corta cada hoja por la línea de puntos.</li>
         <li>Rellena a mano los huecos: nombre, cole, clase y el nombre del profe o la profe.</li>
         <li>Si usas fotos, imprímelas de 12 × 9 cm y pégalas en los recuadros.</li>
-        <li>Ordena las páginas y grápalas o únelas con anillas. La página 2 lo explica paso a paso.</li>
+        <li>Ordena las páginas y grápalas o únelas con anillas.</li>
       </ol>
 
       <h2>Qué fotos hacer</h2>
@@ -420,7 +459,7 @@
         </ul>
       </div>
 
-      <h2>Si sois la familia</h2>
+      <h2>Para las familias</h2>
       <p>
         Pedid al cole que os enseñe los espacios antes del primer día o que os deje hacer las fotos. Contad al profe o la
         profe qué le tranquiliza y qué le cuesta: esa información ayuda mucho en la acogida. La normativa pide cuidar este
@@ -430,8 +469,9 @@
 
       <div class="creditos">
         <p>
-          <strong>Mi primer día en el cole nuevo: cuento en lectura fácil.</strong> IdEducando, octubre de 2026. Ficha y
-          novedades: <span class="url">ideducando.es/material-gratuito/cuento-lectura-facil-cole-nuevo</span>
+          <strong>Mi primer día en el cole nuevo.</strong> Cuento escrito con las pautas de lectura fácil. IdEducando,
+          octubre de 2026.<br />Ficha y novedades:
+          <span class="url">ideducando.es/material-gratuito/cuento-lectura-facil-cole-nuevo</span>
         </p>
         <p id="fuentes-cuento">
           Fuentes: UNE 153101:2018 EX, <em>Lectura Fácil. Pautas y recomendaciones para la elaboración de documentos</em>, y
@@ -517,6 +557,10 @@
         </svg>`;
       }
 
+      // Logo de IdEducando arriba a la derecha de cada página del librito (Lilia, 07/12/2026). Sin texto alternativo:
+      // se repite en cada página y el pie ya dice que el cuento es de IdEducando.
+      const LOGO = '<img class="logo-pagina" src="../../marca/09-logo-horizontal-transparente.png" alt="">';
+
       function lineas(texto) {
         return texto.map((l) => `<p>${l.replace('{hueco}', '<span class="hueco"></span>')}</p>`).join('');
       }
@@ -541,7 +585,7 @@
 
       function tapa(version) {
         const subtitulo = version === 'fotos' ? 'Versión con mis fotos' : 'Un cuento para leer juntos';
-        return `<article class="pagina tapa"><div class="rayos"></div>
+        return `<article class="pagina tapa"><div class="rayos"></div>${LOGO}
           <h2>Mi primer día en el cole nuevo</h2><p class="lema">${subtitulo}</p>
           <div class="escena-mini">${escenaCole(true)}</div>
           <p class="autoria">Cuento de <span class="hueco" style="min-width:60mm"></span></p>
@@ -551,7 +595,7 @@
       function version(nombre, destino) {
         const paginas = [tapa(nombre)];
         PAGINAS.forEach((p, i) => {
-          paginas.push(`<article class="pagina">${panel(p, nombre)}<div class="texto">${lineas(p.texto)}</div>${pie(i + 1)}</article>`);
+          paginas.push(`<article class="pagina">${LOGO}${panel(p, nombre)}<div class="texto">${lineas(p.texto)}</div>${pie(i + 1)}</article>`);
         });
         const contenedor = document.getElementById(destino);
         for (let i = 0; i < paginas.length; i += 2) {

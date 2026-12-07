@@ -7,8 +7,8 @@ etapas: [infantil, primaria]
 necesidades: [tea, tdl, discapacidad-intelectual, toda-la-clase]
 edades: "De 4 a 9 años"
 formato: "PDF imprimible (A4, con dos páginas A5 por hoja)"
-paginas: 18
-archivo: /descargas/cuento-lectura-facil-cole-nuevo.pdf
+paginas: 17
+archivo: /descargas/mi-primer-dia-en-el-cole-nuevo.pdf
 portada: /portadas/cuento-lectura-facil-cole-nuevo.webp
 portada_alt: "Portada del cuento: un colegio dibujado con un sol, un árbol y una mochila en el camino"
 tiempo: "20 minutos con la versión de dibujos y 40 con la de fotos, sin contar el rato de hacerlas"
@@ -20,14 +20,14 @@ necesitas:
   - "8 fotos de 12 × 9 cm, en horizontal, solo para la versión con fotos: 7 del cole y 1 del niño o la niña (vale un dibujo suyo)"
   - "1 barra de pegamento, para las fotos"
 imprimir:
-  - "Versión con dibujos: páginas 3 a 9. Versión con fotos: páginas 10 a 16. Imprime solo la que vayas a usar."
+  - "Versión con dibujos: páginas 2 a 8. Versión con fotos: páginas 9 a 15. Imprime solo la que vayas a usar."
   - "Imprímelas a una cara y a color. Son apaisadas, con dos páginas A5 en cada hoja; la impresora las gira sola."
   - "Imprime al 100 % («Tamaño real»), sin «Ajustar a la página», para que los recuadros de las fotos midan 12 × 10 cm."
   - "Las fotos, a 12 × 9 cm: en casa caben 4 por folio. Si las encargas de 10 × 15 cm, recórtalas a 12 cm de ancho."
-  - "La guía (páginas 17 y 18) se puede leer en pantalla."
+  - "La guía (páginas 16 y 17) se puede leer en pantalla."
 pasos:
   - "Si haces la versión con fotos, haz 7 fotos en horizontal y sin otros niños ni niñas: la entrada del cole, la puerta por la que entra, su clase, su profe (con permiso), el patio, la puerta del baño y la salida."
-  - "Imprime a una cara y al 100 % las páginas 3 a 9 (dibujos) o 10 a 16 (fotos). Imprime también las fotos a 12 × 9 cm."
+  - "Imprime a una cara y al 100 % las páginas 2 a 8 (dibujos) o 9 a 15 (fotos). Imprime también las fotos a 12 × 9 cm."
   - "Recorta cada hoja por la línea de puntos del centro: salen dos páginas A5. Recorta también las fotos."
   - "Rellena los huecos a mano: su nombre en la tapa y en la página 1, el cole en la 2, la clase en la 5 y el nombre de su profe en la 6."
   - "Pega cada foto en el recuadro que la nombra. En la página 1 va una foto suya o un dibujo que haga él o ella."
@@ -39,6 +39,7 @@ cuidados:
   - "Si la punta de una grapa pincha, tápala por detrás con un trozo de cinta adhesiva."
   - "Las grapas y las anillas son piezas pequeñas: guarda las que sobren lejos de quien todavía se lleva cosas a la boca."
   - "Las fotos se quedan en el cuento: no las mandes por mensajería ni las subas a redes sociales."
+montaje_pdf: false
 fuentes:
   - "UNE 153101:2018 EX. Lectura Fácil. Pautas y recomendaciones para la elaboración de documentos. UNE"
   - "Gray, C. y otros (2023). Social Stories 10.4 Criteria"
@@ -49,7 +50,7 @@ fuentes:
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-10-15
-actualizado: 2026-10-19
+actualizado: 2026-12-07
 destacado: false
 borrador: false
 ---

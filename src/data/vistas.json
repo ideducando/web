@@ -466,7 +466,7 @@
     ]
   },
   "cuento-lectura-facil-cole-nuevo": {
-    "total": 18,
+    "total": 17,
     "fotos": [
       {
         "pagina": 1,
@@ -477,7 +477,7 @@
         "titulo": "Cuento adaptado · pautas de lectura fácil"
       },
       {
-        "pagina": 3,
+        "pagina": 2,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
@@ -485,7 +485,7 @@
         "titulo": "Mi primer día en el cole"
       },
       {
-        "pagina": 4,
+        "pagina": 3,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
@@ -493,7 +493,7 @@
         "titulo": "Voy a empezar en un cole nuevo"
       },
       {
-        "pagina": 5,
+        "pagina": 4,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
@@ -501,7 +501,7 @@
         "titulo": "Por la mañana, voy al cole"
       },
       {
-        "pagina": 6,
+        "pagina": 5,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
