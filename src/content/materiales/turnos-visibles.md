@@ -7,11 +7,11 @@ etapas: [infantil, primaria]
 necesidades: [tea, tdah, conducta, toda-la-clase]
 edades: "De 3 a 10 años"
 formato: "PDF imprimible (A4; el tablero va en horizontal)"
-paginas: 15
+paginas: 12
 archivo: /descargas/turnos-visibles.pdf
 portada: /portadas/turnos-visibles.webp
 portada_alt: "Portada del material: el tablero «¿A quién le toca?» con tres tarjetas de turno en «Ahora», «Después» y «Luego», un bote lleno de tarjetas y la tarjeta «Me toca»"
-vistas: [1, 4, 5, 8, 9, 10]
+vistas: [1, 3, 4, 7, 8, 9]
 tiempo: "2 horas para imprimir, recortar, plastificar y pegar el velcro. Se puede hacer por partes"
 necesitas:
   - "8 hojas de cartulina blanca A4 de 160 g"
@@ -25,8 +25,8 @@ necesitas:
   - "Fotos de carné de 26 × 32 mm, si las usáis, con permiso de cada familia"
   - "Tijeras e impresora, mejor a color"
 imprimir:
-  - "Páginas 4 a 11: en cartulina, a color y al 100 % («Tamaño real»). La 4 es apaisada: la impresora la gira sola."
-  - "Páginas 12 a 15: en pantalla. Imprime la 14 para cada familia."
+  - "Páginas 3 a 10: en cartulina, a color y al 100 % («Tamaño real»). La 3 es apaisada: la impresora la gira sola."
+  - "Páginas 11 y 12: en pantalla. Imprime la 11 para cada familia."
 pasos:
   - "Antes de plastificar, escribe el nombre en cada tarjeta de turno y pega su foto, si la usáis."
   - "Dobla las tarjetas «Me toca» por la línea gris y pega sus dos caras."
@@ -40,6 +40,7 @@ cuidados:
   - "El velcro, el encuadernador y la anilla son piezas pequeñas: lejos de quien se lleva cosas a la boca."
   - "Las fotos, solo con permiso de cada familia, y nunca en internet ni en grupos de mensajería."
   - "Límpialo con un paño húmedo. El rotulador de pizarra se borra con un pañuelo de papel."
+montaje_pdf: false
 fuentes:
   - "Hume, K. y otros (2021). Evidence-based practices for children, youth, and young adults with autism: Third generation review. Journal of Autism and Developmental Disorders, 51(11), 4013-4032. DOI: 10.1007/s10803-020-04844-2"
   - "Sam, A. y AFIRM Team (2024). Visual Supports (actualización de 2024). Universidad de Carolina del Norte en Chapel Hill, Frank Porter Graham Child Development Institute. afirm.fpg.unc.edu"
@@ -55,6 +56,7 @@ fuentes:
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-11-17
+actualizado: 2026-12-07
 destacado: false
 borrador: false
 ---
@@ -74,7 +76,7 @@ Sirve para toda la clase. Ayuda sobre todo al alumnado con trastorno del espectr
 5. **Cartel «Espero mi turno»** con seis ideas para esperar: respiro despacio, miro el tablero, hago algo con las manos…
 6. **Cuatro tarjetas de doble cara «Me toca» y «He terminado»**, para pasar el turno de mano en mano.
 7. **Ruleta de turnos** para los juegos de mesa y **tira del patio** con una cuenta atrás para el columpio.
-8. **Guía para el docente**, **nota para las familias** y **fuentes**.
+8. **Nota para las familias** y **fuentes**.
 
 ## Cómo usarlo
 
@@ -88,7 +90,7 @@ Sirve para toda la clase. Ayuda sobre todo al alumnado con trastorno del espectr
 
 Los apoyos visuales están entre las 28 prácticas con respaldo para el alumnado con TEA (Hume y otros, 2021), y el Instituto Nacional para la Excelencia en la Salud y la Atención del Reino Unido (NICE) recomienda usarlos con la infancia autista (guía CG170). Los Centros para el Control y la Prevención de Enfermedades de Estados Unidos (CDC) citan la dificultad para esperar el turno entre las señales del TDAH. La Región de Murcia pide permitir materiales que se puedan manipular y practicar los turnos con los juegos de clase (Resolución de 30 de julio de 2019, anexos IV y V).
 
-En un estudio con un niño, la espera se alargó poco a poco, de un segundo a diez minutos, con una señal visual que anunciaba cuándo acababa (Grey y otros, 2009). El tablero, como conjunto, no se ha estudiado: junta apoyos con respaldo, y la guía explica de dónde sale cada uno.
+En un estudio con un niño, la espera se alargó poco a poco, de un segundo a diez minutos, con una señal visual que anunciaba cuándo acababa (Grey y otros, 2009). El tablero, como conjunto, no se ha estudiado: junta apoyos con respaldo, y la última página del material dice de dónde sale cada uno.
 
 ## Ideas para adaptarlo
 

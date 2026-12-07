@@ -903,7 +903,7 @@
     ]
   },
   "fiestas-sin-sobresaltos": {
-    "total": 19,
+    "total": 18,
     "fotos": [
       {
         "pagina": 1,
@@ -2629,7 +2629,7 @@
     ]
   },
   "turnos-visibles": {
-    "total": 15,
+    "total": 12,
     "fotos": [
       {
         "pagina": 1,
@@ -2640,7 +2640,7 @@
         "titulo": "En el aula"
       },
       {
-        "pagina": 4,
+        "pagina": 3,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
@@ -2648,7 +2648,7 @@
         "titulo": "Tablero · con velcro"
       },
       {
-        "pagina": 5,
+        "pagina": 4,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -2656,7 +2656,7 @@
         "titulo": "Tarjetas de turno · 1 a 16"
       },
       {
-        "pagina": 8,
+        "pagina": 7,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -2664,7 +2664,7 @@
         "titulo": "Cartel para la clase"
       },
       {
-        "pagina": 9,
+        "pagina": 8,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -2672,7 +2672,7 @@
         "titulo": "ME TOCA · HE TERMINADO · Tarjetas de doble cara"
       },
       {
-        "pagina": 10,
+        "pagina": 9,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
