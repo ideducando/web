@@ -21,7 +21,7 @@ import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
@@ -467,7 +467,7 @@ for (const doc of DOCUMENTOS) {
   const archivoTitulos = join(temporal, `${doc.id}-titulos.json`);
   writeFileSync(archivoTitulos, JSON.stringify(titulos));
 
-  const destino = join(descargas, `${doc.id}.pdf`);
+  const destino = join(descargas, nombrePdf(doc.id, ficha.archivo));
   await pagina.pdf({
     path: destino,
     preferCSSPageSize: true,
@@ -486,7 +486,7 @@ for (const doc of DOCUMENTOS) {
     await pagina.locator('[data-miniatura]').first().screenshot({ path: `${miniatura}.png` });
   }
   await pagina.close();
-  console.log(`PDF listo: ${salidaAparte ? destino : `public/descargas/${doc.id}.pdf`}`);
+  console.log(`PDF listo: ${salidaAparte ? destino : `public/descargas/${basename(destino)}`}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -507,7 +507,7 @@ for (const archivo of readdirSync(carpetaMateriales).filter((a) => a.endsWith('.
   const miniatura = join(temporal, `${id}.png`);
   // Si el PDF no se ha hecho en esta ejecución pero ya existe (por ejemplo, uno que no sale de pdf/),
   // la portada se saca de ese PDF: así nunca se cambia una portada buena por la de «Próximamente».
-  const pdfExistente = join(descargas, `${id}.pdf`);
+  const pdfExistente = join(descargas, nombrePdf(id, datos.archivo));
   if (!existsSync(miniatura) && existsSync(pdfExistente)) {
     try {
       execFileSync('pdftoppm', ['-png', '-r', '110', '-f', '1', '-l', '1', '-singlefile', pdfExistente, join(temporal, id)]);
@@ -757,6 +757,14 @@ function imagenPinterest() {
   </body></html>`;
 }
 
+/**
+ * Nombre del PDF de un material: el del campo «archivo» de su ficha o, si no lo tiene, su id. Casi siempre
+ * coinciden; «Mi primer día en el cole nuevo» se llama como su portada (Lilia, 07/12/2026).
+ */
+function nombrePdf(id, archivo) {
+  return typeof archivo === 'string' && archivo.startsWith('/descargas/') ? basename(archivo) : `${id}.pdf`;
+}
+
 /** Todos los datos de la ficha de un material (el frontmatter de su .md). */
 function leerFicha(id) {
   const archivo = join(raiz, 'src', 'content', 'materiales', `${id}.md`);
@@ -765,14 +773,14 @@ function leerFicha(id) {
   return leerYaml(bloque) ?? {};
 }
 
-/** Lee los campos sencillos del frontmatter de una ficha (titulo, seccion, tipo). */
+/** Lee los campos sencillos del frontmatter de una ficha (titulo, seccion, tipo y archivo). */
 function leerFrontmatter(texto) {
   const bloque = texto.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
   const valor = (clave) => {
     const linea = bloque.match(new RegExp(`^${clave}:\\s*(.+)$`, 'm'))?.[1]?.trim() ?? '';
     return linea.replace(/^["']|["']$/g, '');
   };
-  return { titulo: valor('titulo'), seccion: valor('seccion'), tipo: valor('tipo') };
+  return { titulo: valor('titulo'), seccion: valor('seccion'), tipo: valor('tipo'), archivo: valor('archivo') };
 }
 
 function escapar(texto) {

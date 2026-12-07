@@ -1,16 +1,16 @@
 ---
 titulo: "Fiestas sin sobresaltos: anticipar las fiestas del cole"
-resumen: "Historia social con huecos para vuestra fiesta, agenda con velcro, plan de descanso con tarjetas para pedirlo, carteles para aplaudir sin ruido, tarjetas de aviso y guías para el docente y la familia."
+resumen: "Historia social con huecos para vuestra fiesta, agenda con velcro, plan de descanso con tarjetas para pedirlo, dos carteles, tarjetas de aviso y guías para el docente y la familia."
 seccion: aula
 tipo: historia-social
 etapas: [infantil, primaria]
 necesidades: [tea, toda-la-clase, conducta, discapacidad-auditiva, discapacidad-intelectual]
 edades: "De 3 a 12 años"
 formato: "PDF imprimible (A4)"
-paginas: 19
+paginas: 18
 archivo: /descargas/fiestas-sin-sobresaltos.pdf
 portada: /portadas/fiestas-sin-sobresaltos.webp
-portada_alt: "Portada del material: un escenario con telón rojo y banderines de colores. En el centro, un niño aplaude con las manos en alto; a un lado baila una pareja, ella en silla de ruedas, y al otro hay instrumentos de música. Abajo, unos cascos y un niño que descansa en un sillón"
+portada_alt: "Portada del material: un escenario con telón rojo y banderines de colores. En el centro, unas manos que aplauden; a un lado baila una pareja, ella en silla de ruedas, y al otro hay instrumentos de música. Abajo, unos cascos y un niño que descansa en un sillón"
 vistas: [1, 3, 5, 8, 10, 12]
 tiempo: "1 hora y cuarto para imprimir, plastificar, recortar y pegar el velcro (la foto del rincón, aparte)"
 necesitas:
@@ -25,8 +25,8 @@ necesitas:
   - "Plastificadora, tijeras, masilla adhesiva e impresora, mejor a color"
 imprimir:
   - "Páginas 3 a 13: en cartulina, a color y al 100 % («Tamaño real»)."
-  - "Página 14 (ficha del equipo) en folio, y la 18, una por familia."
-  - "Las páginas 15 a 17 y la 19, en pantalla."
+  - "Página 14 (ficha del equipo) en folio, y la 17, una por familia."
+  - "Las páginas 15, 16 y 18, en pantalla."
 pasos:
   - "Antes de plastificar, pega la foto del rincón en la página 9."
   - "Plastifica cada cartulina en su funda."
@@ -43,18 +43,12 @@ montaje_pdf: false
 fuentes:
   - "Hume, K. y otros (2021). Evidence-based practices for children, youth, and young adults with autism: Third generation review. Journal of Autism and Developmental Disorders, 51(11), 4013-4032. DOI: 10.1007/s10803-020-04844-2"
   - "CAST (2024). Las Directrices del Diseño Universal para el Aprendizaje, versión 3.0: consideraciones 1.2, 4.1, 7.1 y 7.4. udlguidelines.cast.org/es"
-  - "Williams, Z. J., Suzman, E. y Woynaroski, T. G. (2021). Prevalence of decreased sound tolerance (hyperacusis) in individuals with autism spectrum disorder: A meta-analysis. Ear and Hearing, 42(5), 1137-1150. DOI: 10.1097/AUD.0000000000001005"
-  - "Pfeiffer, B., Erb, S. R. y Slugg, L. (2019). Impact of noise-attenuating headphones on participation in the home, community, and school for children with autism spectrum disorder. Physical & Occupational Therapy in Pediatrics, 39(1), 60-76. DOI: 10.1080/01942638.2018.1496963"
-  - "Fisher, R. S. y otros (2022). Visually sensitive seizures: An updated review by the Epilepsy Foundation. Epilepsia, 63(4), 739-768. DOI: 10.1111/epi.17175"
-  - "Fundación CNSE. Diccionario de la Lengua de Signos Española (DILSE), entrada «aplaudir». fundacioncnse-dilse.org"
-  - "Ministerio de Educación, Cultura y Deporte y Ministerio de Sanidad, Servicios Sociales e Igualdad (2013). Documento de consenso sobre recomendaciones para una escolarización segura del alumnado alérgico a alimentos y/o látex, págs. 18, 35, 54 y 55. sanidad.gob.es"
-  - "Asociación Española de Pediatría (AEP), Comité de Soporte Vital (diciembre de 2024). Atragantamiento. static.aeped.es/atragantamiento_csvaep_final_6bd02592cf.pdf"
   - "Agencia Española de Protección de Datos (AEPD). Preguntas frecuentes: ¿Se pueden tomar imágenes o grabar vídeos en eventos escolares? aepd.es"
   - "UNE 153101:2018 EX. Lectura Fácil. Pautas y recomendaciones para la elaboración de documentos"
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-11-08
-actualizado: 2026-12-06
+actualizado: 2026-12-07
 destacado: false
 borrador: false
 ---
@@ -71,7 +65,7 @@ Con este material, contáis la fiesta antes de que llegue y preparáis un plan: 
 2. **Agenda de la fiesta** con velcro, con las columnas «Hoy» y «Terminado», y **45 tarjetas** de 6,2 × 2,5 cm, tres de ellas en blanco. Las de Navidad van en un grupo aparte.
 3. **«Así quiero participar»**, para elegir juntos el escenario, el sitio, la ropa y la forma de aplaudir.
 4. **Plan de descanso** y **ocho tarjetas para llevar**, del tamaño de una tarjeta de crédito, como «Necesito descansar» o «Quiero mis cascos».
-5. **Dos carteles**: el del rincón de descanso y el de la entrada de la fiesta, que invita a aplaudir con las manos en alto.
+5. **Dos carteles**: el del rincón de descanso y el de la entrada de la fiesta, que invita a aplaudir suave.
 6. **Seis tarjetas de aviso** para quien presenta, que anuncian la música, el aplauso, un ruido fuerte, las luces, un descanso y el final.
 7. **Ficha para el equipo**, con lo que le cuesta y lo que le ayuda.
 8. **Guía para el docente** y **nota para las familias**.
@@ -84,15 +78,9 @@ Con este material, contáis la fiesta antes de que llegue y preparáis un plan: 
 4. Ensayad en el sitio real, con la música primero baja.
 5. El día de la fiesta, repasad la agenda por la mañana y colgad los carteles. Después, comentad cómo fue.
 
-## Ruidos, luces y aplausos
-
-En la lengua de signos española (LSE), una forma de aplaudir es alzar las manos y agitarlas. El cartel de la entrada invita a todo el público a aplaudir así: no hace ruido y se ve desde lejos. La guía da más ideas, con sus fuentes: probar el volumen en el ensayo, avisar antes de un ruido fuerte, dejar fuera los globos y las luces que parpadean, y hacer las fotos sin flash y solo para la familia.
-
 ## Qué dice la evidencia
 
 Contar antes una situación con una historia, ordenarla con una agenda y preparar el entorno antes de que aparezca el problema se apoyan en tres prácticas basadas en la evidencia para el alumnado con TEA: las narrativas sociales, los apoyos visuales y las intervenciones basadas en los antecedentes. La mayoría de esos estudios son de caso único, así que conviene observar si a cada alumno o alumna le ayuda.
-
-Muchas personas con TEA llevan mal sonidos que a la mayoría no le molestan, y los cascos que reducen el ruido pueden ayudarles a participar. La guía lo explica con detalle y con sus fuentes.
 
 ## Ideas para adaptarlo (DUA)
 
@@ -103,10 +91,6 @@ El Diseño Universal para el Aprendizaje (DUA) propone avisar antes de los cambi
 - **Con fotos**: pega fotos de vuestro salón de actos o del rincón, sin alumnado.
 - **Para toda la clase**: leed la historia en la asamblea. Ayuda a todo el grupo y no señala a nadie.
 - **Junto con otros materiales**: [Días distintos](/material-gratuito/dias-distintos-historias-sociales/) trae una plantilla para escribir otras historias, el [Rincón de la calma](/material-gratuito/rincon-de-la-calma/) sirve para preparar el rincón de descanso y el [tablero de comunicación](/material-gratuito/tablero-comunicacion-basico/) ayuda a pedir lo que necesita.
-
-## Seguridad
-
-Si hay comida, preguntad antes por alergias e intolerancias y evitad que se comparta. En Navidad, cuidado con los caramelos duros, las peladillas, las palomitas y el turrón con frutos secos enteros entre los más pequeños. Los globos pueden atragantar y son un problema para el alumnado alérgico al látex. Los círculos de velcro y la anilla son piezas pequeñas.
 
 ## Sobre los dibujos y los pictogramas
 

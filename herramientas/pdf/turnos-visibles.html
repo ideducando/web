@@ -14,6 +14,10 @@
       @page :first {
         margin: 0;
 
+        @top-right {
+          content: none;
+        }
+
         @bottom-left {
           content: none;
         }
@@ -23,8 +27,18 @@
         }
       }
 
-      /* Pie a 11 puntos: es texto que lee el adulto. */
+      /* Pie a 11 puntos: es texto que lee el adulto. Arriba a la derecha, el logo de IdEducando en todas las hojas
+         menos la portada, que ya lo lleva (Lilia, 07/12/2026). */
       @page {
+        @top-right {
+          content: '';
+          width: 40mm;
+          background-image: url('../../marca/09-logo-horizontal-transparente.png');
+          background-repeat: no-repeat;
+          background-size: auto 8mm;
+          background-position: right bottom 3mm;
+        }
+
         @bottom-left {
           font-size: 11pt;
         }
@@ -34,9 +48,41 @@
         }
       }
 
-      /* Hojas de recortar: márgenes de 11 y 12 mm para que quepan cuatro tarjetas por fila. */
+      /* Hojas de recortar: márgenes de 12 mm a los lados para que quepan cuatro tarjetas por fila. Arriba, 13 mm para el
+         logo, más pequeño, y abajo 14 mm: el alto útil es el mismo de antes. */
       @page tarjetas {
-        margin: 11mm 12mm 16mm 12mm;
+        margin: 13mm 12mm 14mm 12mm;
+
+        @top-right {
+          background-size: auto 6.5mm;
+          background-position: right bottom 2mm;
+        }
+      }
+
+      /* El tablero, apaisado: 13 mm arriba para el logo, como las hojas de recortar. */
+      @page apaisada {
+        margin: 13mm 12mm 15mm 12mm;
+
+        @top-right {
+          background-size: auto 6.5mm;
+          background-position: right bottom 2mm;
+        }
+      }
+
+      /* Párrafos y listas, justificados y con guiones (Lilia, 07/12/2026). Las tarjetas y los carteles, como estaban. */
+      .vistazo__intro,
+      .mapa div > p,
+      .caja p,
+      .caja li,
+      .pista,
+      .leyenda span,
+      .ruleta__lado p,
+      .familias p,
+      .familias li,
+      .fuentes p,
+      .fuentes li {
+        text-align: justify;
+        hyphens: auto;
       }
 
       /* ---------- Colores (siempre con su palabra, su forma o su número) ----------
@@ -344,11 +390,6 @@
         margin: 0;
         font-size: 25pt;
         line-height: 1.05;
-      }
-
-      .cabeza > img {
-        width: 34mm;
-        height: auto;
       }
 
       .pista {
@@ -965,7 +1006,7 @@
 
       .cartel__cabeza {
         display: grid;
-        grid-template-columns: 36mm minmax(0, 1fr) auto;
+        grid-template-columns: 36mm minmax(0, 1fr);
         align-items: center;
         gap: 5mm;
         margin: 3mm 0 3mm;
@@ -977,12 +1018,6 @@
         border: 0.8mm solid var(--amarillo);
         border-radius: 5mm;
         background: #fff;
-      }
-
-      .cartel__cabeza > img:last-child {
-        width: 30mm;
-        height: auto;
-        align-self: start;
       }
 
       .cartel h1 {
@@ -1458,57 +1493,6 @@
         margin: 0;
       }
 
-      /* ---------- Guía ---------- */
-      .guia {
-        font-size: 11pt;
-        line-height: 1.34;
-      }
-
-      .guia h1 {
-        font-size: 21pt;
-      }
-
-      .guia h2 {
-        font-size: 13.5pt;
-        margin-top: 0.6em;
-        margin-bottom: 0.25em;
-      }
-
-      .guia p {
-        margin-bottom: 0.5em;
-        orphans: 3;
-        widows: 3;
-      }
-
-      .guia ol,
-      .guia ul {
-        margin-bottom: 0.5em;
-      }
-
-      .guia li {
-        margin-bottom: 0.6mm;
-      }
-
-      .guia .caja {
-        padding: 2.8mm 4mm;
-        line-height: 1.34;
-      }
-
-      .guia .caja h2 {
-        margin-top: 0;
-        font-size: 12.5pt;
-      }
-
-      .guia .dos-columnas {
-        gap: 5mm;
-        align-items: start;
-        break-inside: auto;
-      }
-
-      .guia .dos-columnas .caja {
-        margin: 0;
-      }
-
       /* ---------- Familias ---------- */
       .familias {
         font-size: 12pt;
@@ -1647,9 +1631,6 @@
       <div class="pegatina" aria-hidden="true"><div>En el aula,<b>la mesa</b>y el patio</div></div>
     </section>
 
-    <!-- Cómo montarlo: la rellena herramientas/generar.mjs con los datos de la ficha -->
-    <section class="montaje" data-montaje></section>
-
     <!-- ======================================================================
          DE UN VISTAZO
          ====================================================================== -->
@@ -1657,9 +1638,8 @@
       <p class="antetitulo">Antes de empezar</p>
       <h1>De un vistazo</h1>
       <p class="vistazo__intro">
-        Esperar cuesta menos cuando se ve cuándo llega el turno. Aquí, los turnos salen de un bote y se colocan en un tablero
-        con tres casillas: «Ahora», «Después» y «Luego». Cada peque ve a quién le toca y cuántos turnos le faltan. Sirve para
-        toda la clase y ayuda sobre todo a quien necesita saber qué va a pasar o a quien le cuesta mucho esperar.
+        Esperar cuesta menos cuando se ve cuándo llega el turno. Aquí os ofrecemos diferentes recursos para utilizarlos en el
+        día a día del aula.
       </p>
       <ol class="mapa" id="mapa"></ol>
       <div class="vistazo__fila">
@@ -1680,8 +1660,7 @@
       <div class="caja caja--amarilla">
         <p>
           <strong>Empieza en un momento tranquilo,</strong> con algo que guste y turnos cortos. Las fotos, solo con permiso de
-          cada familia. La guía de la página <span data-pagina="guia"></span> explica cómo enseñarlo y cómo alargar la espera
-          poco a poco.
+          cada familia.
         </p>
       </div>
     </section>
@@ -1705,7 +1684,6 @@
           <p class="antetitulo">Para los botes y el tablero · Para recortar</p>
           <h1>Bote de turnos y actividades</h1>
         </div>
-        <img src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
       </div>
       <p class="pista">
         Pega cada etiqueta en su bote con celo. Las tarjetas de actividad van en «Turnos para», con velcro suave detrás. En
@@ -1731,7 +1709,6 @@
           <h1>Espero mi turno</h1>
           <p class="cartel__sub">Mientras espero, puedo…</p>
         </div>
-        <img src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
       </div>
       <ul class="ideas" id="ideas"></ul>
       <p class="bocadillo"><b>Me lo digo:</b><span>«Ahora le toca a otro.<br />Pronto me toca a mí».</span></p>
@@ -1770,7 +1747,6 @@
           <p class="antetitulo">Juegos de mesa · Para recortar</p>
           <h1>Ruleta de turnos</h1>
         </div>
-        <img src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
       </div>
       <p class="pista">
         Cada jugador o jugadora escribe su nombre en un sector, con rotulador de pizarra. La flecha señala a quién le toca y
@@ -1809,7 +1785,6 @@
           <p class="antetitulo">Patio · Para recortar</p>
           <h1>Turnos en el patio</h1>
         </div>
-        <img src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
       </div>
       <p class="pista">
         Dos piezas para el adulto del patio: perfóralas por el círculo y únelas con la anilla. En la tira, los nombres se
@@ -1851,145 +1826,6 @@
     </section>
 
     <!-- ======================================================================
-         GUÍA PARA EL DOCENTE
-         ====================================================================== -->
-    <section class="guia">
-      <div class="rayos" style="margin-bottom: 5mm"></div>
-      <p class="antetitulo">Guía para el docente</p>
-      <h1>Turnos visibles: cómo enseñarlos y cómo alargar la espera</h1>
-      <p>
-        Esperar el turno cuesta a cualquier edad, y más si no sabes cuándo te va a tocar. Este material hace visibles los
-        turnos: salen de un bote y se colocan en un tablero con tres casillas, «Ahora», «Después» y «Luego». Así, cada peque ve a
-        quién le toca y cuánto le falta. Es para toda la clase y ayuda sobre todo al alumnado con trastorno del espectro del
-        autismo (TEA) o con trastorno por déficit de atención e hiperactividad (TDAH).
-      </p>
-
-      <h2>Por qué ayuda</h2>
-      <ul>
-        <li>
-          <strong>Lo que se ve, se entiende mejor.</strong> Los apoyos visuales están entre las 28 prácticas con respaldo para
-          el alumnado con TEA de 0 a 22 años (Hume y otros, 2021). El equipo AFIRM, de la Universidad de Carolina del Norte,
-          los define como señales concretas que acompañan a la palabra o la sustituyen (Sam y AFIRM Team, 2024). El Instituto
-          Nacional para la Excelencia en la Salud y la Atención del Reino Unido (NICE) recomienda usar palabras, dibujos o
-          símbolos con sentido para cada peque. Entre lo que hace más probables las conductas que desafían, cita la falta de
-          previsibilidad y de estructura (NICE, CG170, recomendaciones 1.1.9 y 1.4.1).
-        </li>
-        <li>
-          <strong>Esperar cuesta.</strong> Los Centros para el Control y la Prevención de Enfermedades de Estados Unidos (CDC)
-          citan la dificultad para esperar el turno entre las señales del TDAH (CDC, 2026a). En el aula, aconsejan avisar más de
-          una vez antes de cada cambio (CDC, 2026b).
-        </li>
-        <li>
-          <strong>La espera se aprende poco a poco.</strong> En un estudio con un niño con dificultades del desarrollo, una
-          tarjeta de «espera» y un reloj visual ayudaron a alargar la espera, paso a paso, de un segundo a diez minutos. Los
-          autores comentan también qué aporta hacer otra cosa mientras se espera (Grey y otros, 2009).
-        </li>
-        <li>
-          <strong>Lo que pide la Región de Murcia.</strong> Con el alumnado con TDAH, permitir materiales que se puedan
-          manipular, trabajar la «voz interna» y, si hay problemas de conducta, recoger los acuerdos en materiales visuales, como
-          las secuencias con pictogramas (Resolución de 30 de julio de 2019, anexo IV). Con el alumnado con trastorno del lenguaje, aprovechar los juegos de clase para practicar la
-          intervención por turnos (anexo V).
-        </li>
-        <li>
-          <strong>Lo que no sabemos.</strong> El tablero, como conjunto, no se ha estudiado: junta apoyos con respaldo. Lo que no
-          lleva fuente en esta guía es propuesta de IdEducando.
-        </li>
-      </ul>
-
-      <h2>Cómo enseñarlo</h2>
-      <ol>
-        <li>
-          Preséntalo en un momento tranquilo, con algo que guste y turnos cortos: el ordenador, el tobogán o elegir el cuento.
-          Pon su tarjeta en «Turnos para».
-        </li>
-        <li>
-          Saca tres tarjetas delante del grupo y dilo siempre con las mismas palabras: «Ahora, Lucía. Después, Omar. Luego,
-          Vera». Señala cada casilla mientras lo dices.
-        </li>
-        <li>Quien está en «Ahora» coge la tarjeta «Me toca». Al acabar, la gira: «He terminado».</li>
-        <li>Su tarjeta va al bote «Ya me ha tocado». Las otras dos avanzan y sale una nueva para «Luego».</li>
-        <li>
-          Dile a quien ha esperado qué ha hecho bien: «Has esperado mirando el tablero». En los seis estudios que revisaron
-          Royer y otros (2019), el elogio que nombra la conducta aumentó el tiempo dedicado a la tarea y redujo las conductas
-          inadecuadas.
-        </li>
-      </ol>
-
-      <h2>Tres niveles para toda la clase</h2>
-      <p>
-        El Diseño Universal para el Aprendizaje (DUA) propone anticipar los retos y ajustar el apoyo (CAST, 2024,
-        consideraciones 6.2 y 8.2). El tablero sirve a todo el grupo y no señala a nadie (consideración 8.4).
-      </p>
-      <ul>
-        <li><strong>Nivel 1, círculo:</strong> solo «Ahora» y «Después». Espera un turno. Para empezar, en Infantil o con quien espera muy poco.</li>
-        <li><strong>Nivel 2, cuadrado:</strong> las tres casillas. Espera dos turnos.</li>
-        <li><strong>Nivel 3, rombo:</strong> la ronda entera, sin tablero: la ruleta o la tarjeta «Me toca», que pasa de mano en mano.</li>
-      </ul>
-
-      <h2>Alargar la espera poco a poco</h2>
-      <ul>
-        <li>
-          Empieza con esperas que salgan casi siempre bien. Sube de nivel cuando espere con calma la mayoría de los días. Este
-          criterio es propuesta nuestra: ajústalo a cada peque.
-        </li>
-        <li>
-          Mientras espera, que tenga algo que hacer. El cartel «Espero mi turno» propone seis ideas, y Murcia pide permitir
-          materiales «anti-estrés» que se puedan manipular (anexo IV).
-        </li>
-        <li>Si un día no puede, baja un nivel sin darle importancia. Ningún turno se quita como castigo.</li>
-        <li>
-          Cuando el grupo ya conoce la rutina, un jefe o una jefa de turnos saca las tarjetas y las mueve. La función rota cada
-          día.
-        </li>
-      </ul>
-
-      <h2>Un bote justo</h2>
-      <ul>
-        <li>
-          Las tarjetas pasan del «Bote de turnos» a «Ya me ha tocado». Cuando el primero se vacía, vuelven todas: nadie repite
-          hasta que hayan pasado todos.
-        </li>
-        <li>
-          Si alguien necesita ir antes, por ejemplo porque esperar le pone muy nervioso, sácalo el primero sin que sea un premio:
-          «Hoy empieza Omar». Todos tienen su turno igual.
-        </li>
-      </ul>
-
-      <h2>En la mesa y en el patio</h2>
-      <ul>
-        <li>
-          <strong>Juegos de mesa.</strong> La flecha de la ruleta señala a quién le toca. Al terminar, el jugador o la jugadora la
-          gira hacia el siguiente sector.
-        </li>
-        <li>
-          <strong>Patio.</strong> La tira y la cuenta atrás van con el adulto, en la anilla. En un estudio con dos alumnos con TEA
-          de Primaria, enseñar a sus compañeros a jugar con ellos en el recreo aumentó sus turnos y sus iniciativas para jugar
-          (Harper y otros, 2008). Por eso proponemos un compañero o una compañera de turnos.
-        </li>
-      </ul>
-
-      <div class="dos-columnas">
-        <div class="caja caja--coral">
-          <h2>Seguridad y privacidad</h2>
-          <ul>
-            <li>Las fotos, solo con permiso de cada familia, y nunca en internet ni en grupos de mensajería.</li>
-            <li>El tablero no habla del diagnóstico de nadie. Los turnos son de toda la clase.</li>
-          </ul>
-        </div>
-        <div class="caja caja--azul">
-          <h2>Con otros materiales de IdEducando</h2>
-          <p style="margin: 0">
-            Para premiar la espera, la tarjeta «Espero mi turno» del
-            <a href="https://www.ideducando.es/material-gratuito/panel-conducta-recreo/">panel «¡Lo consigo!»</a>. Para quien
-            acaba antes,
-            <a href="https://www.ideducando.es/material-gratuito/ya-he-terminado/">Ya he terminado</a>. Para casa,
-            <a href="https://www.ideducando.es/material-gratuito/apoyos-visuales-familias/">Apoyos visuales en casa</a>.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
          NOTA PARA LAS FAMILIAS
          ====================================================================== -->
     <section class="hoja familias salto">
@@ -2021,14 +1857,6 @@
         Puede respirar despacio, contar hasta diez, mirar cómo juegan los demás o tener algo blando en las manos. En el cole lo
         practicamos con el cartel «Espero mi turno».
       </p>
-
-      <div class="caja caja--azul" style="margin-top: 3mm">
-        <p>
-          <strong>¿Queréis empezar con apoyos visuales en casa?</strong> La guía «Apoyos visuales en casa» trae plantillas y
-          tarjetas con rutinas de casa. Es gratis, en
-          <span class="url">ideducando.es/material-gratuito/apoyos-visuales-familias</span>.
-        </p>
-      </div>
 
       <div class="recuadro">
         <h2>Mensaje del cole</h2>
@@ -2126,21 +1954,20 @@
 
     <script>
       // ---------------------------------------------------------------------
-      // Números de página. Si cambia el orden de las hojas o la guía ocupa más o menos, hay que
+      // Números de página. Si cambia el orden de las hojas o alguna ocupa más o menos, hay que
       // actualizarlos aquí y en «Qué imprimir» de la ficha.
       // ---------------------------------------------------------------------
       const PAGINAS = {
-        tablero: 4,
-        turnos1: 5,
-        turnos2: 6,
-        bote: 7,
-        cartel: 8,
-        metoca: 9,
-        ruleta: 10,
-        patio: 11,
-        guia: 12,
-        familias: 14,
-        fuentes: 15,
+        tablero: 3,
+        turnos1: 4,
+        turnos2: 5,
+        bote: 6,
+        cartel: 7,
+        metoca: 8,
+        ruleta: 9,
+        patio: 10,
+        familias: 11,
+        fuentes: 12,
       };
 
       // ---------------------------------------------------------------------
@@ -2198,14 +2025,12 @@
 
       // De un vistazo: [color, pictograma o dibujo, título, para qué, páginas]
       const MAPA = [
-        ['verde', 7158, 'Tablero «¿A quién le toca?»', 'Ahora, después y luego, y un hueco para decir de qué es el turno.', 'tablero'],
-        ['azul', 'd:tarjetita', '32 tarjetas de turno', 'Con el número de lista, sitio para una foto de carné y el nombre.', 'turnos1', 'turnos2'],
-        ['morado', 'd:bote', 'Bote de turnos y 12 actividades', 'Dos botes, para que nadie repita hasta que hayan pasado todos.', 'bote'],
+        ['verde', 7158, 'Tablero «¿A quién le toca?», 32 tarjetas de turno y bote con 12 actividades', 'Van juntos: las tarjetas salen del bote y pasan al tablero, la actividad dice para qué es el turno y, al terminar, la tarjeta va al bote «Ya me ha tocado».', 'tablero', 'bote'],
         ['amarillo', 39062, 'Cartel «Espero mi turno»', 'Seis ideas para esperar, a la vista de toda la clase.', 'cartel'],
         ['coral', 28429, 'Tarjetas «Me toca» y «He terminado»', 'De doble cara, para pasar el turno de mano en mano.', 'metoca'],
         ['naranja', 32580, 'Ruleta de turnos', 'Para los juegos de mesa: la flecha señala a quién le toca.', 'ruleta'],
         ['verde', 4608, 'Turnos en el patio', 'Una tira para el adulto y una cuenta atrás para el columpio.', 'patio'],
-        ['azul', 3345, 'Guía, nota para las familias y fuentes', 'Cómo enseñarlo, cómo alargar la espera y de dónde sale cada idea.', 'guia', 'fuentes'],
+        ['azul', 3345, 'Nota para las familias y fuentes', 'Turnos en casa y de dónde sale cada idea.', 'familias', 'fuentes'],
       ];
 
       // Portada: tres tarjetas de ejemplo, con caras dibujadas (no son fotos de nadie).
@@ -2377,7 +2202,7 @@
               <p class="antetitulo">Tablero · Con velcro</p>
               ${ejemplo ? '<p class="tab-titulo" style="margin:0;font-family:Outfit;font-weight:700;font-size:32pt;line-height:1">¿A quién le toca?</p>' : '<h1>¿A quién le toca?</h1>'}
             </div>
-            ${logo()}
+            ${ejemplo ? logo() : ''}
           </div>
           <div class="tab">
             <p class="tab__etiqueta tab__etiqueta--act" style="grid-column:1">Turnos para</p>

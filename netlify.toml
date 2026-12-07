@@ -147,3 +147,10 @@
   to = "/tienda/"
   status = 301
   force = true
+
+# El PDF de «Mi primer día en el cole nuevo» se llama como su portada desde el 07/12/2026 (Lilia). Quien tenga la
+# dirección antigua, también en los correos de la mochila, llega al nuevo.
+[[redirects]]
+  from = "/descargas/cuento-lectura-facil-cole-nuevo.pdf"
+  to = "/descargas/mi-primer-dia-en-el-cole-nuevo.pdf"
+  status = 301
