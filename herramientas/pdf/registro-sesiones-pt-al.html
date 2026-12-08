@@ -88,81 +88,22 @@
         margin: 0;
       }
 
-      /* Hoja del registro dibujada con HTML: filas y círculos que se van llenando */
-      .maqueta {
+      /* Ilustración de la carpeta del registro y las cosas de la maestra (Google Flow, 08/12/2026),
+         con el fondo quitado. */
+      .portada__dibujo {
         position: absolute;
         z-index: 2;
-        background: #fff;
-        border-radius: 2mm;
-        box-shadow:
-          0 1mm 0 rgb(30 43 85 / 0.08),
-          0 14mm 24mm -10mm rgb(30 43 85 / 0.45);
-      }
-
-      .maqueta--rejilla {
-        left: 92mm;
-        top: 128mm;
-        width: 100mm;
-        height: 100mm;
-        padding: 10mm 9mm;
-        transform: rotate(5deg);
-      }
-
-      .maqueta--sesion {
-        left: 24mm;
-        top: 154mm;
-        width: 108mm;
-        height: 108mm;
-        padding: 10mm 9mm;
-        transform: rotate(-4deg);
-        z-index: 3;
-      }
-
-      .maqueta .barra {
-        height: 4.6mm;
-        width: 58%;
-        border-radius: 2mm;
-        background: var(--marino);
-        margin-bottom: 6mm;
-      }
-
-      .maqueta .fila {
-        display: grid;
-        grid-template-columns: 1fr 1.6fr 8mm;
-        align-items: center;
-        gap: 3mm;
-        padding: 3.4mm 0;
-        border-bottom: 0.4mm solid #e3e6ef;
-      }
-
-      .maqueta .fila span {
-        height: 2.6mm;
-        border-radius: 2mm;
-        background: #d9dce6;
-      }
-
-      .maqueta .fila svg {
-        width: 7mm;
-        height: 7mm;
-      }
-
-      .maqueta .semanas {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        gap: 3.2mm 2.2mm;
-        margin-top: 2mm;
-      }
-
-      .maqueta .semanas svg {
-        width: 9mm;
-        height: 9mm;
+        left: 11mm;
+        top: 127mm;
+        width: 188mm;
+        height: auto;
       }
 
       .posit {
         position: absolute;
         z-index: 4;
         right: 14mm;
-        top: 234mm;
+        top: 240mm;
         width: 50mm;
         margin: 0;
         padding: 5mm 5mm;
@@ -626,18 +567,7 @@
           <p>© IdEducando. Todos los derechos reservados<br />ideducando.es</p>
         </div>
       </div>
-      <div class="maqueta maqueta--rejilla" aria-hidden="true">
-        <div class="barra" style="width: 46%; background: var(--morado)"></div>
-        <div class="semanas" id="semanas"></div>
-      </div>
-      <div class="maqueta maqueta--sesion" aria-hidden="true">
-        <div class="barra"></div>
-        <div class="fila"><span></span><span></span><svg style="color: var(--verde)"><use href="#i-conseguido" /></svg></div>
-        <div class="fila"><span></span><span style="width: 80%"></span><svg style="color: var(--naranja)"><use href="#i-en-proceso" /></svg></div>
-        <div class="fila"><span style="width: 70%"></span><span></span><svg style="color: var(--azul)"><use href="#i-aun-no" /></svg></div>
-        <div class="fila"><span></span><span style="width: 90%"></span><svg style="color: var(--naranja)"><use href="#i-en-proceso" /></svg></div>
-        <div class="fila"><span style="width: 85%"></span><span style="width: 70%"></span><svg style="color: var(--verde)"><use href="#i-conseguido" /></svg></div>
-      </div>
+      <img class="portada__dibujo" src="ilustraciones/registro-sesiones.png" alt="" />
       <p class="posit">Cada sesión, <br />en 2&nbsp;minutos</p>
     </section>
 
@@ -926,19 +856,6 @@
         </td><td></td><td></td><td></td></tr>`,
       ).join('');
 
-      // Portada: una rejilla de semanas en la que los círculos se van llenando.
-      const estados = [
-        ['i-aun-no', 'i-aun-no', 'i-en-proceso', 'i-en-proceso', 'i-en-proceso', 'i-conseguido', 'i-conseguido'],
-        ['i-aun-no', 'i-en-proceso', 'i-en-proceso', 'i-conseguido', 'i-conseguido', 'i-conseguido', 'i-conseguido'],
-        ['i-aun-no', 'i-aun-no', 'i-aun-no', 'i-en-proceso', 'i-en-proceso', 'i-en-proceso', 'i-conseguido'],
-        ['i-en-proceso', 'i-en-proceso', 'i-conseguido', 'i-conseguido', 'i-conseguido', 'i-conseguido', 'i-conseguido'],
-        ['i-aun-no', 'i-en-proceso', 'i-en-proceso', 'i-en-proceso', 'i-conseguido', 'i-conseguido', 'i-conseguido'],
-      ];
-      const tonos = { 'i-aun-no': 'var(--azul)', 'i-en-proceso': 'var(--naranja)', 'i-conseguido': 'var(--verde)' };
-      document.getElementById('semanas').innerHTML = estados
-        .flat()
-        .map((e) => `<svg style="color: ${tonos[e]}"><use href="#${e}" /></svg>`)
-        .join('');
     </script>
   </body>
 </html>
