@@ -2,6 +2,8 @@
 // Ventana de bienvenida. Sale una sola vez en cada navegador: se recuerda en el almacenamiento
 // local, sin cookies. Se cierra con la X, con el botón «Entrar» o con la tecla Esc.
 // Para volver a verla al revisar la web, añade ?bienvenida a la dirección.
+import { Image } from 'astro:assets';
+import simbolo from '../assets/simbolo-3d.png';
 import Icono from './Icono.astro';
 import sitio from '../data/sitio.json';
 import { ruta } from '../lib/rutas';
@@ -18,7 +20,7 @@ import { ruta } from '../lib/rutas';
     <button class="bienvenida__cerrar" value="cerrar" aria-label="Cerrar la bienvenida">
       <Icono nombre="cerrar" />
     </button>
-    <img class="bienvenida__simbolo" src={ruta('/favicon.svg')} alt="" width="72" height="72" />
+    <Image class="bienvenida__simbolo" src={simbolo} width={144} alt="" />
     <p class="bienvenida__antetitulo">Te damos la bienvenida a {sitio.nombre}</p>
     <h2 id="bienvenida-titulo" class="lema bienvenida__titulo">{sitio.bienvenida.titulo}</h2>
     <p id="bienvenida-texto" class="bienvenida__texto">{sitio.bienvenida.texto}</p>
