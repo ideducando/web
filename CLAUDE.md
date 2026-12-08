@@ -9,7 +9,7 @@ Subtítulo: Aprendizaje inclusivo y creativo. Lema: «Cada peque, una idea» (Jo
 ## Marca
 Colores: azul #2F6FD6, verde #1FA67A, coral #E8553E, morado #8C4FB8, amarillo #F6C12E, naranja #F5961F, marino #1E2B55 para el texto y crema #FFF6E6 para los fondos.
 Letras (Google Fonts): Outfit para el nombre y los títulos, Young Serif para el lema y Atkinson Hyperlegible para los textos.
-Logo: marca/simbolo.svg (una bombilla con un niño dentro) y los PNG de la carpeta marca/. No se redibujan; si hace falta otro tamaño, se genera una copia (ver marca/LEEME.md).
+Logo: una bombilla con un niño dentro. Sus archivos están en marca/ y no se redibujan: si hace falta otro tamaño, se genera una copia (ver marca/LEEME.md). Desde el 08/12/2026 (José) la bombilla es en 3D, con brillos y sombras (marca/12-simbolo-3d-transparente.png y, sobre marino, 13-simbolo-3d-fondo-oscuro.png), y el nombre sigue igual. La llevan la cabecera y el pie de la web, la bienvenida, el icono del móvil (también en los correos), las imágenes para compartir y los PDF. Los PDF del material bloqueado cogen la bombilla 3D cuando se revisan y se vuelven a generar. El símbolo plano (marca/simbolo.svg y 11-simbolo-transparente.png) se queda para el favicon, los tamaños muy pequeños y como referencia de estilo en Google Flow.
 
 ## Cómo es la web
 - Estática, rápida y ligera, publicada con Netlify desde la rama main (decisión de José, 15/10/2026: todo en el mismo equipo de Netlify que Viable).

@@ -808,7 +808,8 @@ function portadaProximamente(titulo, tipo, color) {
     plantilla: 'Plantillas y calendarios', registro: 'Registros', guia: 'Guías', situacion: 'Situaciones de aprendizaje',
     programacion: 'Programaciones', lista: 'Listas de comprobación',
   };
-  const simbolo = readFileSync(join(raiz, 'marca', 'simbolo.svg'), 'utf8');
+  // La bombilla 3D, como en la cabecera de la web y en los PDF (José, 08/12/2026).
+  const simbolo = pathToFileURL(join(raiz, 'marca', '12-simbolo-3d-transparente.png')).href;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
     ${estilosBase()}
     body { background: ${color.fondo}; }
@@ -820,13 +821,13 @@ function portadaProximamente(titulo, tipo, color) {
     .cinta { position: absolute; right: 70px; top: 70px; padding: 14px 30px; border-radius: 999px; background: #fff;
       border: 4px solid #1e2b55; font-family: 'Outfit'; font-weight: 700; font-size: 30px; transform: rotate(6deg); }
     .simbolo { position: absolute; left: 60px; bottom: 50px; width: 150px; height: 150px; }
-    .simbolo svg { width: 100%; height: 100%; }
+    .simbolo img { width: 100%; height: 100%; }
   </style></head><body>
     <div class="circulo" style="width:520px;height:520px;left:-160px;top:-200px;background:${color.circulo1}"></div>
     <div class="circulo" style="width:420px;height:420px;right:-140px;bottom:-170px;background:${color.circulo2}"></div>
     <div class="tarjeta"><p class="tipo">${tipos[tipo] ?? ''}</p><h1>${escapar(titulo)}</h1></div>
     <div class="cinta">Próximamente</div>
-    <div class="simbolo">${simbolo}</div>
+    <div class="simbolo"><img src="${simbolo}" alt=""></div>
     <div class="rayos"></div>
   </body></html>`;
 }
