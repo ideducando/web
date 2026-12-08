@@ -50,17 +50,17 @@ export const NECESIDADES = {
   },
   tea: {
     nombre: 'TEA',
-    descripcion: 'Trastorno del espectro del autismo.',
+    descripcion: 'TRASTORNO DEL ESPECTRO AUTISTA.',
     color: 'azul',
   },
   tdah: {
     nombre: 'TDAH',
-    descripcion: 'Trastorno por déficit de atención e hiperactividad.',
+    descripcion: 'TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD.',
     color: 'naranja',
   },
   tdl: {
     nombre: 'TDL',
-    descripcion: 'Trastorno del desarrollo del lenguaje, antes llamado TEL.',
+    descripcion: 'TRASTORNO DEL DESARROLLO DEL LENGUAJE, antes llamado TEL.',
     color: 'coral',
   },
   'dificultades-aprendizaje': {

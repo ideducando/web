@@ -67,7 +67,7 @@ borrador: false
 
 El mercadillo convierte la clase en cuatro puestos: frutería, panadería, papelería y juguetería. Con monedas y billetes de juego, el alumnado pide, paga y recibe la vuelta. Son matemáticas para la vida diaria.
 
-Está pensado sobre todo para el alumnado con discapacidad intelectual y con trastorno del espectro del autismo (TEA), en Primaria y en el aula de apoyo. Sirve para toda la clase a la vez: cada cual compra con la lista de su nivel.
+Está pensado sobre todo para el alumnado con discapacidad intelectual y con TRASTORNO DEL ESPECTRO AUTISTA (TEA), en Primaria y en el aula de apoyo. Sirve para toda la clase a la vez: cada cual compra con la lista de su nivel.
 
 ## Qué incluye
 

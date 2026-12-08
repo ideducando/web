@@ -55,7 +55,7 @@ borrador: false
 
 ## Para qué sirve
 
-Un festival o una fiesta de fin de trimestre cambian el horario, el sitio, el ruido y la gente de un día normal. Para el alumnado que lleva mal los cambios, el ruido, las luces o las multitudes, pueden ser un mal trago. Sobre todo para muchos niños y niñas con trastorno del espectro del autismo (TEA).
+Un festival o una fiesta de fin de trimestre cambian el horario, el sitio, el ruido y la gente de un día normal. Para el alumnado que lleva mal los cambios, el ruido, las luces o las multitudes, pueden ser un mal trago. Sobre todo para muchos niños y niñas con TRASTORNO DEL ESPECTRO AUTISTA (TEA).
 
 Con este material, contáis la fiesta antes de que llegue y preparáis un plan: cómo participa cada peque y dónde descansa si lo necesita. Vale para el festival de Navidad o de invierno, el fin de trimestre, el carnaval y la fiesta de fin de curso, y le viene bien a toda la clase.
 

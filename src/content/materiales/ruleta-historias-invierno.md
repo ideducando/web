@@ -65,7 +65,7 @@ borrador: false
 
 Tres ruletas sortean el personaje, el lugar y el problema de una historia de invierno: por ejemplo, un pingüino, una cabaña y «pierde su gorro». Después, cada peque inventa cómo lo arregla y cómo acaba. Lo cuenta en voz alta, lo dice en tres frases o lo escribe, según su nivel.
 
-Sirve para toda la clase, en Infantil de 5 años y de 1.º a 4.º de Primaria. Está pensado, además, para el alumnado con trastorno del desarrollo del lenguaje (TDL), con trastorno del espectro del autismo (TEA) y con discapacidad intelectual: cada parte de la historia tiene siempre su color, su número y su pictograma.
+Sirve para toda la clase, en Infantil de 5 años y de 1.º a 4.º de Primaria. Está pensado, además, para el alumnado con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), con TRASTORNO DEL ESPECTRO AUTISTA (TEA) y con discapacidad intelectual: cada parte de la historia tiene siempre su color, su número y su pictograma.
 
 ## Qué incluye
 

@@ -60,7 +60,7 @@ borrador: false
 
 Un apoyo visual es algo que se ve y ayuda a entender: un objeto, una foto, un dibujo o una palabra escrita. Las palabras que decimos se van enseguida; el dibujo se queda, y se puede mirar las veces que haga falta.
 
-Esta guía es para las familias, sobre todo de peques con trastorno del espectro del autismo (TEA), trastorno del desarrollo del lenguaje (TDL), trastorno por déficit de atención e hiperactividad (TDAH) o discapacidad intelectual. Está escrita con frases cortas y una idea en cada frase.
+Esta guía es para las familias, sobre todo de peques con TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH) o discapacidad intelectual. Está escrita con frases cortas y una idea en cada frase.
 
 ## Qué incluye
 

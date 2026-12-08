@@ -50,7 +50,7 @@ borrador: false
 
 ## Para qué sirve
 
-Saber qué va a pasar da tranquilidad. Una agenda visual convierte el tiempo, que no se ve, en algo que se puede mirar y tocar. Es un apoyo clásico para el alumnado con trastorno del espectro del autismo (TEA) y también ayuda a quien tiene dificultades de lenguaje o acaba de llegar al centro. En realidad, le viene bien a toda la clase.
+Saber qué va a pasar da tranquilidad. Una agenda visual convierte el tiempo, que no se ve, en algo que se puede mirar y tocar. Es un apoyo clásico para el alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA) y también ayuda a quien tiene dificultades de lenguaje o acaba de llegar al centro. En realidad, le viene bien a toda la clase.
 
 ## Qué incluye
 

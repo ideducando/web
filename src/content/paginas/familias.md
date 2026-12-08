@@ -12,9 +12,9 @@ borrador: false
 
 Hacemos el material pensando en el aula, y casi todo sirve también en casa. Si tu hijo o tu hija tiene un diagnóstico o una necesidad concreta, busca por ahí:
 
-- [TEA](/material-gratuito/necesidad/tea/): trastorno del espectro del autismo.
-- [TDAH](/material-gratuito/necesidad/tdah/): trastorno por déficit de atención e hiperactividad.
-- [TDL](/material-gratuito/necesidad/tdl/): trastorno del desarrollo del lenguaje, antes llamado TEL.
+- [TEA](/material-gratuito/necesidad/tea/): TRASTORNO DEL ESPECTRO AUTISTA.
+- [TDAH](/material-gratuito/necesidad/tdah/): TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD.
+- [TDL](/material-gratuito/necesidad/tdl/): TRASTORNO DEL DESARROLLO DEL LENGUAJE, antes llamado TEL.
 - [Discapacidad intelectual](/material-gratuito/necesidad/discapacidad-intelectual/).
 - [Regulación y conducta](/material-gratuito/necesidad/conducta/).
 

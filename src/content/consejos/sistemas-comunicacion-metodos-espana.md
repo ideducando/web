@@ -38,7 +38,7 @@ En IdEducando, todo el material con pictogramas de ARASAAC es gratis y lleva su 
 
 ## Signos
 
-- **Habla signada**, el programa de Schaeffer, Raphael y Kollinzas (1980), con edición en castellano. Se dice la palabra y a la vez se hace el signo. Se usa con alumnado con trastorno del espectro del autismo (TEA) o con trastorno del desarrollo del lenguaje (TDL) que no tiene un habla funcional. Las revisiones de arriba muestran que los signos no frenan el habla, pero no hemos encontrado ensayos del programa en sí.
+- **Habla signada**, el programa de Schaeffer, Raphael y Kollinzas (1980), con edición en castellano. Se dice la palabra y a la vez se hace el signo. Se usa con alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA) o con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) que no tiene un habla funcional. Las revisiones de arriba muestran que los signos no frenan el habla, pero no hemos encontrado ensayos del programa en sí.
 - **Comunicación bimodal** (Monfort, Rojo y Juárez, 1982): signos de la lengua de signos española en el orden de las palabras del castellano, como apoyo al habla. No hemos encontrado revisiones sobre su eficacia.
 - **Lengua de signos española (LSE).** Es una lengua completa, reconocida por la [Ley 27/2007](https://www.boe.es/buscar/act.php?id=BOE-A-2007-18476). La Fundación CNSE tiene un diccionario gratuito, el [DILSE](https://fundacioncnse-dilse.org).
 - **La Palabra Complementada (LPC):** posiciones y formas de la mano junto a la cara que ayudan a distinguir los sonidos que se parecen en los labios. El Ministerio de Educación tiene un [manual gratuito](https://libreria.educacion.gob.es/ebook/183401/free_download). Una revisión le da un papel favorable en el aprendizaje de la lectura, aunque se ha estudiado sobre todo en inglés (Trezek, 2017).
@@ -56,7 +56,7 @@ El trabajo de referencia es la revisión de Hume y otros (2021). Analizó 972 es
 
 ## Para el TDAH
 
-Con el trastorno por déficit de atención e hiperactividad (TDAH), lo que más respaldo tiene en el aula es el manejo de la conducta: normas claras, refuerzo inmediato y coordinación con la familia. Las revisiones lo consideran un tratamiento «bien establecido», igual que el entrenamiento en organización. El entrenamiento cognitivo sigue siendo experimental (Pelham, Wheeler y Chronis, 1998; Evans, Owens y Bunford, 2014).
+Con el TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH), lo que más respaldo tiene en el aula es el manejo de la conducta: normas claras, refuerzo inmediato y coordinación con la familia. Las revisiones lo consideran un tratamiento «bien establecido», igual que el entrenamiento en organización. El entrenamiento cognitivo sigue siendo experimental (Pelham, Wheeler y Chronis, 1998; Evans, Owens y Bunford, 2014).
 
 - **Tarjeta diaria cole-casa:** reduce los síntomas que valora el docente, con un efecto moderado (Iznardo y otros, 2020).
 - **Economía de fichas:** resultados mixtos. Una revisión no la considera una práctica basada en la evidencia con los criterios del What Works Clearinghouse (Maggin y otros, 2011) y otra encuentra efectos grandes en Infantil y Primaria (Kim y otros, 2022).

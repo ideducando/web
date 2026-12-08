@@ -59,7 +59,7 @@ borrador: false
 
 Para aprender a leer hay que darse cuenta de que las palabras se pueden partir en trozos: sílabas y sonidos. Esa habilidad se llama conciencia fonológica, y se trabaja jugando con palmadas, con rimas y escuchando cómo empiezan las palabras.
 
-Este material convierte esos juegos en un tren. Cada palabra sube a la locomotora y cada sílaba carga un vagón. Sirve a toda la clase en Infantil y en primero de Primaria, y es especialmente útil en Audición y Lenguaje (AL), con alumnado con trastorno del desarrollo del lenguaje (TDL) o con riesgo de dificultades de lectura.
+Este material convierte esos juegos en un tren. Cada palabra sube a la locomotora y cada sílaba carga un vagón. Sirve a toda la clase en Infantil y en primero de Primaria, y es especialmente útil en Audición y Lenguaje (AL), con alumnado con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) o con riesgo de dificultades de lectura.
 
 ## Qué incluye
 

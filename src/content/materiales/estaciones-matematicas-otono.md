@@ -107,7 +107,7 @@ Castañas y bellotas son solo para tocar, nunca para comer, y antes hay que cons
 
 ## El DUA y los tres niveles
 
-El Diseño Universal para el Aprendizaje (DUA) propone diseñar desde el principio para toda la clase. Aquí se ve en los tres niveles de cada estación, en las piezas, los dibujos, los números y las palabras que dicen lo mismo, y en las formas de responder: poner, señalar, decir o apuntar. Los niveles se marcan con número y forma (círculo, cuadrado y rombo) y describen la tarea, nunca al niño o la niña. Cada estación trae ajustes para el alumnado con trastorno del espectro del autismo (TEA), trastorno del desarrollo del lenguaje (TDL), discapacidad intelectual o discapacidad motora, entre otros. Para responder sin hablar, ten a mano el [tablero de comunicación](/material-gratuito/tablero-comunicacion-basico/).
+El Diseño Universal para el Aprendizaje (DUA) propone diseñar desde el principio para toda la clase. Aquí se ve en los tres niveles de cada estación, en las piezas, los dibujos, los números y las palabras que dicen lo mismo, y en las formas de responder: poner, señalar, decir o apuntar. Los niveles se marcan con número y forma (círculo, cuadrado y rombo) y describen la tarea, nunca al niño o la niña. Cada estación trae ajustes para el alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), discapacidad intelectual o discapacidad motora, entre otros. Para responder sin hablar, ten a mano el [tablero de comunicación](/material-gratuito/tablero-comunicacion-basico/).
 
 Si buscas una propuesta más larga para el aula de 4 años, mira la situación de aprendizaje [«Pequeños hortelanos»](/material-gratuito/situacion-aprendizaje-4-anos-huerto/).
 

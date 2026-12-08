@@ -30,7 +30,7 @@ borrador: false
 
 Un calendario con un mes en cada hoja, de septiembre de 2026 a junio de 2027. Las fechas son las del curso 2026-2027 en Cartagena, para Educación Infantil y Primaria. Cada mañana de cole trae el pictograma del colegio y cada día sin cole, su motivo, como una fiesta o las vacaciones. La tarde queda libre para lo de cada casa.
 
-Es para familias, tutoras y tutores, y docentes de Pedagogía Terapéutica (PT) y de Audición y Lenguaje (AL). Ver qué va a pasar da tranquilidad, sobre todo al alumnado con trastorno del espectro del autismo (TEA) o con trastorno por déficit de atención e hiperactividad (TDAH).
+Es para familias, tutoras y tutores, y docentes de Pedagogía Terapéutica (PT) y de Audición y Lenguaje (AL). Ver qué va a pasar da tranquilidad, sobre todo al alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA) o con TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH).
 
 ## Qué incluye
 

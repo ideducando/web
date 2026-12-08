@@ -59,7 +59,7 @@ borrador: false
 
 Empezar en un cole nuevo es un cambio grande: otro edificio, otras personas y otras rutinas. Saber antes cómo será da seguridad. Este cuento cuenta el primer día en primera persona, con frases sencillas y una imagen en cada página, para leerlo juntos antes del cambio.
 
-Ayuda a cualquier niño o niña, y en especial al alumnado con trastorno del espectro del autismo (TEA), con dificultades de lenguaje o que llega de otro país.
+Ayuda a cualquier niño o niña, y en especial al alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), con dificultades de lenguaje o que llega de otro país.
 
 ## Qué incluye
 

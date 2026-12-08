@@ -31,7 +31,7 @@ borrador: false
 
 Ver un programa de intervención entero ayuda a entender cómo encaja cada pieza. Este ejemplo sigue el modelo de la última convocatoria de Maestros de la Región de Murcia, la de 2026, y está **comentado al margen**: junto a cada apartado verás qué indicador del tribunal cubre, cuántos puntos vale, qué errores conviene evitar y qué tienes que cambiar para que el programa sea tuyo.
 
-El caso es ficticio: Noa, una alumna de 2.º de Primaria con necesidades educativas especiales derivadas de un trastorno del espectro del autismo (TEA), en un colegio público de una localidad costera.
+El caso es ficticio: Noa, una alumna de 2.º de Primaria con necesidades educativas especiales derivadas de un TRASTORNO DEL ESPECTRO AUTISTA (TEA), en un colegio público de una localidad costera.
 
 ## Qué incluye
 

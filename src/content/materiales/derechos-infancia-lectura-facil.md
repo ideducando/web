@@ -63,7 +63,7 @@ borrador: false
 
 El 20 de noviembre de 1989, la Asamblea General de las Naciones Unidas aprobó la Convención sobre los Derechos del Niño. España la ratificó en 1990. Este material presenta 12 de sus derechos en lectura fácil, con un pictograma en cada frase, para leerlos en voz alta y hablar de ellos en clase.
 
-Sirve para el 20 de noviembre, el Día Mundial de la Infancia, y para cualquier otro día del curso. Está pensado para toda la clase de Primaria y, en especial, para el alumnado que necesita apoyos para leer, como el que tiene discapacidad intelectual o trastorno del desarrollo del lenguaje (TDL). También ayuda a quien todavía está aprendiendo castellano.
+Sirve para el 20 de noviembre, el Día Mundial de la Infancia, y para cualquier otro día del curso. Está pensado para toda la clase de Primaria y, en especial, para el alumnado que necesita apoyos para leer, como el que tiene discapacidad intelectual o TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL). También ayuda a quien todavía está aprendiendo castellano.
 
 ## Qué incluye
 

@@ -56,7 +56,7 @@ borrador: false
 
 ## Para qué sirve
 
-Hay momentos del día que a algunos niños y niñas les cuestan: pedir ayuda, dejar el juego cuando suena el timbre, lavarse las manos o ir al médico. Este pack cuenta cada momento en una historia corta con pictogramas, en primera persona, para leerla justo antes. Sirve en clase y en casa, sobre todo para alumnado con trastorno del espectro del autismo (TEA) y para cualquiera que necesite saber qué va a pasar.
+Hay momentos del día que a algunos niños y niñas les cuestan: pedir ayuda, dejar el juego cuando suena el timbre, lavarse las manos o ir al médico. Este pack cuenta cada momento en una historia corta con pictogramas, en primera persona, para leerla justo antes. Sirve en clase y en casa, sobre todo para alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA) y para cualquiera que necesite saber qué va a pasar.
 
 La mitad de las historias celebran algo que el niño o la niña ya hace bien, como esperar su turno o ayudar en casa. Lo propone Carol Gray, que creó las historias sociales: al menos la mitad de las historias de cada niño o niña deberían celebrar.
 

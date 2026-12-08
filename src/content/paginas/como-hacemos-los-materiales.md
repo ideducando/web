@@ -23,7 +23,7 @@ Nuestros PDF llevan **etiquetas** para que un lector de pantalla sepa qué es un
 
 ## Palabras actuales
 
-Usamos la terminología vigente: trastorno del espectro del autismo (TEA) en lugar de categorías ya retiradas, y trastorno del desarrollo del lenguaje (TDL) en lugar de TEL. Seguimos los nombres de la Ley Orgánica de Educación para las necesidades del alumnado.
+Usamos la terminología vigente y escribimos en mayúsculas el nombre de cada trastorno: TRASTORNO DEL ESPECTRO AUTISTA (TEA), como lo llaman la Región de Murcia (Resolución de 18 de febrero de 2022, sobre el aula abierta) y la Organización Mundial de la Salud (CIE-11), en lugar de categorías ya retiradas, y TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) en lugar de TEL. Seguimos los nombres de la Ley Orgánica de Educación para las necesidades del alumnado.
 
 ## Fuentes y fechas
 

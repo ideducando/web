@@ -101,7 +101,7 @@ Los botones solo están dibujados, porque la AEP pide no dejar jugar con monedas
 
 ## Tres niveles para toda la clase
 
-Con el Diseño Universal para el Aprendizaje (DUA), el material piensa en toda la clase desde el principio. Se nota en los tres niveles, en los que cada número va dentro de un círculo, un cuadrado o un rombo, en las piezas que se tocan y en que se puede responder sin hablar. La hoja de cada estación trae ajustes, y la página 30 reúne ideas para alumnado con discapacidad intelectual o motora, trastorno del espectro del autismo (TEA), trastorno por déficit de atención e hiperactividad (TDAH) o trastorno del desarrollo del lenguaje (TDL), entre otras necesidades. Si alguien responde mejor señalando, usa el [tablero de comunicación](/material-gratuito/tablero-comunicacion-basico/).
+Con el Diseño Universal para el Aprendizaje (DUA), el material piensa en toda la clase desde el principio. Se nota en los tres niveles, en los que cada número va dentro de un círculo, un cuadrado o un rombo, en las piezas que se tocan y en que se puede responder sin hablar. La hoja de cada estación trae ajustes, y la página 30 reúne ideas para alumnado con discapacidad intelectual o motora, TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH) o TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), entre otras necesidades. Si alguien responde mejor señalando, usa el [tablero de comunicación](/material-gratuito/tablero-comunicacion-basico/).
 
 ## Sobre los dibujos y los pictogramas
 

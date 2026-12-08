@@ -68,7 +68,7 @@ borrador: false
 
 En invierno, entrar en clase y salir al patio lleva muchos más pasos: el abrigo, el gorro, los guantes, las botas de agua y el paraguas. Para muchos niños y niñas de Infantil y del primer ciclo de Primaria es la primera vez que lo hacen sin ayuda. Este material divide cada rutina en pasos cortos con pictogramas y da a cada peque un sitio propio para sus cosas, con su nombre y su foto o su símbolo.
 
-Está pensado para toda la clase y también para el alumnado con trastorno del espectro del autismo (TEA). La guía trae, además, ideas para la discapacidad intelectual y para las dificultades motoras.
+Está pensado para toda la clase y también para el alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA). La guía trae, además, ideas para la discapacidad intelectual y para las dificultades motoras.
 
 ## Qué incluye
 

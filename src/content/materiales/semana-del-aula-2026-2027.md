@@ -57,7 +57,7 @@ borrador: false
 
 Una hoja para cada semana de cole, de lunes a viernes, con huecos grandes para verla desde lejos, en la pared del aula o en la mesa. Sirve para organizar los apoyos de cada peque: las sesiones de Pedagogía Terapéutica (PT) y de Audición y Lenguaje (AL), y lo que tenga fuera del cole, como la asociación o las terapias. Las fechas son las del curso 2026-2027 en Cartagena, para Educación Infantil y Primaria, del 7 de septiembre de 2026 al 25 de junio de 2027.
 
-Es para familias, tutoras y tutores, y docentes de PT y de AL. Ver la semana da tranquilidad, sobre todo al alumnado con trastorno del espectro del autismo (TEA) o con trastorno por déficit de atención e hiperactividad (TDAH).
+Es para familias, tutoras y tutores, y docentes de PT y de AL. Ver la semana da tranquilidad, sobre todo al alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA) o con TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH).
 
 ## Qué incluye
 

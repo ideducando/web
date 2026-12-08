@@ -59,7 +59,7 @@ borrador: false
 
 Ir al pediatra, al dentista, a la peluquería o al supermercado, o hacerse un análisis de sangre, son salidas que a muchos niños y niñas les cuestan: hay esperas, ruidos, gente y cosas que no conocen. Estas cinco historias cuentan cada salida con pictogramas y en primera persona: qué va a pasar, quién estará allí y qué puede hacer si siente nervios. Se leen unos días antes y otra vez justo antes, en casa o en la sala de espera.
 
-Están pensadas sobre todo para alumnado con trastorno del espectro del autismo (TEA), y sirven para cualquier peque que necesite saber antes qué va a pasar. Amplían [En el cole y en casa](/material-gratuito/historias-sociales-cole-y-casa/), que ya trae «Voy al médico». Aquí, «Voy al pediatra» cuenta la revisión con más detalle.
+Están pensadas sobre todo para alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), y sirven para cualquier peque que necesite saber antes qué va a pasar. Amplían [En el cole y en casa](/material-gratuito/historias-sociales-cole-y-casa/), que ya trae «Voy al médico». Aquí, «Voy al pediatra» cuenta la revisión con más detalle.
 
 ## Qué incluye
 

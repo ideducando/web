@@ -50,4 +50,4 @@ Los textos están escritos y los revisa el equipo docente. Faltan los dibujos, q
 
 ## Para quién
 
-Para peques de 3 a 10 años, sobre todo con trastorno del espectro del autismo (TEA), y para las seños y las familias que los acompañan.
+Para peques de 3 a 10 años, sobre todo con TRASTORNO DEL ESPECTRO AUTISTA (TEA), y para las seños y las familias que los acompañan.

@@ -63,7 +63,7 @@ borrador: false
 
 Es un juego para descifrar mensajes secretos. En la clave, cada letra tiene un dibujo, y cada dibujo empieza por el sonido de su letra: S de sol, M de mano, P de pez. El peque busca la letra de cada dibujo, la escribe y junta los sonidos para leer el mensaje.
 
-Así practica la correspondencia entre letras y sonidos con un reto de detective. Está pensado para toda la clase de 1.º a 3.º de Primaria, y en especial para el alumnado con dislexia o con trastorno del desarrollo del lenguaje (TDL).
+Así practica la correspondencia entre letras y sonidos con un reto de detective. Está pensado para toda la clase de 1.º a 3.º de Primaria, y en especial para el alumnado con dislexia o con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL).
 
 ## Qué incluye
 

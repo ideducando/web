@@ -50,7 +50,7 @@ incluye:
   - "Mi récord de dictados, para ver el avance de cada peque"
   - "4 dictados de repaso: uno por bloque y uno final"
   - "Mis reglas de un vistazo: las 12 reglas en una página"
-  - "Guía para el adulto de 2 páginas: cómo se trabaja cada regla, los 3 niveles, cómo dictar y corregir, e ideas para el alumnado con dislexia o con TDL (trastorno del desarrollo del lenguaje)"
+  - "Guía para el adulto de 2 páginas: cómo se trabaja cada regla, los 3 niveles, cómo dictar y corregir, e ideas para el alumnado con dislexia o con TDL (TRASTORNO DEL DESARROLLO DEL LENGUAJE)"
   - "Soluciones de los niveles 1 y 2"
   - "Dibujos y símbolos propios de IdEducando"
 orden: 45
@@ -65,7 +65,7 @@ Enseñar la ortografía de forma explícita funciona. Un metaanálisis de 53 est
 
 ## Para quién
 
-Para 2.º y 3.º de Primaria, cuando el currículo pasa de la ortografía natural a la ortografía reglada (Real Decreto 157/2022), y para el aula de apoyo en cursos más altos. Los tres niveles de apoyo y la letra grande ayudan también al alumnado con dislexia o con trastorno del desarrollo del lenguaje (TDL).
+Para 2.º y 3.º de Primaria, cuando el currículo pasa de la ortografía natural a la ortografía reglada (Real Decreto 157/2022), y para el aula de apoyo en cursos más altos. Los tres niveles de apoyo y la letra grande ayudan también al alumnado con dislexia o con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL).
 
 ## En qué punto está
 
