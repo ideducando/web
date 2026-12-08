@@ -102,12 +102,13 @@
         z-index: 2;
       }
 
+      /* Ilustración de la pandilla (Google Flow, 08/12/2026), con el fondo quitado. */
       .portada__grupo {
         position: absolute;
-        left: 3mm;
-        top: 164mm;
-        width: 204mm;
-        height: 92mm;
+        left: 8mm;
+        top: 165mm;
+        width: 194mm;
+        height: auto;
         z-index: 1;
       }
 
@@ -974,7 +975,7 @@
       </div>
       <div class="pegatina" aria-hidden="true"><b>24</b>cartas<br />de pie<br />y sentados</div>
       <svg class="portada__dado" id="portada-dado" viewBox="-60 -60 120 120" aria-hidden="true"></svg>
-      <svg class="portada__grupo" id="portada-grupo" viewBox="0 0 364 164" aria-hidden="true"></svg>
+      <img class="portada__grupo" src="ilustraciones/pausas-activas.png" alt="" />
     </section>
 
     <!-- ======================================================================
@@ -2511,26 +2512,6 @@
         document.getElementById('portada-dado').innerHTML = svg;
       }
 
-      function grupoPortada() {
-        const est = PAUSAS[9];
-        const kids = [
-          { version: 'pie', sentado: false, nino: NINOS[3], color: '#1fa67a', extra: { escayola: 'I' } },
-          { version: 'sen', sentado: 'silla', nino: NINOS[1], color: '#2f6fd6' },
-          { version: 'sen', sentado: 'ruedas', nino: NINOS[2], color: '#8c4fb8' },
-          { version: 'pie', sentado: false, nino: NINOS[4], color: '#f5961f', extra: { escayola: undefined } },
-        ];
-        let svg = '';
-        svg += chispa(24, 20, 6) + chispa(118, 8, 5) + chispa(186, 24, 6.4) + chispa(256, 6, 5) + chispa(340, 22, 6) + chispa(86, 36, 3.6) + chispa(300, 38, 3.6);
-        kids.forEach((k, n) => {
-          const b = base(k.sentado);
-          const f = (k.version === 'pie' ? est.figPie : est.figSen) ?? est.fig;
-          const pose = { ...f(b), sentado: k.sentado, ...(k.extra ?? {}) };
-          delete pose.detras;
-          svg += `<svg x="${n * 88}" y="46" width="100" height="116" viewBox="0 0 100 116">${figura(pose, k.nino, k.color)}</svg>`;
-        });
-        document.getElementById('portada-grupo').innerHTML = svg;
-      }
-
       // ---------- Cartel ----------
       // Caras del termómetro de cinco niveles del rincón de la calma de IdEducando (mismo dibujo).
       function caraNivel(nivel) {
@@ -2583,7 +2564,6 @@
       desarrolloDado();
       ruleta();
       dado3D();
-      grupoPortada();
       cartel();
       tresPausas();
       iconos();

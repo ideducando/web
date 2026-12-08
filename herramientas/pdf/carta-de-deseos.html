@@ -251,17 +251,12 @@
         border-bottom: 0.4mm solid var(--suave);
       }
 
-      .sobre-portada {
-        left: 128mm;
-        top: 52mm;
-        width: 66mm;
-        height: 46mm;
-        transform: rotate(7deg);
-      }
-
-      .estrella-portada {
-        width: 12mm;
-        height: 12mm;
+      /* Ilustración de la niña con su carta (Google Flow, 08/12/2026), con el fondo quitado. */
+      .nina-portada {
+        left: 121mm;
+        top: -11mm;
+        width: 83mm;
+        height: auto;
       }
 
       /* ---------- Cabecera de las hojas ---------- */
@@ -1374,7 +1369,7 @@
       const HOJAS_DESEOS = [[0, 1], [2, 3], [4, 5]];
 
       // ---------------------------------------------------------------------
-      // Dibujos de IdEducando (no son de ARASAAC): adornos para colorear y el sobre de la portada
+      // Dibujos de IdEducando (no son de ARASAAC): adornos para colorear
       // ---------------------------------------------------------------------
       const M = '#1e2b55';
       const T = `fill="#fff" stroke="${M}" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"`;
@@ -1405,8 +1400,6 @@
         corona: `<path d="M14 74 L18 30 L36 52 L50 20 L64 52 L82 30 L86 74 Z" ${T}/><rect x="12" y="72" width="76" height="14" rx="3" ${T}/><circle cx="18" cy="28" r="5" ${T}/><circle cx="50" cy="17" r="5" ${T}/><circle cx="82" cy="28" r="5" ${T}/><circle cx="50" cy="79" r="3.6" ${T}/>`,
         // Gorro de Papá Noel, con su pompón
         gorro: `<path d="M18 74 Q24 30 58 20 Q84 14 88 46 L80 52 Q76 36 62 38 Q46 44 44 74 Z" ${T}/><rect x="10" y="70" width="56" height="16" rx="7" ${T}/><circle cx="84" cy="56" r="9" ${T}/>`,
-        // Sobre para la portada
-        sobre: `<rect x="6" y="10" width="148" height="96" rx="7" ${T}/><path d="M8 14 L80 66 L152 14" ${T}/><path d="M8 104 L60 56 M152 104 L100 56" fill="none" stroke="${M}" stroke-width="3.2" stroke-linecap="round"/><rect x="118" y="20" width="26" height="30" rx="3" fill="#fde5e0" stroke="${M}" stroke-width="3"/><path d="M131 42 L124 35 A4.5 4.5 0 0 1 131 29 A4.5 4.5 0 0 1 138 35 Z" fill="#e8553e" stroke="${M}" stroke-width="2"/>`,
       };
       const adorno = (nombre, clase = '', vista) => svg(ADORNOS[nombre], clase, vista);
       const FLECHA = svg('<path d="M15 50 H78 M58 28 L80 50 L58 72" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>', 'flecha');
@@ -1522,7 +1515,7 @@
       ).join('');
 
       // ---------------------------------------------------------------------
-      // Portada: una carta con tres deseos pegados y el sobre
+      // Portada: una carta con tres deseos pegados y la niña de las gafas con su sobre
       // ---------------------------------------------------------------------
       document.getElementById('escena').innerHTML =
         `<div class="hoja-portada">
@@ -1533,15 +1526,7 @@
           </div>
           <div class="hoja-portada__linea"></div><div class="hoja-portada__linea"></div>
         </div>
-        <div class="sobre-portada">${adorno('sobre', '', '0 0 160 116')}</div>` +
-        [
-          [124, 6, 13, 'estrella'],
-          [182, 20, 10, 'copo'],
-          [136, 104, 11, 'corazon'],
-          [188, 102, 12, 'estrella'],
-        ]
-          .map(([x, y, t, a]) => `<div class="estrella-portada" style="left:${x}mm;top:${y}mm;width:${t}mm;height:${t}mm">${adorno(a)}</div>`)
-          .join('');
+        <img class="nina-portada" src="ilustraciones/carta-de-deseos.png" alt="">`;
 
       // Referencias a otras páginas («página X»)
       for (const el of document.querySelectorAll('[data-pagina]')) el.textContent = PAGINAS[el.dataset.pagina] ?? '?';
