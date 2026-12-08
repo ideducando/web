@@ -3,7 +3,7 @@ titulo: "Mapa normativo para opositar a Maestros en Murcia: Infantil y PT"
 resumen: "Las normas que conviene citar, con su número, su fecha, su boletín y los artículos que importan. Comprobadas una a una en el BOE y en el BORM."
 seccion: oposiciones
 fecha: 2026-11-24
-actualizado: 2026-11-24
+actualizado: 2026-12-07
 autoria: "Equipo IdEducando"
 lectura: "8 minutos"
 borrador: false
@@ -11,7 +11,7 @@ borrador: false
 
 Citar bien la normativa da puntos en la programación, en la unidad didáctica y en el supuesto práctico. Aquí tienes en una página las normas que más se usan en las especialidades de **Educación Infantil** y de **Pedagogía Terapéutica (PT)** en la Región de Murcia, con el boletín donde se publicaron y los artículos que interesan.
 
-Hemos comprobado cada número, fecha y boletín en el BOE (Boletín Oficial del Estado) y en el BORM (Boletín Oficial de la Región de Murcia) el 24 de noviembre de 2026. Las normas cambian: al final tienes las que están en marcha.
+Hemos comprobado cada número, fecha y boletín en el BOE (Boletín Oficial del Estado) y en el BORM (Boletín Oficial de la Región de Murcia) el 24 de noviembre de 2026, y el Real Decreto 1052/2026, el 7 de diciembre. Las normas cambian: al final tienes las que están en marcha.
 
 ## Cómo citarlas
 
@@ -29,6 +29,7 @@ Si una ley se ha reformado, cítala con su reforma: «Ley Orgánica 2/2006, de E
 | [Real Decreto 276/2007, de 23 de febrero](https://www.boe.es/eli/es/rd/2007/02/23/276/con), Reglamento de ingreso en los cuerpos docentes. BOE n.º 53, de 2 de marzo de 2007 | Las pruebas (arts. 20 y 21) y el baremo (anexo I). Para Maestros, su reforma por el [Real Decreto 800/2022](https://www.boe.es/eli/es/rd/2022/10/04/800/con) solo añade al baremo el nivel C1 o C2 de idioma extranjero (0,5 puntos) |
 | [Orden de 9 de septiembre de 1993](https://www.boe.es/buscar/doc.php?id=BOE-A-1993-23257), temarios de ingreso. BOE n.º 226, de 21 de septiembre de 1993 | El temario oficial de Infantil y de PT, que sigue vigente |
 | [Real Decreto 1594/2011, de 4 de noviembre](https://www.boe.es/eli/es/rd/2011/11/04/1594/con), especialidades del Cuerpo de Maestros. BOE n.º 270, de 9 de noviembre de 2011 | Qué puede impartir cada especialidad, PT incluida |
+| [Real Decreto 132/2010, de 12 de febrero](https://www.boe.es/eli/es/rd/2010/02/12/132/con), requisitos mínimos de los centros. BOE n.º 62, de 12 de marzo de 2010. Modificado por el [Real Decreto 1052/2026, de 26 de noviembre](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24921), BOE n.º 295, de 27 de noviembre de 2026, que entra en vigor el 2 de enero de 2027 | Ratios de Infantil (art. 7: 20 por clase en el segundo ciclo, empezando por 3 años en 2027-2028), protocolo para las temperaturas extremas (art. 4 bis) y alumnado con necesidades educativas especiales, NEE, que cuenta como dos plazas (disposición adicional undécima). Lo contamos en [Ratios de Infantil](/consejos/ratios-infantil-real-decreto-1052-2026/) |
 | [Ley Orgánica 8/2021, de 4 de junio](https://www.boe.es/eli/es/lo/2021/06/04/8/con), de protección integral a la infancia y la adolescencia frente a la violencia (LOPIVI). BOE n.º 134, de 5 de junio de 2021 | Los centros educativos (arts. 30 a 35): protocolos y coordinador o coordinadora de bienestar y protección |
 | [Real Decreto Legislativo 1/2013, de 29 de noviembre](https://www.boe.es/eli/es/rdlg/2013/11/29/1/con), Ley General de derechos de las personas con discapacidad. BOE n.º 289, de 3 de diciembre de 2013 | Educación inclusiva y ajustes razonables (art. 18, con redacción nueva desde el 23 de octubre de 2026) |
 
@@ -68,4 +69,4 @@ A 24 de noviembre de 2026, ninguno está aprobado:
 
 ## Para seguir
 
-Tienes los indicadores de la programación, con su puntuación, en la [lista para revisar tu programación](/oposiciones/programacion/), y las fechas de la próxima convocatoria en el [calendario](/oposiciones/calendario/). Si ves una norma que falta o que ha cambiado, escríbenos a [hola@ideducando.es](mailto:hola@ideducando.es).
+Tienes los indicadores de la programación, con su puntuación, en la [lista para revisar tu programación](/oposiciones/programacion/), y las fechas de la próxima convocatoria en el [calendario](/oposiciones/calendario/). Si tienes dudas sobre alguna norma, escríbenos a [hola@ideducando.es](mailto:hola@ideducando.es).

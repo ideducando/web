@@ -94,7 +94,7 @@ Es una situación de aprendizaje completa para el tercer curso del segundo ciclo
 
 Cada actividad tiene tres niveles: **con más apoyo**, **base** y **con más reto**. Toda la clase hace la misma actividad en el mismo sitio. Cambian el apoyo y la complejidad: rutas más cortas, fotos y modelo del adulto, o caminos con más giros, símbolos propios y explicar el porqué. Los niveles describen la tarea, no al niño o la niña, y nadie tiene un nivel fijo.
 
-Cada sesión dice qué pautas DUA aplica, qué observar con el código del criterio y qué ajustes conviene hacer para el alumnado con trastorno del espectro del autismo (TEA), trastorno por déficit de atención e hiperactividad (TDAH), trastorno del desarrollo del lenguaje (TDL), discapacidad, altas capacidades o recién llegado.
+Cada sesión dice qué pautas DUA aplica, qué observar con el código del criterio y qué ajustes conviene hacer para el alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH), TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), discapacidad, altas capacidades o recién llegado.
 
 ## Si preparas la oposición
 

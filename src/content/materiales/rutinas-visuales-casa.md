@@ -58,7 +58,7 @@ Vestirse, lavarse los dientes, ducharse o irse a dormir son rutinas de muchos pa
 
 Cada rutina viene en tres longitudes: corta (4 pasos), media (6) y larga (8). Cada familia elige la que va con su peque y pasa a la siguiente cuando la domina. Las tarjetas que ya conoce no cambian: cada tira nueva solo añade dos pasos.
 
-Está pensado para las familias, sobre todo de peques con trastorno del espectro del autismo (TEA), trastorno por déficit de atención e hiperactividad (TDAH) o discapacidad intelectual. Está escrito con frases cortas y una idea en cada frase.
+Está pensado para las familias, sobre todo de peques con TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH) o discapacidad intelectual. Está escrito con frases cortas y una idea en cada frase.
 
 ## Qué incluye
 

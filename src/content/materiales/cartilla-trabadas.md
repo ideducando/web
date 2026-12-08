@@ -56,7 +56,7 @@ borrador: false
 
 Una sílaba trabada lleva dos consonantes seguidas antes de la vocal, como pla o bra. La segunda siempre es una l o una r, y las dos se dicen de un golpe. Por eso cuestan más que las sílabas como pa o ba.
 
-Esta cartilla las practica una a una. Está pensada para el último curso de Infantil y el primer ciclo de Primaria, cuando ya se leen sílabas sencillas. Sirve a toda la clase y es especialmente útil con alumnado con trastorno del desarrollo del lenguaje (TDL), con dificultades de aprendizaje, como la dislexia, o con discapacidad intelectual.
+Esta cartilla las practica una a una. Está pensada para el último curso de Infantil y el primer ciclo de Primaria, cuando ya se leen sílabas sencillas. Sirve a toda la clase y es especialmente útil con alumnado con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), con dificultades de aprendizaje, como la dislexia, o con discapacidad intelectual.
 
 ## Qué incluye
 

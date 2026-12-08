@@ -82,7 +82,7 @@ Nube, la mascota de la clase, hace de hilo conductor: puede ser un osito de pelu
 
 El rincón es un sitio al que se va por propia voluntad. Nunca se usa como castigo y nadie está obligado a quedarse.
 
-La situación se apoya en otros materiales gratuitos de IdEducando:
+La situación se apoya en otros materiales de IdEducando:
 
 - La [agenda visual](/material-gratuito/agenda-visual-semanal/), para anticipar cada sesión.
 - El [rincón de la calma](/material-gratuito/rincon-de-la-calma/): su guía, con los objetos que conviene poner, y su cartel, que comparte dos normas con esta situación. Su termómetro de cinco niveles es para más adelante, a partir de 4 años.

@@ -61,7 +61,7 @@ borrador: false
 
 Este pack reúne material para las sesiones de Audición y Lenguaje (AL) con alumnado de 3 a 8 años. Con él se puede ver cómo dice cada sonido y practicar jugando los que le cuestan. También trae juegos de conciencia fonológica para preparar la lectura: darse cuenta de que las palabras se parten en sílabas y en sonidos.
 
-Está pensado sobre todo para el alumnado con trastorno del desarrollo del lenguaje (TDL) o con dificultades para aprender a leer, y sirve para cualquier peque que esté trabajando un sonido. Los juegos llevan pictogramas, así que se pueden jugar antes de saber leer.
+Está pensado sobre todo para el alumnado con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) o con dificultades para aprender a leer, y sirve para cualquier peque que esté trabajando un sonido. Los juegos llevan pictogramas, así que se pueden jugar antes de saber leer.
 
 ## Qué incluye
 

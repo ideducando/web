@@ -31,15 +31,16 @@ const consejos = (await getCollection('consejos'))
   <section class="portada">
     <div class="contenedor portada__rejilla">
       <div class="portada__texto">
-        <p class="portada__antetitulo">Material gratuito de PT e Infantil</p>
+        <p class="portada__antetitulo">Material de apoyo para Infantil y Primaria</p>
         <h1 class="lema portada__titulo">{sitio.lema}</h1>
         <p class="entradilla">
-          Para docentes y familias de toda España: material pensado para la diversidad, en el aula y en casa. Hoy
-          todo cuesta 0 €: lo añades a tu mochila, nos dejas tu correo y lo descargas.
+          Para docentes, familias, amigos y quien quiera usarlo o, sobre todo, lo necesite: material de Pedagogía
+          Terapéutica y Audición y Lenguaje pensado para la diversidad, en el aula y en casa. Lo añades a tu mochila,
+          nos dejas tu correo y lo descargas.
         </p>
         <div class="botones">
           <a class="boton boton--principal" href={ruta('/material-gratuito/')}>
-            Ver el material gratuito
+            Ver los materiales
             <Icono nombre="flecha" />
           </a>
           <a class="boton boton--secundario" href={ruta('/familias/')}>Para familias</a>
@@ -71,7 +72,7 @@ const consejos = (await getCollection('consejos'))
           <Icono nombre="corazon" clase="distintos__icono" />
           <h3>Gratis y sin anuncios</h3>
           <p>
-            Hoy todo cuesta 0 €, y lo que lleva pictogramas de ARASAAC será gratis siempre (<a href={ruta('/quienes-somos/#gratis-siempre')}>por qué</a>). No hace falta crear una cuenta: solo te pedimos un correo para mandarte el material. No vendemos ni cedemos tus datos, y la web no usa cookies de seguimiento.
+            Lo que lleva pictogramas de ARASAAC es gratis y lo será siempre (<a href={ruta('/licencias/#con-pictogramas-de-arasaac-cc-by-nc-sa-40')}>por qué</a>). No hace falta crear una cuenta: solo te pedimos un correo para mandarte el material. No vendemos ni cedemos tus datos, y la web no usa cookies de seguimiento.
           </p>
         </li>
         <li class="posit posit--verde">
@@ -188,7 +189,7 @@ const consejos = (await getCollection('consejos'))
         <p class="portada__antetitulo">Para opositar en la Región de Murcia</p>
         <h2 id="titulo-oposiciones">Oposiciones de Maestros: PT e Infantil</h2>
         <p>
-          Guías gratuitas escritas con el Boletín Oficial de la Región de Murcia (BORM) delante. Cada dato
+          Guías escritas con el Boletín Oficial de la Región de Murcia (BORM) delante. Cada dato
           lleva su fuente y cada previsión dice que lo es.
         </p>
         <div class="botones">
@@ -253,26 +254,28 @@ const consejos = (await getCollection('consejos'))
     )
   }
 
-  <section class="seccion pinterest" aria-labelledby="titulo-pinterest">
-    <div class="contenedor pinterest__rejilla">
+  <section class="seccion redes" aria-labelledby="titulo-redes">
+    <div class="contenedor redes__rejilla">
       <img
-        class="pinterest__cartel"
+        class="redes__cartel"
         src={ruta('/pin-imagen.webp')}
-        alt="Cartel de IdEducando: «Cada peque, una idea». Material gratuito de PT e Infantil, con las portadas de cuatro materiales."
+        alt="Cartel de IdEducando: «Cada peque, una idea». Material de apoyo para Infantil y Primaria, con las portadas de cuatro materiales."
         width="1000"
         height="1500"
         loading="lazy"
         decoding="async"
       />
       <div>
-        <p class="portada__antetitulo">Para guardar ideas</p>
-        <h2 id="titulo-pinterest">También en Pinterest</h2>
+        <p class="portada__antetitulo">Síguenos</p>
+        <h2 id="titulo-redes">En Instagram y en Pinterest</h2>
         <p>
-          Si guardas tus ideas en Pinterest, guarda este cartel o síguenos. Allí vamos dejando el material nuevo, con
-          el enlace a su ficha para descargarlo gratis.
+          En Instagram te contamos las novedades y te enseñamos el material en vídeos cortos. Si guardas tus ideas en
+          Pinterest, guarda este cartel o síguenos: allí vamos dejando el material nuevo, con el enlace a su ficha para
+          descargarlo.
         </p>
         <div class="botones">
-          <a class="boton boton--secundario" href="https://www.pinterest.com/ideducando/">IdEducando en Pinterest</a>
+          <a class="boton boton--secundario" href={sitio.instagram}>IdEducando en Instagram</a>
+          <a class="boton boton--secundario" href={sitio.pinterest}>IdEducando en Pinterest</a>
         </div>
       </div>
     </div>
@@ -505,14 +508,14 @@ const consejos = (await getCollection('consejos'))
     font-weight: 700;
   }
 
-  .pinterest__rejilla {
+  .redes__rejilla {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem 3rem;
     align-items: center;
   }
 
-  .pinterest__cartel {
+  .redes__cartel {
     justify-self: center;
     width: min(100%, 15rem);
     height: auto;
@@ -521,7 +524,7 @@ const consejos = (await getCollection('consejos'))
   }
 
   @media (min-width: 56em) {
-    .pinterest__rejilla {
+    .redes__rejilla {
       grid-template-columns: 15rem minmax(0, 1fr);
     }
   }

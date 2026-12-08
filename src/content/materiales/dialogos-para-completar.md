@@ -60,7 +60,7 @@ borrador: false
 
 La pragmática es cómo usamos el lenguaje para conversar: saludar, pedir algo, responder a lo que nos preguntan, esperar el turno o pedir perdón. Hay niños y niñas que saben muchas palabras y aun así se quedan atascados en la conversación.
 
-Este material propone doce diálogos cortos de invierno, en el cole y en casa, con un turno en blanco que el niño o la niña completa. Está pensado para las sesiones de Audición y Lenguaje (AL) y de Pedagogía Terapéutica (PT), sobre todo con alumnado con trastorno del desarrollo del lenguaje (TDL) o con trastorno del espectro del autismo (TEA). También sirve para toda la clase.
+Este material propone doce diálogos cortos de invierno, en el cole y en casa, con un turno en blanco que el niño o la niña completa. Está pensado para las sesiones de Audición y Lenguaje (AL) y de Pedagogía Terapéutica (PT), sobre todo con alumnado con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) o con TRASTORNO DEL ESPECTRO AUTISTA (TEA). También sirve para toda la clase.
 
 ## Qué incluye
 

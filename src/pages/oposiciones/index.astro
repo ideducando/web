@@ -21,11 +21,11 @@ const guiaVisible = !estaBloqueado('guia-oposiciones-murcia-pt-infantil');
 
 <Base
   titulo="Oposiciones de Maestros en la Región de Murcia"
-  descripcion="Guía gratuita para opositar a Pedagogía Terapéutica e Infantil en la Región de Murcia: pruebas, puntuación, programación, plazas y calendario, con cada dato enlazado al BORM."
+  descripcion="Guía para opositar a Pedagogía Terapéutica e Infantil en la Región de Murcia: pruebas, puntuación, programación, plazas y calendario, con cada dato enlazado al BORM."
 >
   <Intro
     titulo="Oposiciones de Maestros en la Región de Murcia"
-    entradilla="Todo lo que necesitas para preparar Pedagogía Terapéutica (PT) o Educación Infantil, con cada dato enlazado a su fuente oficial. Todo gratis."
+    entradilla="Todo lo que necesitas para preparar Pedagogía Terapéutica (PT) o Educación Infantil, con cada dato enlazado a su fuente oficial."
     camino={[{ texto: 'Oposiciones' }]}
   />
 
@@ -54,7 +54,7 @@ const guiaVisible = !estaBloqueado('guia-oposiciones-murcia-pt-infantil');
                 </a>
               </h3>
               <p>Plazas, pruebas, puntuación y programación de PT e Infantil, en un PDF con índice.</p>
-              <span class="flecha">Descargar gratis</span>
+              <span class="flecha">Descargar</span>
             </li>
           )
         }
@@ -247,7 +247,7 @@ const guiaVisible = !estaBloqueado('guia-oposiciones-murcia-pt-infantil');
     materiales.length > 0 && (
       <section class="seccion seccion--blanca" aria-labelledby="titulo-materiales-opos">
         <div class="contenedor">
-          <h2 id="titulo-materiales-opos">Material gratuito para opositar</h2>
+          <h2 id="titulo-materiales-opos">Materiales para opositar</h2>
           <ul class="rejilla">
             {materiales.map((m) => (
               <TarjetaMaterial material={m} />

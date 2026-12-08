@@ -8,7 +8,7 @@ import { ruta } from '../lib/rutas';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 ---
 
-<Base titulo="Buscar" descripcion="Busca entre el material gratuito, las guías de oposiciones y los consejos de IdEducando." indexable={false}>
+<Base titulo="Buscar" descripcion="Busca entre los materiales, las guías de oposiciones y los consejos de IdEducando." indexable={false}>
   <link slot="cabeza" rel="stylesheet" href={ruta('/pagefind/pagefind-component-ui.css')} />
   <Intro
     titulo="Buscar"
@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
     <noscript>
       <p class="aviso">
         El buscador necesita JavaScript. Mientras tanto, puedes recorrer el{' '}
-        <a href={ruta('/material-gratuito/')}>catálogo de material gratuito</a>.
+        <a href={ruta('/material-gratuito/')}>catálogo de materiales</a>.
       </p>
     </noscript>
   </div>

@@ -65,7 +65,7 @@ borrador: false
 
 Esperar el turno cuesta menos cuando se ve cuándo llega. Con este material, los turnos salen de un bote y se colocan en un tablero con tres casillas: «Ahora», «Después» y «Luego». Cada peque sabe a quién le toca y cuántos turnos le faltan.
 
-Sirve para toda la clase. Ayuda sobre todo al alumnado con trastorno del espectro del autismo (TEA), que se siente más seguro si sabe qué va a pasar, y al que tiene trastorno por déficit de atención e hiperactividad (TDAH), al que esperar le cuesta mucho.
+Sirve para toda la clase. Ayuda sobre todo al alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), que se siente más seguro si sabe qué va a pasar, y al que tiene TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH), al que esperar le cuesta mucho.
 
 ## Qué incluye
 

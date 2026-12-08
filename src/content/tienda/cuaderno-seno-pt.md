@@ -45,7 +45,7 @@ incluye:
   - "6 rejillas de seguimiento del trimestre, con cada objetivo semana a semana"
   - "Hojas de coordinación con el tutor o la tutora y de reunión con la familia"
   - "Balance de cada trimestre y hoja de fin de curso"
-gratis: "Mientras tanto, el registro de sesiones de PT y AL es gratis, en Material gratuito."
+gratis: "Mientras tanto, el registro de sesiones de PT y AL es gratis, en Materiales."
 relacionado: registro-sesiones-pt-al
 orden: 40
 fecha: 2026-11-04

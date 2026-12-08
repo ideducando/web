@@ -146,6 +146,26 @@ const enlace =
     votar.hidden = false;
     const anterior = miVoto(id);
     if (anterior) darGracias(anterior, false);
+
+    // Desde el PDF: cada estrella de «¿Te ha servido?» enlaza aquí con ?estrellas=N (herramientas/generar.mjs).
+    // Se deja marcada esa nota y la persona la envía con el botón: así, un programa que abra los enlaces del PDF
+    // no vota por nadie. Después se quita de la dirección, para que no viaje si alguien comparte la página.
+    const parametros = new URLSearchParams(location.search);
+    const desdePdf = Number(parametros.get('estrellas'));
+    if (parametros.has('estrellas')) {
+      parametros.delete('estrellas');
+      const resto = parametros.toString();
+      history.replaceState(history.state, '', `${location.pathname}${resto ? `?${resto}` : ''}${location.hash}`);
+    }
+    if (!anterior && Number.isInteger(desdePdf) && desdePdf >= 1 && desdePdf <= 5) {
+      const radio = formulario.querySelector<HTMLInputElement>(`input[name="estrellas"][value="${desdePdf}"]`);
+      if (radio) {
+        radio.checked = true;
+        eleccion.textContent = `${desdePdf} de 5`;
+        estado.textContent = `Has marcado ${estrellasEnTexto(desdePdf)} de 5. Pulsa «Enviar mi valoración» para guardarla.`;
+      }
+    }
+
     pedirResumenes(seccion.dataset.lista!).then((todas) => {
       if (todas) pintarMedia(todas[id]);
     });

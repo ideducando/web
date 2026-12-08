@@ -60,7 +60,7 @@ borrador: false
 
 ## Para qué sirve
 
-La [agenda visual](/material-gratuito/agenda-visual-semanal/) ayuda en los días normales. Este kit es para los días distintos: un simulacro, una sustitución, una excursión, una fiesta, un recreo sin patio o un cambio de horario. Saber antes qué va a pasar da seguridad a muchos alumnos y alumnas con trastorno del espectro del autismo (TEA) y a cualquiera que lleve mal los cambios.
+La [agenda visual](/material-gratuito/agenda-visual-semanal/) ayuda en los días normales. Este kit es para los días distintos: un simulacro, una sustitución, una excursión, una fiesta, un recreo sin patio o un cambio de horario. Saber antes qué va a pasar da seguridad a muchos alumnos y alumnas con TRASTORNO DEL ESPECTRO AUTISTA (TEA) y a cualquiera que lleve mal los cambios.
 
 Cada historia cuenta el día en primera persona, con frases cortas y pictogramas, para leerla varias veces antes. Describe qué pasa, dónde, quién está y cómo se sienten otras personas, y deja para el final un plan sencillo que el alumno o la alumna elige.
 

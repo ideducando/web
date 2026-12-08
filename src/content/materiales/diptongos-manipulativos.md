@@ -60,7 +60,7 @@ borrador: false
 
 Un diptongo son dos vocales juntas en la misma sílaba, como en hue-vo o pei-ne. Este material lo enseña con piezas que se mueven. Las vocales abiertas (a, e, o) son círculos anchos y las cerradas (i, u), óvalos estrechos. Cada sílaba es una casa: en la casa caben una abierta y una cerrada, y dos abiertas no caben.
 
-Está pensado para toda la clase de 1.º a 3.º de Primaria, y en especial para el alumnado con dislexia, con trastorno del desarrollo del lenguaje (TDL) o con discapacidad intelectual. Sirve también en las sesiones de Pedagogía Terapéutica (PT) y de Audición y Lenguaje (AL).
+Está pensado para toda la clase de 1.º a 3.º de Primaria, y en especial para el alumnado con dislexia, con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) o con discapacidad intelectual. Sirve también en las sesiones de Pedagogía Terapéutica (PT) y de Audición y Lenguaje (AL).
 
 ## Qué incluye
 

@@ -93,7 +93,7 @@ Ningún reto lleva comida ni pide comprar o traer nada de casa.
 
 El Diseño Universal para el Aprendizaje (DUA) propone pensar desde el principio en toda la clase. Una de sus pautas es ofrecer opciones con distintos niveles de dificultad, y otra, dejar elegir. Aquí cada reto tiene tres niveles, marcados con un número dentro de un círculo, un cuadrado o un rombo, y cada peque elige el suyo cada día. Los niveles describen la tarea, nunca al niño o la niña.
 
-En el primer nivel vale responder con un gesto o señalando, también en el [tablero de comunicación](/material-gratuito/tablero-comunicacion-basico/). La guía trae ideas para el alumnado con trastorno del espectro del autismo (TEA), trastorno por déficit de atención e hiperactividad (TDAH), trastorno del desarrollo del lenguaje (TDL), discapacidad intelectual, motora, auditiva o visual, y para quien acaba de llegar.
+En el primer nivel vale responder con un gesto o señalando, también en el [tablero de comunicación](/material-gratuito/tablero-comunicacion-basico/). La guía trae ideas para el alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH), TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), discapacidad intelectual, motora, auditiva o visual, y para quien acaba de llegar.
 
 ## ¿Cuántos días hay?
 

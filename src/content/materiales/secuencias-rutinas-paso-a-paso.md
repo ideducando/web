@@ -54,7 +54,7 @@ borrador: false
 
 ## Para qué sirve
 
-Quitarse el abrigo y colgarlo, sacar el desayuno, lavarse las manos o ir al baño son rutinas de muchos pasos. Para algunos niños y niñas, sobre todo con trastorno del espectro del autismo (TEA) o discapacidad intelectual, recordar el orden es lo que más cuesta. Estas tiras muestran cada rutina en pasos cortos, con un número y un pictograma, de izquierda a derecha. Se pegan junto al sitio donde pasa la rutina, para que el niño o la niña mire la tira en lugar de esperar a que un adulto le diga qué toca.
+Quitarse el abrigo y colgarlo, sacar el desayuno, lavarse las manos o ir al baño son rutinas de muchos pasos. Para algunos niños y niñas, sobre todo con TRASTORNO DEL ESPECTRO AUTISTA (TEA) o discapacidad intelectual, recordar el orden es lo que más cuesta. Estas tiras muestran cada rutina en pasos cortos, con un número y un pictograma, de izquierda a derecha. Se pegan junto al sitio donde pasa la rutina, para que el niño o la niña mire la tira en lugar de esperar a que un adulto le diga qué toca.
 
 ## Qué incluye
 

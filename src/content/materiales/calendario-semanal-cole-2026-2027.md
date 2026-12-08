@@ -29,7 +29,7 @@ borrador: false
 
 Un calendario con una semana en cada hoja, de lunes a domingo, desde el 31 de agosto de 2026 hasta el 4 de julio de 2027. Las fechas son las del curso 2026-2027 en Cartagena, para Educación Infantil y Primaria. Cada día tiene dos huecos de mañana y dos de tarde para pegar pictogramas o escribir. Los días de cole traen el pictograma del colegio en el primer hueco y los días sin cole, su motivo.
 
-Es para familias, tutoras y tutores, y docentes de Pedagogía Terapéutica (PT) y de Audición y Lenguaje (AL). Ver la semana entera da tranquilidad, sobre todo al alumnado con trastorno del espectro del autismo (TEA) o con trastorno por déficit de atención e hiperactividad (TDAH).
+Es para familias, tutoras y tutores, y docentes de Pedagogía Terapéutica (PT) y de Audición y Lenguaje (AL). Ver la semana entera da tranquilidad, sobre todo al alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA) o con TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH).
 
 ## Qué incluye
 

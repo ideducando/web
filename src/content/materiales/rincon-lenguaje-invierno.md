@@ -96,7 +96,7 @@ Cada bandeja tiene tres niveles y una tarjeta de pasos con pictogramas, para que
 
 Con el Diseño Universal para el Aprendizaje (DUA), el material piensa en toda la clase desde el principio. Cada bandeja tiene tres niveles, marcados con un círculo, un cuadrado y un rombo. Todo el grupo juega a lo mismo y cambia la ayuda. Leer y escribir quedan siempre en el nivel más alto, como reto: el currículo de Infantil dice que la adquisición del código escrito no es un objetivo de esta etapa.
 
-Se puede responder hablando, señalando, con una pinza o colocando una tarjeta. La página 35 reúne ideas para alumnado con trastorno del espectro del autismo (TEA), trastorno por déficit de atención e hiperactividad (TDAH), trastorno del desarrollo del lenguaje (TDL), discapacidad o incorporación tardía, entre otras necesidades.
+Se puede responder hablando, señalando, con una pinza o colocando una tarjeta. La página 35 reúne ideas para alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH), TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), discapacidad o incorporación tardía, entre otras necesidades.
 
 ## Qué dicen el currículo y la investigación
 

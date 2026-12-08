@@ -83,8 +83,8 @@ export const QUE_ES_EL_BOLETIN =
 function enlaceWhatsApp(base, materiales) {
   const texto =
     materiales.length === 1
-      ? `Te paso este material gratis de IdEducando: «${materiales[0].titulo}» ${new URL(materiales[0].ficha, base).href}`
-      : `Material gratis para acompañar a peques con necesidades específicas, en el aula y en casa: ${base}/material-gratuito/`;
+      ? `Te paso este material de IdEducando: «${materiales[0].titulo}» ${new URL(materiales[0].ficha, base).href}`
+      : `Material para acompañar a peques con necesidades específicas, en el aula y en casa: ${base}/material-gratuito/`;
   return `https://wa.me/?text=${encodeURIComponent(texto)}`;
 }
 
@@ -147,7 +147,7 @@ ${boton(confirmar, botonBoletin)}
 
   const contenido = [
     parrafo(escapar(saludo)),
-    parrafo('Aquí tienes el material que has elegido en Mi mochila. Todo es gratis.', '0 0 16px'),
+    parrafo('Aquí tienes el material que has elegido en Mi mochila.', '0 0 16px'),
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">\n${filas}\n</table>`,
     varios ? parrafo('¿Lo quieres todo de una vez, en un ZIP?', '20px 0 8px') + boton(todoJunto, 'Descargarlo todo junto') : '',
     estado === 'pedido' ? cajaBoletin : '',
@@ -166,7 +166,7 @@ ${boton(confirmar, botonBoletin)}
   const texto = [
     saludo,
     '',
-    'Aquí tienes el material que has elegido en Mi mochila. Todo es gratis.',
+    'Aquí tienes el material que has elegido en Mi mochila.',
     '',
     ...materiales.flatMap((m) => [
       `* ${m.titulo} (${m.tipo}, ${m.detalle})`,
@@ -200,7 +200,7 @@ ${boton(confirmar, botonBoletin)}
     htmlContent: plantilla({
       base,
       titulo: asunto,
-      resumen: 'Los enlaces para descargar lo que has elegido. Todo es gratis.',
+      resumen: 'Los enlaces para descargar lo que has elegido.',
       contenido,
       pie: pieHtml,
     }),
@@ -216,7 +216,7 @@ ${boton(confirmar, botonBoletin)}
 export function correoMontaje({ base, nombre, correo, telefono, producto }) {
   const absoluta = (ruta) => new URL(ruta, base).href;
   const asunto = `¿Lo necesitas montado? ${producto.titulo} · ${nombre}`;
-  const donde = producto.origen === 'tienda' ? 'Tienda' : 'Material gratuito';
+  const donde = producto.origen === 'tienda' ? 'Tienda' : 'Materiales';
   const enlace = (href, texto) => `<a href="${escapar(href)}" style="color:${COLOR.enlace};">${escapar(texto)}</a>`;
   const sinDato = 'No lo ha dejado';
   // La versión de las condiciones que aceptó, «del 4/12/2026» o, si la página cambió más de una vez ese día,

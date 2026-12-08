@@ -32,7 +32,7 @@ incluye:
   - "Registro sencillo para ver si la historia ayuda, antes y después"
   - "Plantilla para escribir una historia nueva"
   - "Fuentes de lo que dice la guía"
-gratis: "Mientras tanto, tienes gratis historias sociales con pictogramas en Material gratuito."
+gratis: "Mientras tanto, tienes gratis historias sociales con pictogramas en Materiales."
 relacionado: dias-distintos-historias-sociales
 orden: 20
 fecha: 2026-11-04
@@ -50,4 +50,4 @@ Los textos están escritos y los revisa el equipo docente. Faltan los dibujos, q
 
 ## Para quién
 
-Para peques de 3 a 10 años, sobre todo con trastorno del espectro del autismo (TEA), y para las seños y las familias que los acompañan.
+Para peques de 3 a 10 años, sobre todo con TRASTORNO DEL ESPECTRO AUTISTA (TEA), y para las seños y las familias que los acompañan.

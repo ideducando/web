@@ -1,5 +1,5 @@
 ---
-// La mochila de descargas: los materiales elegidos, todos a 0 €, y el formulario con el correo (y el nombre, opcional).
+// La mochila de descargas: los materiales elegidos y el formulario con el correo (y el nombre, opcional).
 // Con sitio.json en modo «correo», la función de Netlify netlify/functions/mochila.mjs manda los enlaces al correo
 // con Brevo; si Brevo no puede, la página enseña la descarga en pantalla. En modo «demostracion» no se envía
 // ningún dato y la página enseña la descarga directamente.
@@ -31,15 +31,15 @@ const catalogo = (await materialesOrdenados())
 
 const demostracion = sitio.descargas.modo !== 'correo' || !sitio.descargas.envio;
 // «Compartir por WhatsApp» en la pantalla de «¡Hecho!»: lleva al catálogo de la web, nunca a un PDF.
-const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para acompañar a peques con necesidades específicas, en el aula y en casa: ${new URL(ruta('/material-gratuito/'), Astro.site).href}`)}`;
+const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material para acompañar a peques con necesidades específicas, en el aula y en casa: ${new URL(ruta('/material-gratuito/'), Astro.site).href}`)}`;
 ---
 
 <Base
   titulo="Mi mochila"
   descripcion={
     demostracion
-      ? 'Los materiales que has elegido, todos gratis. Déjanos tu correo y descárgalos.'
-      : 'Los materiales que has elegido, todos gratis. Déjanos tu correo y te los mandamos.'
+      ? 'Los materiales que has elegido. Déjanos tu correo y descárgalos.'
+      : 'Los materiales que has elegido. Déjanos tu correo y te los mandamos.'
   }
   indexable={false}
 >
@@ -47,8 +47,8 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
     titulo="Mi mochila"
     entradilla={
       demostracion
-        ? 'Aquí tienes los materiales que has elegido. Todos cuestan 0 €: déjanos tu correo y descárgalos.'
-        : 'Aquí tienes los materiales que has elegido. Todos cuestan 0 €: déjanos tu correo y te mandamos los enlaces para descargarlos.'
+        ? 'Aquí tienes los materiales que has elegido. Déjanos tu correo y descárgalos.'
+        : 'Aquí tienes los materiales que has elegido. Déjanos tu correo y te mandamos los enlaces para descargarlos.'
     }
     camino={[{ texto: 'Mi mochila' }]}
   />
@@ -64,7 +64,7 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
         Puedes llevarte varios a la vez.
       </p>
       <a class="boton boton--principal" href={ruta('/material-gratuito/')}>
-        Ver el material gratuito
+        Ver los materiales
         <Icono nombre="flecha" />
       </a>
     </section>
@@ -75,7 +75,6 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
         <ul class="mochila__materiales" data-mochila-materiales></ul>
         <p class="mochila__total">
           <span data-mochila-resumen></span>
-          <span class="mochila__cero">Total: 0 €</span>
         </p>
         <p><a class="flecha" href={ruta('/material-gratuito/')}>Añadir más material</a></p>
       </section>
@@ -177,7 +176,7 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
 
           <button class="boton boton--descarga mochila__boton" type="submit">
             <Icono nombre={demostracion ? 'descarga' : 'correo'} />
-            {demostracion ? 'Descargar gratis' : 'Enviar a mi correo'}
+            {demostracion ? 'Descargar' : 'Enviar a mi correo'}
           </button>
           <p class="campo__error" data-mochila-error role="alert" hidden></p>
         </form>
@@ -260,7 +259,6 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
           <p class="mochila__titulo"><a data-titulo href=""></a></p>
           <p class="mochila__detalle" data-detalle></p>
         </div>
-        <p class="mochila__precio">0 €</p>
         <button type="button" class="mochila__quitar" data-quitar>
           <Icono nombre="papelera" />
           <span class="solo-lectores" data-quitar-texto>Quitar</span>
@@ -320,7 +318,7 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
   const plantillaDescarga = $<HTMLTemplateElement>('[data-plantilla-descarga]');
 
   let terminado = false;
-  // Lo que se ha pedido al pulsar «Descargar gratis»: la mochila se vacía, pero esto sigue para las descargas.
+  // Lo que se ha pedido al pulsar «Descargar»: la mochila se vacía, pero esto sigue para las descargas.
   let descargados: Material[] = [];
   let ocupado = false;
 
@@ -639,7 +637,7 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
 
   .mochila__material {
     display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr) auto auto;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.75rem;
     padding: 0.65rem;
@@ -682,12 +680,6 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
     color: var(--texto-suave);
   }
 
-  .mochila__precio {
-    margin: 0;
-    font: 700 1.1rem/1 var(--letra-titulos);
-    color: var(--verde-texto);
-  }
-
   .mochila__quitar {
     display: grid;
     place-items: center;
@@ -712,7 +704,7 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
   /* En móviles estrechos, la portada se queda arriba y el resto debajo. */
   @media (max-width: 26em) {
     .mochila__material {
-      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-columns: minmax(0, 1fr) auto;
     }
 
     .mochila__portada {
@@ -730,10 +722,6 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material gratis para
     border-radius: var(--radio-pequeno);
     background: var(--verde-tinte);
     font-weight: 700;
-  }
-
-  .mochila__cero {
-    color: var(--verde-texto);
   }
 
   .mochila__datos {

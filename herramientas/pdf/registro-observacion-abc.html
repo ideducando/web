@@ -108,6 +108,10 @@
         color: var(--marino) !important;
       }
 
+      /* Créditos más juntos en la guía: así cabe debajo el recuadro «¿Te ha servido?» (herramientas/generar.mjs). */
+      .creditos {
+        margin-top: 3mm;
+      }
       .pie-hoja {
         margin: 2mm 0 0;
         font-size: 8.5pt;
@@ -160,10 +164,12 @@
         border-bottom: 0.3mm solid var(--linea);
       }
 
-      /* Guía */
+      /* Guía: la tabla de ejemplos, algo más ceñida para que quepa el recuadro «¿Te ha servido?». */
       table.ejemplos td,
       table.ejemplos th {
         font-size: 10pt;
+        padding-top: 1.2mm;
+        padding-bottom: 1.2mm;
       }
     </style>
   </head>
@@ -265,7 +271,7 @@
     </section>
 
     <section>
-      <div class="rayos" style="margin-bottom: 5mm"></div>
+      <div class="rayos" style="margin-bottom: 3mm"></div>
       <p class="antetitulo">Guía de uso</p>
       <h1 style="font-size: 22pt">Cómo usar el registro ABC</h1>
       <p>

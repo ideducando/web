@@ -6,6 +6,8 @@
 //   npm run pdf -- agenda-visual-semanal   (solo un documento)
 //   npm run pdf -- og-imagen               (solo la imagen para compartir)
 //   npm run pdf -- pin-imagen              (solo el cartel vertical para Pinterest)
+//   IDE_SOLO_PORTADAS=1 npm run pdf        (solo las portadas y las imágenes para redes, con los PDF que ya
+//                                           hay: sirve cuando cambia el dibujo de la portada y no los PDF)
 //
 // Qué hace:
 //   1. Abre cada documento HTML de pdf/ en Chromium y lo imprime como PDF etiquetado
@@ -30,6 +32,7 @@ const carpetaPdf = join(aqui, 'pdf');
 // Para probar un PDF sin tocar la web: IDE_SALIDA=/otra/carpeta npm run pdf -- id.
 // Deja el PDF en esa carpeta y no rehace portadas ni la imagen para redes.
 const salidaAparte = process.env.IDE_SALIDA;
+const soloPortadas = Boolean(process.env.IDE_SOLO_PORTADAS);
 const descargas = salidaAparte ?? join(raiz, 'public', 'descargas');
 const portadas = join(raiz, 'public', 'portadas');
 // Carpeta temporal propia de cada ejecución: así se pueden generar varios documentos a la vez
@@ -386,6 +389,81 @@ const DOCUMENTOS = [
   },
 ];
 
+// «¿Te ha servido?» al final de cada PDF (José, 07/12/2026). Cada estrella abre la ficha del material en la web
+// con esa nota marcada (?estrellas=N), y allí se envía con «Enviar mi valoración» (src/components/ValorarMaterial.astro):
+// así, un programa que abra los enlaces del PDF no vota por nadie. Van antes de usarse, porque el código de abajo
+// se ejecuta al momento.
+const WEB = 'https://www.ideducando.es';
+const ESTRELLA =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.12 6.09 6.44.13-5.14 3.89 1.87 6.17L12 16.4l-5.29 3.68 1.87-6.17-5.14-3.89 6.44-.13z"/></svg>';
+// Una sola línea de unos 9 mm, para que quepa en el hueco que suele quedar al final de la última hoja. Los
+// «!important» la protegen de los márgenes que cada material pone a sus párrafos.
+const CSS_VALORAR = `
+  .valorar-pdf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+    margin: 2mm 0 0 !important;
+    padding: 0.7mm 2mm 0.7mm 3mm !important;
+    border: 0.35mm solid #f6c12e;
+    border-radius: 1.8mm;
+    background: #fff;
+    color: #1e2b55;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 9pt;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-align: left;
+    text-indent: 0;
+    text-transform: none;
+    break-inside: avoid;
+  }
+  .valorar-pdf p { margin: 0 !important; padding: 0 !important; }
+  .valorar-pdf strong { font-weight: 700; }
+  .valorar-pdf .url { color: #2b6cd5; }
+  /* Estrellas de 4,8 mm con 1,6 mm entre ellas: de centro a centro hay 6,4 mm, algo más que los 24 px
+     (6,35 mm) que pide la pauta sobre el tamaño de lo que se pulsa (WCAG 2.5.8). */
+  .valorar-pdf__estrellas { display: flex; flex: none; gap: 1.6mm; }
+  .valorar-pdf__estrellas a { display: block; width: 4.8mm; height: 4.8mm; }
+  .valorar-pdf__estrellas svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: #fff;
+    stroke: #1e2b55;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  /* Si en un sitio falta muy poco, se prueba ahí con menos aire: 1,8 mm menos de alto. */
+  .valorar-pdf--justo {
+    margin-top: 0.8mm !important;
+    padding-top: 0.4mm !important;
+    padding-bottom: 0.4mm !important;
+  }
+`;
+
+/** El recuadro «¿Te ha servido?» de un material, con sus cinco estrellas enlazadas. */
+function bloqueValorar(id, justo = false) {
+  const estrellas = [1, 2, 3, 4, 5]
+    .map((n) => {
+      const texto = n === 1 ? 'Valorar con 1 estrella de 5' : `Valorar con ${n} estrellas de 5`;
+      return `<a href="${WEB}/material-gratuito/${id}/?estrellas=${n}#valorar" aria-label="${texto}" title="${texto}">${ESTRELLA}</a>`;
+    })
+    .join('');
+  return (
+    `<aside class="valorar-pdf${justo ? ' valorar-pdf--justo' : ''}" aria-label="Valorar este material">` +
+    '<p><strong>¿Te ha servido?</strong> Pulsa una estrella y valóralo en <span class="url">ideducando.es</span>.</p>' +
+    `<p class="valorar-pdf__estrellas">${estrellas}</p>` +
+    '</aside>'
+  );
+}
+
+// PDF que salen sin las estrellas, porque no caben o porque no tienen las páginas de su ficha: se avisan al final.
+const descuadres = [];
+
 const elegidos = process.argv.slice(2);
 // Sin «hinting» (el ajuste de cada letra a la cuadrícula de píxeles), como se hicieron los PDF publicados.
 // El Chromium sin ventana que Playwright usa por defecto lo activa en Linux: las letras se corren unas
@@ -396,7 +474,7 @@ const navegador = await chromium.launch({ args: ['--font-render-hinting=none'] }
 // 1 y 2. PDF y miniaturas
 // ---------------------------------------------------------------------------
 
-for (const doc of DOCUMENTOS) {
+for (const doc of soloPortadas ? [] : DOCUMENTOS) {
   if (elegidos.length && !elegidos.includes(doc.id)) continue;
   if (doc.antes) await doc.antes();
 
@@ -425,6 +503,35 @@ for (const doc of DOCUMENTOS) {
   } else if (hueco) {
     throw new Error(`${doc.id}: el HTML tiene el hueco de montaje y la ficha no tiene pasos o lleva montaje_pdf: false`);
   }
+
+  // «¿Te ha servido?»: cinco estrellas para valorar el material (José, 07/12/2026). Si el HTML pone
+  // <div data-valorar></div>, van ahí. Si no, al final del documento y, si ahí no caben, al final de la hoja
+  // «Cómo montarlo». Nunca en una hoja que se imprime para usarla (un tablero, unas tarjetas, una carta para
+  // las familias): su sección lleva data-sin-valorar y, si cierra el documento, se mira el final de la sección
+  // de antes, que suele ser la guía. Aquí se apuntan los sitios posibles; al imprimir se elige el primero en el
+  // que las estrellas caben sin añadir páginas.
+  await pagina.addStyleTag({ content: CSS_VALORAR });
+  const sitiosValorar = await pagina.evaluate(() => {
+    const sitios = [...document.querySelectorAll('[data-valorar]')];
+    if (!sitios.length) {
+      const visible = (el) =>
+        !['SCRIPT', 'STYLE', 'TEMPLATE', 'svg'].includes(el.tagName) && getComputedStyle(el).display !== 'none';
+      // El final del documento: el último elemento, su último hijo y así hasta el fondo. Primero el de fuera,
+      // que ocupa todo el ancho de la hoja; después los de dentro, por si solo queda sitio en una columna.
+      for (let el = document.body; el; ) {
+        const hijos = [...el.children].filter(visible);
+        while (hijos.length > 1 && hijos.at(-1).matches('[data-sin-valorar]')) hijos.pop();
+        el = hijos.at(-1);
+        if (!el || !/^(SECTION|ARTICLE|MAIN|DIV)$/.test(el.tagName)) continue;
+        if (el.closest('.portada, [data-sin-valorar]')) continue;
+        if (['block', 'flow-root'].includes(getComputedStyle(el).display)) sitios.push(el);
+      }
+      const montaje = document.querySelector('.montaje');
+      if (montaje) sitios.push(montaje);
+    }
+    sitios.forEach((el, i) => (el.dataset.valorarSitio = String(i)));
+    return sitios.length;
+  });
 
   // Texto de cada título para su marcador. Chromium escribe los marcadores del PDF con las letras que
   // pinta: pierde el espacio en cada salto de línea (un <br />, un salto automático: «Tarjetasde trazo»)
@@ -468,13 +575,54 @@ for (const doc of DOCUMENTOS) {
   writeFileSync(archivoTitulos, JSON.stringify(titulos));
 
   const destino = join(descargas, nombrePdf(doc.id, ficha.archivo));
-  await pagina.pdf({
-    path: destino,
-    preferCSSPageSize: true,
-    printBackground: true,
-    tagged: true,
-    outline: true,
-  });
+  const opcionesPdf = { preferCSSPageSize: true, printBackground: true, tagged: true, outline: true };
+  const contarHojas = (pdf) => (pdf.toString('latin1').match(/\/Type\s*\/Page(?![a-zA-Z])/g) ?? []).length;
+  // Sin las estrellas, para saber cuántas páginas tiene si la ficha no lo dice.
+  const hojasMaterial = ficha.paginas || contarHojas(await pagina.pdf(opcionesPdf));
+
+  // Las estrellas no pueden mover el material de página: la ficha dice cuántas tiene y qué se imprime de cada una.
+  // En cada sitio, primero el recuadro normal y después el de menos aire; así gana el sitio de más arriba en la lista.
+  const intentos = [];
+  for (let sitio = 0; sitio < Math.min(sitiosValorar, 60); sitio++) intentos.push([sitio, false], [sitio, true]);
+  let pdf = null;
+  for (const [sitio, justo] of intentos) {
+    if (pdf) break;
+    await pagina.evaluate(
+      ({ sitio, html }) => {
+        document.querySelector('.valorar-pdf')?.remove();
+        document.querySelector(`[data-valorar-sitio="${sitio}"]`).insertAdjacentHTML('beforeend', html);
+      },
+      { sitio, html: bloqueValorar(doc.id, justo) },
+    );
+    await pagina.evaluate(() => document.fonts.ready);
+    // Que ninguna caja de tamaño fijo las esconda: con «overflow: hidden» no añadirían páginas, pero no se verían.
+    await pagina.emulateMedia({ media: 'print' });
+    const tapadas = await pagina.evaluate(() => {
+      const bloque = document.querySelector('.valorar-pdf');
+      const caja = bloque.getBoundingClientRect();
+      for (let el = bloque.parentElement; el && el !== document.body; el = el.parentElement) {
+        if (getComputedStyle(el).overflow === 'visible') continue;
+        const suya = el.getBoundingClientRect();
+        if (caja.top < suya.top - 1 || caja.bottom > suya.bottom + 1) return true;
+      }
+      return false;
+    });
+    await pagina.emulateMedia({ media: null });
+    if (tapadas) continue;
+    const intento = await pagina.pdf(opcionesPdf);
+    if (contarHojas(intento) === hojasMaterial) pdf = intento;
+  }
+  if (!pdf) {
+    await pagina.evaluate(() => document.querySelector('.valorar-pdf')?.remove());
+    pdf = await pagina.pdf(opcionesPdf);
+    descuadres.push(
+      contarHojas(pdf) === hojasMaterial
+        ? `${doc.id}: no caben sin añadir una página. Hazles sitio en una hoja para leer (la guía, las fuentes) ` +
+            `y pon ahí <div data-valorar></div>.`
+        : `${doc.id}: sin las estrellas tiene ${contarHojas(pdf)} páginas y la ficha dice ${hojasMaterial}.`,
+    );
+  }
+  writeFileSync(destino, pdf);
 
   completarMetadatos(destino, doc, archivoTitulos);
 
@@ -487,6 +635,11 @@ for (const doc of DOCUMENTOS) {
   }
   await pagina.close();
   console.log(`PDF listo: ${salidaAparte ? destino : `public/descargas/${basename(destino)}`}`);
+}
+
+if (descuadres.length) {
+  console.error(`\nEstos PDF han salido sin las estrellas de «¿Te ha servido?»:\n- ${descuadres.join('\n- ')}\n`);
+  process.exitCode = 1;
 }
 
 // ---------------------------------------------------------------------------
@@ -561,7 +714,7 @@ rmSync(temporal, { recursive: true, force: true });
 // ---------------------------------------------------------------------------
 
 // IDE_SIN_VISTAS=1 se las salta, por ejemplo cuando se generan varios PDF a la vez.
-if (!salidaAparte && !process.env.IDE_SIN_VISTAS) {
+if (!salidaAparte && !soloPortadas && !process.env.IDE_SIN_VISTAS) {
   const hechos = DOCUMENTOS.map((d) => d.id).filter((id) => !elegidos.length || elegidos.includes(id));
   if (hechos.length) execFileSync('node', [join(aqui, 'vistas.mjs'), ...hechos], { stdio: 'inherit' });
 }
@@ -625,14 +778,14 @@ function portadaProducto(miniatura, color) {
     .pegatina { position: absolute; right: 110px; top: 90px; width: 190px; height: 190px; border-radius: 50%;
       background: #f6c12e; display: grid; place-content: center; text-align: center; transform: rotate(8deg);
       box-shadow: 0 6px 0 rgb(30 43 85 / .18); font-family: 'Outfit'; }
-    .pegatina b { display: block; font-size: 46px; line-height: 1; }
-    .pegatina span { font-size: 24px; font-weight: 600; }
+    .pegatina b { display: block; font-size: 64px; line-height: 1; }
+    .pegatina span { font-size: 22px; font-weight: 600; }
   </style></head><body>
     <div class="circulo" style="width:520px;height:520px;left:-160px;top:-180px;background:${color.circulo1}"></div>
     <div class="circulo" style="width:420px;height:420px;right:-120px;bottom:-160px;background:${color.circulo2}"></div>
     <div class="hoja detras" id="detras"></div>
     <div class="hoja delante" id="delante"><img src="${src}" alt=""></div>
-    <div class="pegatina"><b>GRATIS</b><span>PDF</span></div>
+    <div class="pegatina"><b>PDF</b><span>para imprimir</span></div>
     <div class="rayos"></div>
     <script>
       const img = document.querySelector('img');
@@ -717,7 +870,7 @@ function imagenRedes() {
   </style></head><body>
     <div class="circulo" style="width:360px;height:360px;right:-90px;top:-120px;background:#fdf0c7"></div>
     <div class="circulo" style="width:300px;height:300px;left:-130px;bottom:-150px;background:#dcf3ea"></div>
-    <div class="cabecera"><img src="${logo}" alt=""><p>${escapar(lema)}<small>Material gratuito de PT e Infantil</small></p></div>
+    <div class="cabecera"><img src="${logo}" alt=""><p>${escapar(lema)}<small>Material de apoyo para Infantil y Primaria</small></p></div>
     <div class="muestras">${muestras}</div>
     ${credito ? `<div class="credito">${escapar(credito)}</div>` : ''}
     <div class="rayos"></div>
@@ -749,7 +902,7 @@ function imagenPinterest() {
     <div class="circulo" style="width:520px;height:520px;right:-170px;top:-190px;background:#fdf0c7"></div>
     <div class="circulo" style="width:420px;height:420px;left:-190px;bottom:180px;background:#dcf3ea"></div>
     <img class="logo" src="${logo}" alt="">
-    <p>${escapar(lema)}<small>Material gratuito de PT e Infantil</small></p>
+    <p>${escapar(lema)}<small>Material de apoyo para Infantil y Primaria</small></p>
     <div class="muestras">${muestras}</div>
     ${credito ? `<div class="credito">${escapar(credito)}</div>` : ''}
     <div class="web">ideducando.es</div>

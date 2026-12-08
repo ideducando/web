@@ -57,7 +57,7 @@ borrador: false
 
 «Ya he terminado» es un rincón de juegos tranquilos para cuando alguien acaba la tarea antes que el resto o la clase espera al siguiente maestro o maestra. También sirve para quien un día no sale al recreo. Cada cual elige a qué juega y juega sin ayuda del docente, en voz baja.
 
-Está pensado para toda la clase y también para el alumnado con trastorno del espectro del autismo (TEA), trastorno por déficit de atención e hiperactividad (TDAH), trastorno del desarrollo del lenguaje (TDL) o discapacidad intelectual: la rutina es siempre la misma y cada paso tiene su pictograma.
+Está pensado para toda la clase y también para el alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH), TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) o discapacidad intelectual: la rutina es siempre la misma y cada paso tiene su pictograma.
 
 ## Qué incluye
 

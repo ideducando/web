@@ -59,7 +59,7 @@ borrador: false
 
 ## Para qué sirve
 
-Morder, las rabietas y las peleas por un juguete son frecuentes en Infantil. Este pack cuenta cuatro de esos momentos en historias muy cortas con pictogramas, en primera persona, para leerlas en un momento tranquilo y después justo antes de la situación. Sirve en clase y en casa, sobre todo para alumnado con trastorno del espectro del autismo (TEA) o con poco lenguaje, y para cualquier niño o niña que necesite otra forma de decir lo que le pasa.
+Morder, las rabietas y las peleas por un juguete son frecuentes en Infantil. Este pack cuenta cuatro de esos momentos en historias muy cortas con pictogramas, en primera persona, para leerlas en un momento tranquilo y después justo antes de la situación. Sirve en clase y en casa, sobre todo para alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA) o con poco lenguaje, y para cualquier niño o niña que necesite otra forma de decir lo que le pasa.
 
 Dos historias explican un momento que cuesta: «Cuando me enfado mucho» y «Cuando tengo ganas de morder». Las otras dos celebran algo que el niño o la niña ya hace bien: «Digo lo que me pasa» y «Comparto el material de clase». Lo propone Carol Gray, que creó las historias sociales: al menos la mitad de las historias de cada niño o niña deberían celebrar.
 

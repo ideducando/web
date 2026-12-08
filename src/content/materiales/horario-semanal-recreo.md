@@ -28,7 +28,7 @@ borrador: false
 
 Una sola hoja para organizar la semana de lunes a viernes. Cada día tiene siete huecos: cuatro antes del recreo y tres después. El recreo va aparte, en amarillo, porque también se organiza. Las fechas no van impresas, así que sirve para cualquier semana del curso.
 
-La pidió una maestra de Pedagogía Terapéutica (PT) para llevar las sesiones de cada peque. También ayuda en casa: saber qué toca cada día da tranquilidad, sobre todo al alumnado con trastorno del espectro del autismo (TEA) o con trastorno por déficit de atención e hiperactividad (TDAH).
+La pidió una maestra de Pedagogía Terapéutica (PT) para llevar las sesiones de cada peque. También ayuda en casa: saber qué toca cada día da tranquilidad, sobre todo al alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA) o con TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH).
 
 ## Qué incluye
 

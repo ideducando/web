@@ -899,7 +899,7 @@ const CSS_GUIA = `
 // ---------------------------------------------------------------------------
 
 const TEA_TDAH =
-  'Ver la semana entera da tranquilidad al alumnado con trastorno del espectro del autismo (TEA) y ayuda a organizarse al que tiene trastorno por déficit de atención e hiperactividad (TDAH).';
+  'Ver la semana entera da calma al alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA) y orden al que tiene TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH).';
 const IMPRIMIR = 'Imprime al 100 % («Tamaño real»), sin «Ajustar a la página». Las hojas son apaisadas: la impresora las gira sola.';
 
 // [selector, letra mínima en px, si mira también el alto]: lo que el script ajusta antes de imprimir.
@@ -927,7 +927,7 @@ const DOCUMENTOS = {
       clase: [
         'Escribe el nombre y la clase en las líneas de arriba y cuelga el mes a la altura de sus ojos.',
         'En la asamblea, buscad el día de hoy y tachad el de ayer. Avisa con tiempo de lo que cambia, como una excursión.',
-        'Ver lo que va a pasar da tranquilidad al alumnado con trastorno del espectro del autismo (TEA).',
+        'Ver lo que va a pasar da tranquilidad al alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA).',
       ],
       casa: [
         'Escribe o pega en la tarde lo que toca después del cole, como la piscina o la logopedia.',

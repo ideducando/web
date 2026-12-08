@@ -52,7 +52,7 @@ borrador: false
 
 Mañana llega a tu clase un alumno o una alumna con una necesidad que conoces poco. Estas fichas te dan lo básico para el primer día y las primeras semanas, en dos páginas por necesidad.
 
-Hay una ficha para el trastorno del espectro del autismo (TEA), otra para el trastorno por déficit de atención e hiperactividad (TDAH), otra para el trastorno del desarrollo del lenguaje (TDL) y otra para la discapacidad intelectual.
+Hay una ficha para el TRASTORNO DEL ESPECTRO AUTISTA (TEA), otra para el TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH), otra para el TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) y otra para la discapacidad intelectual.
 
 ## Qué incluye
 

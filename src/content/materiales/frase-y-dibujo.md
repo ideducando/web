@@ -61,7 +61,7 @@ borrador: false
 
 Cada tarjeta de frase tiene su tarjeta de dibujo. El peque lee la frase entera, busca el dibujo que dice lo mismo y lo pone al lado. Después da la vuelta al dibujo: si el símbolo de detrás es el mismo que el de la frase, ha acertado. Así se corrige solo, sin esperar al adulto.
 
-Está pensado para 5 años de Infantil y para 1.º y 2.º de Primaria, con toda la clase. Ayuda sobre todo al alumnado con trastorno del desarrollo del lenguaje (TDL), discapacidad intelectual, trastorno del espectro del autismo (TEA) o dislexia: el dibujo comprueba que ha entendido lo que ha leído.
+Está pensado para 5 años de Infantil y para 1.º y 2.º de Primaria, con toda la clase. Ayuda sobre todo al alumnado con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), discapacidad intelectual, TRASTORNO DEL ESPECTRO AUTISTA (TEA) o dislexia: el dibujo comprueba que ha entendido lo que ha leído.
 
 ## Qué incluye
 

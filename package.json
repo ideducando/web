@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "description": "Web de IdEducando: material gratuito de PT e Infantil y recursos para opositar en la Región de Murcia",
+  "description": "Web de IdEducando: material de apoyo de PT y AL para Infantil y Primaria, y recursos para opositar en la Región de Murcia",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node herramientas/bloqueados.mjs && pagefind --site dist",

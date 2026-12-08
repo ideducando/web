@@ -57,7 +57,7 @@ borrador: false
 
 Un tablero de comunicación da al alumnado otra forma de expresarse además del habla: señalando. Este reúne **vocabulario núcleo**, las pocas palabras que usamos a todas horas y en cualquier sitio: «quiero», «más», «no», «otro», «ayudar» o «ya está». Con ellas se puede pedir, rechazar, comentar y elegir en casi cualquier situación.
 
-Es una forma sencilla de empezar con los sistemas aumentativos y alternativos de comunicación (SAAC) en el aula. Sirve para el alumnado con trastorno del espectro del autismo (TEA), con trastorno del desarrollo del lenguaje (TDL), con discapacidad intelectual o motora y, en grande en la pared, para toda la clase.
+Es una forma sencilla de empezar con los sistemas aumentativos y alternativos de comunicación (SAAC) en el aula. Sirve para el alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), con TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), con discapacidad intelectual o motora y, en grande en la pared, para toda la clase.
 
 ## Qué incluye
 

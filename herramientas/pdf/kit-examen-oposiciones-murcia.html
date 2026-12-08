@@ -1130,6 +1130,12 @@
         line-height: 1.3;
       }
 
+      /* Los nombres de los trastornos van en mayúsculas: así el del TDAH cabe en su fila */
+      table.rellenar.puntos-pt tbody th {
+        font-size: 8.5pt;
+        line-height: 1.1;
+      }
+
       .puntos-pt tbody tr.comun th,
       .puntos-pt tbody tr.comun td {
         background: var(--crema);
@@ -1651,7 +1657,7 @@
       <div class="datos" id="datos-pt"></div>
       <div id="guion-pt"></div>
       <p class="siglas">
-        Siglas: TEA, trastorno del espectro del autismo; NEE, necesidades educativas especiales; LOE, Ley Orgánica de
+        Siglas: TEA, TRASTORNO DEL ESPECTRO AUTISTA; NEE, necesidades educativas especiales; LOE, Ley Orgánica de
         Educación, y LOMLOE, su reforma de 2020; EOEP, equipo de orientación educativa y psicopedagógica; AL, Audición y
         Lenguaje; ATE, auxiliar técnico educativo; PAD, plan de atención a la diversidad; PAP, plan de actuación
         personalizado. STEM1, STEM4, CCL1, CPSAA3 y CE2 son descriptores del perfil de salida.
@@ -1679,8 +1685,8 @@
       <div class="datos" id="datos-infantil"></div>
       <div id="guion-infantil"></div>
       <p class="siglas">
-        Siglas: PGA, programación general anual; PAD, plan de atención a la diversidad; TDL, trastorno del desarrollo del
-        lenguaje. Los artículos citados sin norma son del Decreto 196/2022, el currículo de Infantil de la Región de
+        Siglas: PGA, programación general anual; PAD, plan de atención a la diversidad; TDL, TRASTORNO DEL DESARROLLO DEL
+        LENGUAJE. Los artículos citados sin norma son del Decreto 196/2022, el currículo de Infantil de la Región de
         Murcia.
       </p>
     </section>
@@ -2635,12 +2641,12 @@
       const CASOS = [
         'Ejercicio 1: prevención y detección en el centro',
         'Ejercicio 2: evaluación psicopedagógica y dictamen',
-        'Trastorno del espectro del autismo (TEA)',
+        'TRASTORNO DEL ESPECTRO AUTISTA (TEA)',
         'Discapacidad intelectual',
-        'Trastorno por déficit de atención e hiperactividad (TDAH)',
+        'TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH)',
         'Dificultades específicas de aprendizaje',
-        'Trastorno del desarrollo del lenguaje (TDL)',
-        'Trastornos graves de conducta',
+        'TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL)',
+        'TRASTORNOS GRAVES DE CONDUCTA',
         'Otro caso:',
       ];
       document.getElementById('filas-pt').innerHTML =

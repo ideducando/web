@@ -1,6 +1,8 @@
 ---
 // Tienda: todo lo que es o será de pago, con la portada y unas páginas a la vista y el resto bloqueado.
 // Hoy no se vende nada: cada producto lleva un botón para escribirnos (José, 04/11/2026).
+// Desde el 07/12/2026 está vacía mientras el equipo revisa cada producto, y cada uno vuelve cuando se revise
+// (José): mientras no haya ninguno, la página dice que los estamos revisando y deja el «Escríbenos».
 import Base from '../../layouts/Base.astro';
 import Intro from '../../components/Intro.astro';
 import Icono from '../../components/Icono.astro';
@@ -10,6 +12,7 @@ import { productosOrdenados } from '../../lib/tienda';
 import { ruta } from '../../lib/rutas';
 
 const productos = await productosOrdenados();
+const hayProductos = productos.length > 0;
 ---
 
 <Base
@@ -19,7 +22,9 @@ const productos = await productosOrdenados();
 >
   <Intro
     titulo="Tienda"
-    entradilla="Aquí está lo que preparamos y será de pago. Todavía no vendemos nada: de cada cosa te enseñamos la portada y algunas páginas, y el resto va bloqueado. Si algo te interesa, escríbenos y te contamos cómo va."
+    entradilla={hayProductos
+      ? 'Aquí está lo que preparamos y será de pago. Todavía no vendemos nada: de cada cosa te enseñamos la portada y algunas páginas, y el resto va bloqueado. Si algo te interesa, escríbenos y te contamos cómo va.'
+      : 'Aquí estará lo que preparamos y será de pago. Todavía no vendemos nada. Si algo te interesa, escríbenos y te contamos cómo va.'}
     camino={[{ texto: 'Tienda' }]}
   />
 
@@ -29,33 +34,56 @@ const productos = await productosOrdenados();
       <div>
         <h2 id="titulo-gratis-siempre" class="tienda-aviso__titulo">Lo que lleva pictogramas de ARASAAC no está aquí</h2>
         <p>
-          Es gratis siempre y lo tienes en <a href={ruta('/material-gratuito/')}>Material gratuito</a>{' '}
-          (<a href={ruta('/quienes-somos/#gratis-siempre')}>por qué</a>). En la tienda solo hay material con dibujos y
+          Es gratis siempre y lo tienes en <a href={ruta('/material-gratuito/')}>Materiales</a>{' '}
+          (<a href={ruta('/licencias/#con-pictogramas-de-arasaac-cc-by-nc-sa-40')}>por qué</a>). En la tienda solo entra material con dibujos y
           pictogramas propios.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="contenedor tienda-lista" aria-labelledby="titulo-productos">
-    <h2 id="titulo-productos" class="solo-lectores">Productos</h2>
-    <ul class="rejilla">
-      {productos.map((p) => <TarjetaTienda producto={p} />)}
-    </ul>
-  </section>
+  {
+    hayProductos ? (
+      <section class="contenedor tienda-lista" aria-labelledby="titulo-productos">
+        <h2 id="titulo-productos" class="solo-lectores">Productos</h2>
+        <ul class="rejilla">
+          {productos.map((p) => (
+            <TarjetaTienda producto={p} />
+          ))}
+        </ul>
+      </section>
+    ) : (
+      <section class="contenedor tienda-lista" aria-labelledby="titulo-revisando">
+        <div class="aviso aviso--info">
+          <Icono nombre="reloj" clase="aviso__icono" />
+          <div>
+            <h2 id="titulo-revisando" class="tienda-aviso__titulo">Estamos revisando cada producto</h2>
+            <p>
+              Antes de enseñarte un producto, el equipo lo repasa entero. Los iremos subiendo aquí a medida que
+              estén listos. Mientras tanto, tienes todos los <a href={ruta('/material-gratuito/')}>materiales</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="seccion seccion--blanca" aria-labelledby="titulo-como-funciona">
     <div class="contenedor">
       <h2 id="titulo-como-funciona"><span class="subrayado">Cómo funciona, por ahora</span></h2>
       <ol class="rejilla pasos-tienda">
-        <li class="posit posit--amarillo">
-          <h3>Mira por dentro</h3>
-          <p>Entra en cada producto y pasa las fotos. Las páginas bloqueadas se ven borrosas a propósito.</p>
-        </li>
+        {
+          hayProductos && (
+            <li class="posit posit--amarillo">
+              <h3>Mira por dentro</h3>
+              <p>Entra en cada producto y pasa las fotos. Las páginas bloqueadas se ven borrosas a propósito.</p>
+            </li>
+          )
+        }
         <li class="posit posit--verde">
           <h3>Escríbenos</h3>
           <p>
-            Pulsa «Ponte en contacto con nosotros» o escribe a{' '}
+            {hayProductos ? 'Pulsa «Ponte en contacto con nosotros» o escribe a' : 'Escribe a'}{' '}
             <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>. Cuéntanos qué te interesa y en qué formato.
           </p>
         </li>
@@ -82,7 +110,8 @@ const productos = await productosOrdenados();
     margin-bottom: 0.3rem;
   }
 
-  .tienda-aviso p {
+  .tienda-aviso p,
+  .tienda-lista .aviso p {
     margin: 0;
   }
 

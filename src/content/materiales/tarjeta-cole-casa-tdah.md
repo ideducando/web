@@ -66,7 +66,7 @@ borrador: false
 
 ## Para qué sirve
 
-La tarjeta diaria de conducta es una de las ayudas con más respaldo para el alumnado con trastorno por déficit de atención e hiperactividad (TDAH). Cada día recoge tres objetivos concretos, escritos en positivo. En el cole se marca si se han conseguido en cada parte de la jornada. La tarjeta va a casa en la agenda, la familia celebra los logros y al día siguiente vuelve al cole con su respuesta: por eso es de ida y vuelta.
+La tarjeta diaria de conducta es una de las ayudas con más respaldo para el alumnado con TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH). Cada día recoge tres objetivos concretos, escritos en positivo. En el cole se marca si se han conseguido en cada parte de la jornada. La tarjeta va a casa en la agenda, la familia celebra los logros y al día siguiente vuelve al cole con su respuesta: por eso es de ida y vuelta.
 
 Funciona porque convierte lo que se espera en metas pequeñas y da una respuesta el mismo día. Sirve con diagnóstico o sin él, para cualquier alumno o alumna a quien le cueste la atención o la conducta, y también en versión de grupo para toda la clase.
 

@@ -1,7 +1,7 @@
 ---
 titulo: "Cómo hacemos los materiales"
 entradilla: "Las reglas que sigue cada ficha antes de llegar al catálogo. Las publicamos para que sepas qué puedes esperar y nos avises si alguna falla."
-descripcion: "Criterios pedagógicos, de accesibilidad y de licencia que cumple cada material gratuito de IdEducando."
+descripcion: "Criterios pedagógicos, de accesibilidad y de licencia que cumple cada material de IdEducando."
 actualizado: 2026-12-04
 borrador: false
 ---
@@ -23,7 +23,7 @@ Nuestros PDF llevan **etiquetas** para que un lector de pantalla sepa qué es un
 
 ## Palabras actuales
 
-Usamos la terminología vigente: trastorno del espectro del autismo (TEA) en lugar de categorías ya retiradas, y trastorno del desarrollo del lenguaje (TDL) en lugar de TEL. Seguimos los nombres de la Ley Orgánica de Educación para las necesidades del alumnado.
+Usamos la terminología vigente y escribimos en mayúsculas el nombre de cada trastorno: TRASTORNO DEL ESPECTRO AUTISTA (TEA), como lo llaman la Región de Murcia (Resolución de 18 de febrero de 2022, sobre el aula abierta) y la Organización Mundial de la Salud (CIE-11), en lugar de categorías ya retiradas, y TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) en lugar de TEL. Seguimos los nombres de la Ley Orgánica de Educación para las necesidades del alumnado.
 
 ## Fuentes y fechas
 

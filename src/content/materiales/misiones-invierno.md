@@ -65,7 +65,7 @@ borrador: false
 
 Una misión es un encargo corto y útil para la clase: regar la planta, repartir el material, recoger el rincón o llevar un recado. Cada tarjeta enseña los pasos con pictogramas y el tiempo, y tiene una casilla para marcar «¡Hecho!».
 
-Al alumnado con trastorno por déficit de atención e hiperactividad (TDAH) le da un motivo para moverse con permiso y una tarea que empieza y acaba. Las misiones son de toda la clase, por turnos: así nadie destaca.
+Al alumnado con TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH) le da un motivo para moverse con permiso y una tarea que empieza y acaba. Las misiones son de toda la clase, por turnos: así nadie destaca.
 
 ## Qué incluye
 

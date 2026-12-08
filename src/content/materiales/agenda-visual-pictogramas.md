@@ -56,7 +56,7 @@ borrador: false
 
 Saber qué va a pasar da tranquilidad. Una agenda visual convierte el tiempo, que no se ve, en tarjetas que se pueden mirar y tocar. Esta es la versión con pictogramas de la [agenda visual](/material-gratuito/agenda-visual-semanal/) de IdEducando: trae 60 pictogramas de ARASAAC listos para recortar y cinco tableros nuevos.
 
-Está pensada para el alumnado con trastorno del espectro del autismo (TEA), trastorno del desarrollo del lenguaje (TDL) o discapacidad intelectual, y le viene bien a toda la clase. Sirve en el cole y en casa.
+Está pensada para el alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL) o discapacidad intelectual, y le viene bien a toda la clase. Sirve en el cole y en casa.
 
 ## Qué incluye
 

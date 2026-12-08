@@ -1,6 +1,7 @@
 ---
-// Ficha de cada material: como la página de un producto a 0 €. El material se añade a la mochila
-// y se descarga desde allí, junto con los demás que se hayan elegido.
+// Ficha de cada material: como la página de un producto. El material se añade a la mochila
+// y se descarga desde allí, junto con los demás que se hayan elegido. Sin «0 €» ni «gratis» de adorno:
+// «gratis» solo sale donde se explica ARASAAC (Lilia y José, 07/12/2026).
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
@@ -67,7 +68,7 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
   <section class="ficha-cabecera">
     <div class="contenedor">
       <div data-pagefind-ignore>
-        <Migas camino={[{ texto: 'Material gratuito', enlace: '/material-gratuito/' }, { texto: d.titulo }]} />
+        <Migas camino={[{ texto: 'Materiales', enlace: '/material-gratuito/' }, { texto: d.titulo }]} />
       </div>
 
       <div class="ficha">
@@ -77,7 +78,7 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
               <Galeria fotos={fotos} titulo={d.titulo} />
               {vista && vista.total > fotos.length && (
                 <p class="ficha__nota-galeria">
-                  Aquí ves {fotos.length} de sus {vista.total} páginas. El PDF entero es gratis.
+                  Aquí ves {fotos.length} de sus {vista.total} páginas. En el PDF están todas.
                 </p>
               )}
             </div>
@@ -122,15 +123,14 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
 
           <div class="ficha__compra" data-ficha-compra>
             <p class="ficha__precio">
-              <span class="ficha__cero">0 €</span>
               {
                 conArasaac ? (
                   <span>
                     Gratis siempre, como todo lo que lleva pictogramas de ARASAAC (
-                    <a href={ruta('/quienes-somos/#gratis-siempre')}>por qué</a>). Lo añades a tu mochila y lo descargas desde allí.
+                    <a href={ruta('/licencias/#con-pictogramas-de-arasaac-cc-by-nc-sa-40')}>por qué</a>). Lo añades a tu mochila y lo descargas desde allí.
                   </span>
                 ) : (
-                  <span>Gratis. Lo añades a tu mochila y lo descargas desde allí.</span>
+                  <span>Lo añades a tu mochila y lo descargas desde allí.</span>
                 )
               }
             </p>
@@ -150,7 +150,7 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
                     <span>
                       Añadir a mi mochila{' '}
                       <span class="ficha__peso">
-                        (gratis, {formatoArchivo}
+                        ({formatoArchivo}
                         {peso && `, ${peso}`})
                       </span>
                     </span>
@@ -181,7 +181,7 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
                       <a href="mailto:hola@ideducando.es">hola@ideducando.es</a> y te lo enviamos.
                     </p>
                   </noscript>
-                  {/* Las dos salidas, juntas en el recuadro: el PDF gratis o pedirlo montado, con el formulario
+                  {/* Las dos salidas, juntas en el recuadro: el PDF o pedirlo montado, con el formulario
                       de este material ahí mismo (José, 26/11/2026). */}
                   {pedirMontado && <LoNecesitasMontado producto={`material:${material.id}`} titulo={d.titulo} gratis />}
                 </>
@@ -570,11 +570,6 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
     align-items: center;
     gap: 0.4rem 0.8rem;
     margin-bottom: 0.9rem;
-  }
-
-  .ficha__cero {
-    font: 700 2rem/1 var(--letra-titulos);
-    color: var(--verde-texto);
   }
 
   .ficha__boton {
