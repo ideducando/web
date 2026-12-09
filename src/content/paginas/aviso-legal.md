@@ -1,7 +1,7 @@
 ---
 titulo: "Aviso legal"
 entradilla: "Quién está detrás de esta web y en qué condiciones puedes usarla."
-actualizado: 2026-12-01
+actualizado: 2026-12-09
 borrador: false
 ---
 
@@ -9,7 +9,7 @@ borrador: false
 
 IdEducando ofrece material educativo gratuito e información sobre las oposiciones de Maestros en la Región de Murcia. Para descargar el material pide un correo electrónico; el nombre es opcional.
 
-Hoy no vende nada. En la [tienda](/tienda/) enseñamos lo que preparamos y será de pago, con algunas páginas a la vista y el resto bloqueado. Desde la web no se puede comprar: no hay precios, ni pedidos, ni pagos. Si nos escribes por un producto, te contestamos con información sobre él. Antes de vender cualquier cosa, publicaremos aquí las condiciones de venta.
+En la [tienda](/tienda/) vendemos material en PDF con dibujos y pictogramas propios. La compra se hace en Payhip, la plataforma con la que vendemos, y se rige por las [condiciones de venta](/condiciones-de-venta/). Lo que todavía no está a la venta se enseña con algunas páginas a la vista y el resto bloqueado: si nos escribes por ello, te contestamos con información sobre el producto.
 
 ## La información sobre oposiciones
 

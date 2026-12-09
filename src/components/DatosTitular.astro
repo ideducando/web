@@ -4,11 +4,19 @@
 // de Netlify (TITULAR_NOMBRE, TITULAR_NIF y TITULAR_DOMICILIO) en cada publicación. Si falta alguna,
 // como al construir fuera de Netlify, su línea no sale. Mientras Hacienda no asigne el NIF de la
 // comunidad, TITULAR_NIF vale «en trámite».
+// Las condiciones de venta piden también un teléfono de atención (artículo 97.1.c de la Ley General para
+// la Defensa de los Consumidores y Usuarios): sale de TITULAR_TELEFONO, solo donde se pasa «telefono».
+interface Props {
+  telefono?: boolean;
+}
+
+const { telefono = false } = Astro.props;
 const dato = (clave: string) => (process.env[clave] ?? '').trim();
 const datos = [
   ['Nombre', dato('TITULAR_NOMBRE')],
   ['NIF', dato('TITULAR_NIF')],
   ['Domicilio', dato('TITULAR_DOMICILIO')],
+  ['Teléfono', telefono ? dato('TITULAR_TELEFONO') : ''],
 ].filter(([, valor]) => valor);
 ---
 

@@ -1,6 +1,7 @@
 ---
 // Tarjeta de un producto de la tienda. Lleva a su ficha, donde se ve por dentro y está el botón para
-// escribirnos. El sello «Bloqueado» dice que todavía no está a la venta.
+// comprarlo o para escribirnos. El sello dice el precio si ya está a la venta (estado «a-la-venta»,
+// José, 09/12/2026) y «Bloqueado» si todavía no lo está.
 import Icono from './Icono.astro';
 import { ESTADOS_TIENDA, TIPOS_TIENDA } from '../data/taxonomias';
 import { ruta } from '../lib/rutas';
@@ -15,16 +16,28 @@ const { producto, nivel = 'h3' } = Astro.props;
 const d = producto.data;
 const Titulo = nivel;
 const estado = ESTADOS_TIENDA[d.estado];
+const aLaVenta = d.estado === 'a-la-venta' && Boolean(d.precio);
 ---
 
 <li class={`producto producto--${TIPOS_TIENDA[d.tipo].color}`}>
   <article class="producto__tarjeta">
     <div class="producto__portada">
       <img src={ruta(d.portada)} alt="" width="1200" height="900" loading="lazy" decoding="async" />
-      <span class="producto__sello">
-        <Icono nombre="candado" />
-        Bloqueado
-      </span>
+      {
+        aLaVenta ? (
+          <span class="producto__sello producto__sello--venta">
+            <Icono nombre="descarga" />
+            <span>
+              A la venta · {d.precio}
+            </span>
+          </span>
+        ) : (
+          <span class="producto__sello">
+            <Icono nombre="candado" />
+            Bloqueado
+          </span>
+        )
+      }
     </div>
     <div class="producto__cuerpo">
       <p class="producto__tipo">{TIPOS_TIENDA[d.tipo].nombre}</p>
@@ -127,6 +140,12 @@ const estado = ESTADOS_TIENDA[d.estado];
     font: 700 0.95rem/1.2 var(--letra-titulos);
     box-shadow: 0 2px 0 rgb(30 43 85 / 0.25);
     transform: rotate(-3deg);
+  }
+
+  /* A la venta: amarillo con letra marino (8,2:1). El verde no se usa para texto. */
+  .producto__sello--venta {
+    background: var(--amarillo);
+    color: var(--marino);
   }
 
   .producto__sello :global(svg) {

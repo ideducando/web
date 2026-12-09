@@ -178,9 +178,10 @@ export const TIPOS = {
 } as const satisfies Record<string, Opcion>;
 
 // ---------------------------------------------------------------------------
-// Tienda (src/content/tienda): lo que es o será de pago. Hoy no se vende nada: cada producto
-// enseña una muestra bloqueada y un botón para escribirnos. Nada de la tienda lleva pictogramas
-// de ARASAAC: su licencia no admite el uso comercial (José, 28/10/2026).
+// Tienda (src/content/tienda): lo que es o será de pago. Lo que está «A la venta» se compra en PDF
+// con un enlace a Payhip (José, 09/12/2026); el resto enseña una muestra bloqueada y un botón para
+// escribirnos. Nada de la tienda lleva pictogramas de ARASAAC: su licencia no admite el uso
+// comercial (José, 28/10/2026).
 // ---------------------------------------------------------------------------
 
 /** Qué tipo de producto es. */
@@ -238,6 +239,12 @@ export const PUBLICOS = {
 
 /** En qué punto está cada producto. Se dice tal cual: nada de urgencias falsas. */
 export const ESTADOS_TIENDA = {
+  // Con precio y enlace de compra en su ficha (campos «precio» y «comprar»).
+  'a-la-venta': {
+    nombre: 'A la venta',
+    descripcion: 'Ya se puede comprar en PDF y descargar al momento.',
+    color: 'verde',
+  },
   aprobado: {
     nombre: 'Aprobado',
     descripcion: 'Está terminado y el equipo docente le ha dado el visto bueno. Falta preparar la venta.',
