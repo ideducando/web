@@ -81,6 +81,14 @@ if ((camposMontado !== 0 && !montado) || (montado && !aLaVenta)) {
     `La ficha de la tienda «${producto.id}»: «montado_precio», «montado_envio» y «montado_comprar» van los tres juntos y solo con el estado «a-la-venta».`,
   );
 }
+// Mientras falte el enlace de verdad de Payhip, la ficha lleva «PENDIENTE». La vista previa se construye igual,
+// pero la web publicada no: si se fusiona antes de tiempo, la publicación se para y la web sigue como estaba.
+// CONTEXT lo pone Netlify («production» en main).
+if (process.env.CONTEXT === 'production' && [d.comprar, d.montado_comprar].some((enlace) => enlace?.includes('PENDIENTE'))) {
+  throw new Error(
+    `La ficha de la tienda «${producto.id}»: falta el enlace de Payhip (pone PENDIENTE). Pon el de verdad antes de publicar.`,
+  );
+}
 // Fabricante del montado (Reglamento (UE) 2023/988 de seguridad de los productos): sale de las mismas
 // variables de Netlify que el aviso legal, para no escribir el domicilio en el repositorio.
 const fabricante =
