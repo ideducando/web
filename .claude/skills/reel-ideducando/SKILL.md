@@ -48,7 +48,8 @@ Se repasan antes de escribir el guion y otra vez con las muestras.
   «con los pictogramas que tú decidas» y, siempre que se hable del montaje, que «los pictogramas de ARASAAC son
   gratis y no se pueden comercializar», en la voz y en el texto del post. RORESMO no se nombra. En las escenas solo
   salen dibujos propios de la biblioteca. Lo gratuito sigue gratis.
-- RORESMO, nuestros pictogramas, es un trabajo en construcción: no sale en los reels hasta que José lo diga.
+- RORESMO, nuestros pictogramas, es un trabajo en construcción: no sale en los reels hasta que José lo diga. Lo dijo
+  para «Fiestas sin sobresaltos» (09/12/2026), que enseña su versión con RORESMO; en los demás reels sigue sin salir.
 - Si el reel enseña páginas o portadas con pictogramas de ARASAAC (capturas de la web o del material), el texto
   del post lleva su crédito, porque su licencia (CC BY-NC-SA) lo exige: «Los símbolos pictográficos utilizados son
   propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para ARASAAC (https://arasaac.org), que los
@@ -228,6 +229,7 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
 | «Somos IdEducando» | v1 y v2 (25/11), v3 y v4 (26/11: montado y RORESMO), con música (26/11) | La web por dentro: catálogo, necesidades, Mi mochila, consejos, tienda. |
 | «¿Lo necesitas montado?» | v1 y v2 (02/12; v2: «con los pictogramas de tu elección») | Gratis en la web o montado y enviado a casa, al cole o al centro. Ejemplo en `ejemplos/lo-necesitas-montado`. |
 | «Carta de deseos» | v1 y v2 (04/12; v2: la campana de notificaciones al final). Publicado en Instagram el 04/12 a las 23:10 | La carta de deseos de la web, con sus tres niveles y sus 44 deseos, gratis siempre. Enseña páginas del PDF, con el crédito de ARASAAC en el texto del post. 55 s. Ejemplo en `ejemplos/carta-de-deseos`. |
+| «Fiestas sin sobresaltos» | v1 a v4 (09/12): v2, la versión de pago con RORESMO; v3, presenta RORESMO; v4, ya a la venta | La historia social, la agenda, el plan de descanso y las tarjetas de la fiesta del cole, con pictogramas 3D propios; al final, los precios y cómo comprarlo en el móvil. 73 s. Ejemplo (v4) en `ejemplos/fiestas-sin-sobresaltos`, con `capturar-local.cjs`. |
 
 - 02/12: «no le has puesto ninguna música de fondo» → todos los reels llevan `musica-1.mp3`.
 - 02/12: «La canción suena muy bajo y al principio no se escucha nada» → los niveles de `mezclar.py`: unos 10 dB
@@ -244,6 +246,14 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
 - 02/12, envío: «envío rápido y seguro», sin nombrar empresa ni plazo hasta que se contrate un servicio.
 - 04/12 (carta de deseos v2): al final, «Si no te quieres perder ninguno de nuestros materiales, dale a la campana
   de notificaciones» (José). Esa frase se generó aparte y se pegó en la toma vieja, como explica el paso 4.
+- 09/12 («Fiestas sin sobresaltos»): «no es gratis, va con RORESMO… Ese material no debe llevar Arasaac» (v2) → el
+  reel enseña la versión de pago: ni ARASAAC, ni «gratis», ni su crédito en el post. En la v3, José decidió nombrar
+  RORESMO en este reel. En la v4, «ponerlo como que ya está disponible en nuestra tienda» y «la ruta de cómo tienen
+  que hacer para comprarlo» → los precios con IVA, como en la ficha (el PDF, 2,50 €, y montado, 5,95 € más 8,20 € de
+  envío por Correos), «Precio de lanzamiento» solo en pantalla y los tres pasos en el móvil: entra en ideducando.es,
+  pulsa «Tienda» y elige PDF o montado. Como la tienda aún no estaba publicada, las capturas salieron de la web
+  construida en local (`npm run build`, `dist/` servida en el puerto 4329 y `capturar-local.cjs`). Para no pasar de
+  75 s, salió la frase del cartel de la entrada; las dos frases nuevas se generaron aparte y se pegaron detrás del lema.
 
 ## Si algo falla
 
