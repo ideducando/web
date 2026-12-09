@@ -22,7 +22,7 @@ Nada de lo que vendemos lleva pictogramas de ARASAAC. Lo que los lleva es gratis
 El precio sale en la ficha de cada producto, en euros, y ya lleva el IVA.
 
 - **El PDF** llega por correo y no tiene gastos de envío.
-- **El montado** tiene aparte el gasto de envío, que sale en su ficha y en la página de pago antes de pagar. Solo lo enviamos a la Península y Baleares.
+- **El montado** tiene aparte el gasto de envío, que sale en su ficha y en la página de pago antes de pagar. Lo enviamos a toda España. A Canarias, Ceuta y Melilla el paquete pasa por la aduana: allí Correos te puede cobrar los impuestos de la zona (en Canarias, el IGIC; en Ceuta y Melilla, el IPSI) y su gestión de aduana. Ese gasto no lo cobramos nosotros ni va en el precio.
 
 ## Cómo se compra
 
@@ -40,7 +40,7 @@ El pago con tarjeta lo cobra Stripe, el servicio de pagos con el que trabaja Pay
 
 Para abrir el PDF te basta el navegador o cualquier lector de PDF. Las medidas son para papel A4: imprime al 100 % («Tamaño real») para que las tarjetas salgan del tamaño que dice la ficha.
 
-**El montado, por Correos.** Lo montamos en Cartagena y lo enviamos en un plazo de 7 días desde que pagas. Cuando sale, te avisamos por correo con el número para seguir el envío. Correos suele tardar de 2 a 4 días laborables en entregarlo. Si por algo no pudiéramos enviarlo a tiempo, te escribimos antes: eliges entre esperar o que te devolvamos el dinero.
+**El montado, por Correos.** Lo montamos en Cartagena y lo enviamos en un plazo de 7 días desde que pagas. Cuando sale, te avisamos por correo con el número para seguir el envío. Correos suele tardar de 2 a 4 días laborables en entregarlo; a Canarias, Ceuta y Melilla, algo más, por la aduana. Si por algo no pudiéramos enviarlo a tiempo, te escribimos antes: eliges entre esperar o que te devolvamos el dinero.
 
 ## Si cambias de idea
 

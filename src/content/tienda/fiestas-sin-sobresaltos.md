@@ -6,7 +6,7 @@ para: [docentes, familias]
 edades: "De 3 a 12 años"
 formatos:
   - "PDF para descargar al momento e imprimir, en casa o en el cole"
-  - "Ya montado, con las hojas plastificadas y el velcro puesto, y enviado a casa por Correos (Península y Baleares)"
+  - "Ya montado, con las hojas plastificadas y el velcro puesto, y enviado a casa por Correos a toda España"
 tabla:
   tipo: papel
   formato: "PDF de 18 páginas (A4 vertical), para imprimir"
@@ -15,11 +15,11 @@ tabla:
   encuadernacion: "Sin encuadernar. Las tarjetas para llevar van unidas con una anilla de 3 cm"
 estado: a-la-venta
 precio: "2,50 €"
-comprar: "https://payhip.com/b/PENDIENTE"
+comprar: "https://payhip.com/b/v5Q0y"
 precio_nota: "Precio de lanzamiento: es nuestro primer material a la venta"
 montado_precio: "5,95 €"
 montado_envio: "8,20 €"
-montado_comprar: "https://payhip.com/b/PENDIENTE-MONTADO"
+montado_comprar: "https://payhip.com/b/vXabP"
 portada: /tienda/fiestas-sin-sobresaltos/portada.webp
 portada_alt: "Portada de «Fiestas sin sobresaltos»: un niño baila contento en un escenario con telón rojo, banderines de colores e instrumentos de música. Abajo, unos cascos y un niño que se tapa los oídos con los ojos cerrados. Un sello amarillo dice «Con plan de descanso»."
 orientacion: vertical
