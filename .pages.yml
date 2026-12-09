@@ -299,10 +299,35 @@ content:
         required: true
         options:
           values:
+            - { name: a-la-venta, label: "A la venta (con precio y enlace de Payhip)" }
             - { name: aprobado, label: "Aprobado por el equipo docente" }
             - { name: en-revision, label: "Hecho, en revisión" }
             - { name: en-preparacion, label: En preparación }
             - { name: en-estudio, label: En estudio }
+      - name: precio
+        label: Precio del PDF, con IVA
+        type: string
+        description: "Solo si está a la venta. Así: 4,90 €"
+      - name: comprar
+        label: Enlace de compra en Payhip
+        type: string
+        description: "Solo si está a la venta. El enlace del producto en Payhip, por ejemplo https://payhip.com/b/AbCd"
+      - name: precio_nota
+        label: Nota junto al precio
+        type: string
+        description: "Opcional. Por ejemplo: Precio de lanzamiento: es nuestro primer material a la venta. Nunca un precio tachado."
+      - name: montado_precio
+        label: Precio montado, con IVA
+        type: string
+        description: "Solo si se vende montado. Así: 5,95 €"
+      - name: montado_envio
+        label: Envío del montado
+        type: string
+        description: "Solo si se vende montado. Así: 8,20 €"
+      - name: montado_comprar
+        label: Enlace de compra del montado en Payhip
+        type: string
+        description: "Solo si se vende montado. El enlace de su producto físico en Payhip"
       - name: portada
         label: Portada (1200 × 900)
         type: image

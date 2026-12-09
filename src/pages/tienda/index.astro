@@ -3,6 +3,9 @@
 // Hoy no se vende nada: cada producto lleva un botón para escribirnos (José, 04/11/2026).
 // Desde el 07/12/2026 está vacía mientras el equipo revisa cada producto, y cada uno vuelve cuando se revise
 // (José): mientras no haya ninguno, la página dice que los estamos revisando y deja el «Escríbenos».
+// Desde el 09/12/2026 (José) un producto puede estar a la venta (estado «a-la-venta»): se compra en PDF con
+// el enlace de Payhip de su ficha. Si hay alguno, la página cuenta cómo se compra y deja de decir que no
+// vendemos nada; la página se indexa para que el buscador de la web y los de internet la encuentren.
 import Base from '../../layouts/Base.astro';
 import Intro from '../../components/Intro.astro';
 import Icono from '../../components/Icono.astro';
@@ -13,20 +16,24 @@ import { ruta } from '../../lib/rutas';
 
 const productos = await productosOrdenados();
 const hayProductos = productos.length > 0;
+const enVenta = productos.filter((p) => p.data.estado === 'a-la-venta').length;
+const hayVenta = enVenta > 0;
+const todoEnVenta = hayVenta && enVenta === productos.length;
+// Montado y enviado a casa (José, 09/12/2026): algunos productos se compran también montados.
+const hayMontado = productos.some((p) => p.data.estado === 'a-la-venta' && Boolean(p.data.montado_comprar));
+
+const entradilla = hayVenta
+  ? `Aquí está lo que hacemos con dibujos y pictogramas propios. De cada producto te enseñamos la portada y algunas páginas. Lo que está a la venta lo compras en PDF y te llega al correo al momento.${hayMontado ? ' Si su ficha lo ofrece, también lo compras montado y te lo enviamos a casa.' : ''}${todoEnVenta ? '' : ' De lo demás, escríbenos y te contamos cómo va.'}`
+  : hayProductos
+    ? 'Aquí está lo que preparamos y será de pago. Todavía no vendemos nada: de cada cosa te enseñamos la portada y algunas páginas, y el resto va bloqueado. Si algo te interesa, escríbenos y te contamos cómo va.'
+    : 'Aquí estará lo que preparamos y será de pago. Todavía no vendemos nada. Si algo te interesa, escríbenos y te contamos cómo va.';
+const descripcion = hayVenta
+  ? `Material de IdEducando con dibujos y pictogramas propios, en PDF para descargar al momento${hayMontado ? ' o ya montado' : ''}. Lo que lleva pictogramas de ARASAAC no está aquí: es gratis y lo tienes en Materiales.`
+  : 'Lo que estamos preparando y será de pago: historias sociales, cuadernos, kits para montar y asesorías. Todavía no vendemos nada: escríbenos si algo te interesa.';
 ---
 
-<Base
-  titulo="Tienda"
-  indexable={false}
-  descripcion="Lo que estamos preparando y será de pago: historias sociales, cuadernos, kits para montar y asesorías. Todavía no vendemos nada: escríbenos si algo te interesa."
->
-  <Intro
-    titulo="Tienda"
-    entradilla={hayProductos
-      ? 'Aquí está lo que preparamos y será de pago. Todavía no vendemos nada: de cada cosa te enseñamos la portada y algunas páginas, y el resto va bloqueado. Si algo te interesa, escríbenos y te contamos cómo va.'
-      : 'Aquí estará lo que preparamos y será de pago. Todavía no vendemos nada. Si algo te interesa, escríbenos y te contamos cómo va.'}
-    camino={[{ texto: 'Tienda' }]}
-  />
+<Base titulo="Tienda" indexable={hayVenta} descripcion={descripcion}>
+  <Intro titulo="Tienda" entradilla={entradilla} camino={[{ texto: 'Tienda' }]} />
 
   <section class="contenedor tienda-aviso" aria-labelledby="titulo-gratis-siempre">
     <div class="aviso aviso--ok">
@@ -70,32 +77,67 @@ const hayProductos = productos.length > 0;
 
   <section class="seccion seccion--blanca" aria-labelledby="titulo-como-funciona">
     <div class="contenedor">
-      <h2 id="titulo-como-funciona"><span class="subrayado">Cómo funciona, por ahora</span></h2>
-      <ol class="rejilla pasos-tienda">
-        {
-          hayProductos && (
+      <h2 id="titulo-como-funciona"><span class="subrayado">{hayVenta ? 'Cómo se compra' : 'Cómo funciona, por ahora'}</span></h2>
+      {
+        hayVenta ? (
+          <ol class="rejilla pasos-tienda">
             <li class="posit posit--amarillo">
               <h3>Mira por dentro</h3>
               <p>Entra en cada producto y pasa las fotos. Las páginas bloqueadas se ven borrosas a propósito.</p>
             </li>
-          )
-        }
-        <li class="posit posit--verde">
-          <h3>Escríbenos</h3>
-          <p>
-            {hayProductos ? 'Pulsa «Ponte en contacto con nosotros» o escribe a' : 'Escribe a'}{' '}
-            <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>. Cuéntanos qué te interesa y en qué formato.
-          </p>
-        </li>
-        <li class="posit posit--morado">
-          <h3>Te contestamos</h3>
-          <p>Te contamos qué tenemos, en qué punto está y cuándo saldrá. Tu correo solo lo usamos para contestarte.</p>
-        </li>
-        <li class="posit posit--coral">
-          <h3>Lo que pedís va primero</h3>
-          <p>Con vuestros mensajes decidimos qué terminamos antes. Cuando algo salga a la venta, lo diremos aquí.</p>
-        </li>
-      </ol>
+            <li class="posit posit--verde">
+              <h3>Compra el PDF</h3>
+              <p>
+                Pulsa «Comprar el PDF». Pagas con tarjeta en Payhip, la tienda que cobra por nosotros. Antes, lee las{' '}
+                <a href={ruta('/condiciones-de-venta/')}>condiciones de venta</a>.
+              </p>
+            </li>
+            <li class="posit posit--morado">
+              <h3>Te llega al correo</h3>
+              <p>Al momento recibes un correo con el enlace para descargarlo. Lo imprimes las veces que lo necesites en tu aula o en casa.</p>
+            </li>
+            <li class="posit posit--coral">
+              <h3>¿Lo quieres montado?</h3>
+              {hayMontado ? (
+                <p>
+                  Si la ficha lo ofrece, pulsa «Comprar montado»: lo imprimimos, lo plastificamos y te lo enviamos por
+                  Correos. Si no, pídelo con «¿Lo necesitas montado?» y te escribimos. Si tienes dudas, escribe a{' '}
+                  <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.
+                </p>
+              ) : (
+                <p>
+                  Pídelo en la ficha con «¿Lo necesitas montado?» y te escribimos. Si tienes dudas, escribe a{' '}
+                  <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.
+                </p>
+              )}
+            </li>
+          </ol>
+        ) : (
+          <ol class="rejilla pasos-tienda">
+            {hayProductos && (
+              <li class="posit posit--amarillo">
+                <h3>Mira por dentro</h3>
+                <p>Entra en cada producto y pasa las fotos. Las páginas bloqueadas se ven borrosas a propósito.</p>
+              </li>
+            )}
+            <li class="posit posit--verde">
+              <h3>Escríbenos</h3>
+              <p>
+                {hayProductos ? 'Pulsa «Ponte en contacto con nosotros» o escribe a' : 'Escribe a'}{' '}
+                <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>. Cuéntanos qué te interesa y en qué formato.
+              </p>
+            </li>
+            <li class="posit posit--morado">
+              <h3>Te contestamos</h3>
+              <p>Te contamos qué tenemos, en qué punto está y cuándo saldrá. Tu correo solo lo usamos para contestarte.</p>
+            </li>
+            <li class="posit posit--coral">
+              <h3>Lo que pedís va primero</h3>
+              <p>Con vuestros mensajes decidimos qué terminamos antes. Cuando algo salga a la venta, lo diremos aquí.</p>
+            </li>
+          </ol>
+        )
+      }
     </div>
   </section>
 </Base>

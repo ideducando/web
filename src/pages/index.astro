@@ -19,8 +19,11 @@ const necesidades = Object.entries(NECESIDADES)
   .filter(([clave]) => (cuentaNecesidades.get(clave) ?? 0) > 0)
   .map(([clave, n]) => ({ clave, ...n, cuenta: cuentaNecesidades.get(clave) ?? 0 }));
 
-// En la tienda: lo que preparamos y será de pago, con la muestra bloqueada.
+// En la tienda: lo que preparamos y será de pago, con la muestra bloqueada. Desde el 09/12/2026 (José), si algo
+// está a la venta, el bloque lo dice en lugar de «Todavía no vendemos nada».
 const tienda = (await productosOrdenados()).slice(0, 3);
+const tiendaEnVenta = tienda.some((p) => p.data.estado === 'a-la-venta');
+const tiendaMontado = tienda.some((p) => p.data.estado === 'a-la-venta' && Boolean(p.data.montado_comprar));
 
 const consejos = (await getCollection('consejos'))
   .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
@@ -114,14 +117,15 @@ const consejos = (await getCollection('consejos'))
       <section class="seccion" aria-labelledby="titulo-tienda">
         <div class="contenedor">
           <div class="cabecera-seccion">
-            <h2 id="titulo-tienda">Lo que preparamos para la tienda</h2>
+            <h2 id="titulo-tienda">{tiendaEnVenta ? 'En la tienda' : 'Lo que preparamos para la tienda'}</h2>
             <a class="flecha" href={ruta('/tienda/')}>
               Ver toda la tienda
             </a>
           </div>
           <p class="entradilla">
-            Historias sociales, cuadernos y kits para montar. Todavía no vendemos nada: mira las muestras y escríbenos
-            si algo te interesa.
+            {tiendaEnVenta
+              ? `Material con dibujos y pictogramas propios, en PDF para descargar al momento${tiendaMontado ? ' o ya montado y enviado a casa' : ''}. Mira las muestras antes de comprar.`
+              : 'Historias sociales, cuadernos y kits para montar. Todavía no vendemos nada: mira las muestras y escríbenos si algo te interesa.'}
           </p>
           <ul class="rejilla">
             {tienda.map((p) => (

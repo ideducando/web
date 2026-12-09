@@ -9,7 +9,10 @@ export function materialSeMonta(material: Material): boolean {
   return material.data.pasos.length > 0 && existeArchivo(material.data.archivo);
 }
 
-/** En la tienda: en todo, menos en la asesoría por videollamada, que no se monta. */
+/**
+ * En la tienda: en todo, menos en la asesoría por videollamada, que no se monta, y en lo que ya se vende
+ * montado con su precio y su enlace (José, 09/12/2026), que se compra con «Comprar montado».
+ */
 export function productoSeMonta(producto: Producto): boolean {
-  return producto.data.tipo !== 'asesoria';
+  return producto.data.tipo !== 'asesoria' && !producto.data.montado_comprar;
 }

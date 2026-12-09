@@ -79,8 +79,9 @@ const paginas = defineCollection({
   }),
 });
 
-// Tienda: lo que es o será de pago. Hoy no se vende nada (José, 04/11/2026): cada ficha enseña la portada,
-// alguna página de muestra y el resto bloqueado, y un botón para escribirnos. Nada lleva pictogramas de ARASAAC.
+// Tienda: lo que es o será de pago (José, 04/11/2026): cada ficha enseña la portada, alguna página de muestra y
+// el resto bloqueado. Lo que está «A la venta» lleva su precio y el botón para comprarlo en Payhip (José,
+// 09/12/2026); lo demás, un botón para escribirnos. Nada lleva pictogramas de ARASAAC.
 // Las imágenes de las muestras las hace herramientas/tienda.mjs desde la carpeta privada de las fuentes de pago.
 const tienda = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/tienda' }),
@@ -93,6 +94,23 @@ const tienda = defineCollection({
     // Cómo se podrá conseguir: descarga, kit para montar, ya montado, en papel…
     formatos: z.array(z.string()).min(1),
     estado: z.enum(claves(ESTADOS_TIENDA)),
+    // A la venta (José, 09/12/2026): el precio final del PDF, con IVA, como lo ve quien compra («4,90 €»),
+    // y el enlace del producto en Payhip, que cobra con tarjeta (Stripe) y manda el PDF por correo. Es un
+    // enlace normal: la web no carga código de Payhip ni pone cookies. Los dos van juntos y solo con el
+    // estado «a-la-venta» (lo comprueba src/pages/tienda/[id].astro al construir).
+    precio: opcional(z.string().regex(/^\d{1,3},\d{2} €$/, 'El precio va así: «4,90 €».').optional()),
+    comprar: opcional(z.string().url().startsWith('https://payhip.com/', 'El enlace de compra es el de Payhip.').optional()),
+    // Una nota corta junto al precio, como «Precio de lanzamiento» (José, 09/12/2026: «por ser nuestro primer
+    // material»). Nunca un precio tachado: solo se puede tachar un precio que de verdad se haya cobrado antes.
+    precio_nota: opcional(z.string().min(5).max(120).optional()),
+    // Montado y enviado a casa (José, 09/12/2026): el precio con IVA, el envío y el enlace de su producto
+    // físico en Payhip, que cobra con tarjeta y pide la dirección. Van los tres juntos y solo con el estado
+    // «a-la-venta». Lo que se vende montado no lleva «¿Lo necesitas montado?» (src/lib/montado.ts).
+    montado_precio: opcional(z.string().regex(/^\d{1,3},\d{2} €$/, 'El precio va así: «5,95 €».').optional()),
+    montado_envio: opcional(z.string().regex(/^\d{1,3},\d{2} €$/, 'El envío va así: «8,20 €».').optional()),
+    montado_comprar: opcional(
+      z.string().url().startsWith('https://payhip.com/', 'El enlace de compra es el de Payhip.').optional(),
+    ),
     // Portada de 1200 × 900, nítida. Dentro de public/, por ejemplo /tienda/ortografia-por-reglas/portada.webp.
     portada: z.string(),
     portada_alt: z.string().min(10),

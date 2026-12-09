@@ -1,7 +1,7 @@
 ---
 titulo: "Privacidad"
 entradilla: "Esta web no te sigue: no usa cookies de seguimiento y cuenta las visitas sin saber quién eres. Aquí te contamos qué datos tratamos y para qué."
-actualizado: 2026-12-04
+actualizado: 2026-12-09
 borrador: false
 ---
 
@@ -11,6 +11,7 @@ borrador: false
 - El boletín solo te llega si lo pides: marcando su casilla o con el botón del correo del material, y confirmándolo siempre en nuestra web.
 - Los correos los envía Brevo, por encargo nuestro, desde servidores de la Unión Europea.
 - «¿Lo necesitas montado?» nos manda tu nombre y tu correo o tu teléfono para ponernos en contacto contigo. Solo para eso.
+- Si compras un PDF, la compra la gestiona Payhip y el pago lo cobra Stripe. Nosotros no vemos los datos de tu tarjeta.
 - No hay cuentas ni contraseñas.
 - Las valoraciones con estrellas son anónimas: solo guardamos cuántas estrellas recibe cada material.
 - No hay cookies de seguimiento. Contamos las visitas con Umami, sin cookies y sin saber quién eres.
@@ -54,6 +55,20 @@ En las fichas del material que hay que montar y en la [tienda](/tienda/) puedes 
 **Quién los trata.** La web no los guarda: nos llegan en un correo a hola@ideducando.es. Ese correo lo envía Brevo, por encargo nuestro, como explicamos en el apartado anterior, y lo recibimos en nuestro buzón de Zoho Mail, con servidores en la Unión Europea. No vendemos ni cedemos tus datos.
 
 **Cuánto tiempo.** Mientras atendemos tu petición, y como mucho un año. Después borramos el correo. Brevo borra al mes el registro del envío.
+
+## Si compras en la tienda
+
+Lo que vendemos en la [tienda](/tienda/), en PDF o montado, se compra en Payhip, la plataforma con la que vendemos. Desde nuestra web solo hay un enlace a su tienda: no carga nada de Payhip ni pone cookies. La tienda de Payhip es otra web, con su propia [política de privacidad y cookies](https://payhip.com/privacy).
+
+**Qué datos.** Tu correo, tu nombre si lo escribes, el país desde el que compras (para aplicar el IVA que toca), lo que compras, lo que pagas y tu respuesta a la casilla de la descarga. Si compras algo montado, también tu nombre y la dirección de envío, y tu teléfono si lo escribes. Los datos de tu tarjeta los trata Stripe: nosotros no los vemos.
+
+**Para qué.** Para venderte lo que compras y hacértelo llegar, para la facturación y la contabilidad, y para atenderte si algo va mal. No te apuntamos a ninguna lista ni te mandamos publicidad por haber comprado.
+
+**Base legal.** El contrato de compra (artículo 6.1.b del RGPD) y las obligaciones fiscales y contables que tenemos que cumplir (artículo 6.1.c del RGPD).
+
+**Quién los trata.** Payhip Ltd (Londres, Reino Unido) lleva la tienda, el cobro y la descarga, por encargo nuestro. El Reino Unido tiene una decisión de adecuación de la Comisión Europea, renovada hasta el 27 de diciembre de 2031: protege los datos como la Unión Europea. El pago con tarjeta lo cobra Stripe, a través de Stripe Payments Europe, Ltd. (Dublín, Irlanda), como explica su [aviso de privacidad](https://stripe.com/es/privacy). Para enviarte lo montado, damos tu nombre, tu dirección y, si lo has escrito, tu teléfono a Correos (Sociedad Estatal Correos y Telégrafos, S.A., S.M.E.), que lo entrega. Fuera de eso, no vendemos ni cedemos tus datos.
+
+**Cuánto tiempo.** Los datos de cada compra, el tiempo que piden las leyes fiscales: cuatro años como regla (artículo 66 de la Ley General Tributaria), o más si otra ley lo exige.
 
 ## Las valoraciones con estrellas
 
