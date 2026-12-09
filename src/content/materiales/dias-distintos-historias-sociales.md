@@ -10,7 +10,7 @@ formato: "PDF imprimible (A4)"
 paginas: 13
 archivo: /descargas/dias-distintos-historias-sociales.pdf
 portada: /portadas/dias-distintos-historias-sociales.webp
-portada_alt: "Portada del material: un calendario con seis días de colores marcados con una estrella y un dibujo cada uno: una alarma, una persona nueva, una fiesta, la lluvia, un autobús y un reloj"
+portada_alt: "Portada del material: un calendario con seis días de colores marcados con una estrella y un pictograma cada uno: una alarma, una maestra nueva, una fiesta, la lluvia, un autobús de excursión y un reloj"
 tiempo: "50 minutos para imprimir, plastificar, recortar y pegar el velcro (hacer las fotos, aparte)"
 necesitas:
   - "7 hojas de cartulina blanca A4 de 160 g (o folios normales, si tu impresora no admite cartulina): 6 para historias y 1 para tarjetas"
@@ -22,9 +22,9 @@ necesitas:
   - "Impresora, mejor a color: cada historia tiene su color y la estrella amarilla avisa del cambio"
   - "1 par de cascos para el ruido, si el alumno o la alumna ya los usa"
 imprimir:
-  - "Páginas 2 a 7 (las seis historias) y 9 (las tarjetas): en cartulina, a color."
+  - "Páginas 2 a 7 (las seis historias) y 10 (las tarjetas): en cartulina, a color."
   - "Imprime al 100 % («Tamaño real»), sin «Ajustar a la página», para que las tarjetas midan 44 × 21 mm y 60 × 23 mm y quepan en la agenda."
-  - "Página 8 (plantilla): en folio, para escribir las tuyas. Las páginas 10 a 13 se leen en pantalla; imprime la 12 para anotar cómo va y la 13 para casa."
+  - "Páginas 8 y 9 (los pasos y la plantilla en blanco): en folio, para escribir las tuyas. Las páginas 11 a 13 se leen en pantalla; imprime la 12 para anotar cómo va y la 13 para casa."
 pasos:
   - "Imprime las historias que vayas a usar y la hoja de tarjetas en cartulina, a color y al 100 %."
   - "Antes de plastificar, pega en cada historia la foto del sitio. En las tarjetas en blanco, pega el pictograma y escribe la palabra que necesites."
@@ -53,14 +53,14 @@ fuentes:
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-10-19
-actualizado: 2026-12-06
+actualizado: 2026-12-09
 destacado: true
 borrador: false
 ---
 
 ## Para qué sirve
 
-La [agenda visual](/material-gratuito/agenda-visual-semanal/) ayuda en los días normales. Este kit es para los días distintos: un simulacro, una sustitución, una excursión, una fiesta, un recreo sin patio o un cambio de horario. Saber antes qué va a pasar da seguridad a muchos alumnos y alumnas con TRASTORNO DEL ESPECTRO AUTISTA (TEA) y a cualquiera que lleve mal los cambios.
+La [agenda visual](/material-gratuito/agenda-visual-semanal/) ayuda en los días normales. Este kit es para los días distintos: un simulacro, una sustitución, una excursión, una fiesta, un recreo sin patio o un cambio de horario. Para aquellos alumnos y alumnas que lleven mal los cambios, saber antes qué va a pasar les va a dar seguridad.
 
 Cada historia cuenta el día en primera persona, con frases cortas y pictogramas, para leerla varias veces antes. Describe qué pasa, dónde, quién está y cómo se sienten otras personas, y deja para el final un plan sencillo que el alumno o la alumna elige.
 
@@ -68,10 +68,10 @@ Cada historia cuenta el día en primera persona, con frases cortas y pictogramas
 
 1. **Seis historias**, una por hoja: «Hoy hay un simulacro», «Hoy viene otra seño u otro profe», «Nos vamos de excursión», «Hoy hay fiesta en el cole», «Hoy no salimos al patio» y «Hoy cambia mi horario».
 2. En cada historia, **un hueco para la fecha**, cinco estrellas para colorear cada vez que la leéis, el recuadro **«Mi plan»** para rodear una o dos ideas que le ayudan y un espacio para **una foto de vuestro cole**.
-3. **Una plantilla en blanco**, «Mi historia de un día distinto», con pautas al margen para escribir las tuyas.
+3. **Los pasos para escribir tu propia historia**, en un cuadro y con ejemplos del kit, y en otra hoja **una plantilla en blanco**, «Mi historia de un día distinto», para completarla siguiendo esos pasos.
 4. **25 tarjetas «Hoy hay un cambio»** en dos tamaños, que encajan en las casillas de la agenda visual de IdEducando: la estrella amarilla avisa de que hoy hay algo distinto.
-5. **Guía para docentes**: qué es una historia social, cómo leerlas y escribirlas, errores frecuentes, ideas para adaptarlas y una tabla para anotar cómo va.
-6. **Nota para las familias**, con un mensaje del cole para rellenar.
+5. **Guía para docentes**: qué es una historia social, cómo están escritas, ideas para adaptarlas y una tabla para anotar cómo va.
+6. **Nota para las familias**, con ideas para preparar en casa esos días.
 
 ## Cómo usarlo
 
@@ -102,4 +102,4 @@ El Diseño Universal para el Aprendizaje (DUA) propone ofrecer varias formas de 
 
 ## Sobre los pictogramas
 
-La estrella, la agenda y los dibujos de las cabeceras son de IdEducando. Los pictogramas son de [ARASAAC](https://arasaac.org) y su licencia (CC BY-NC-SA) pide citarlos, como ya hace el material. Por esa licencia, este material no se puede vender.
+La estrella y la agenda son de IdEducando. Los pictogramas, también los de cada día en las cabeceras, el calendario de la portada y la nota para las familias, son de [ARASAAC](https://arasaac.org) y su licencia (CC BY-NC-SA) pide citarlos, como ya hace el material. Por esa licencia, este material no se puede vender.
