@@ -82,8 +82,11 @@
         margin-bottom: 6mm;
       }
 
+      /* La frase de debajo del título, más grande para que se lea bien (Marta, 08/12/2026) */
       .portada__subtitulo {
-        max-width: 128mm;
+        max-width: 150mm;
+        font-size: 20pt;
+        line-height: 1.28;
       }
 
       .portada__pie {
@@ -100,7 +103,7 @@
         position: absolute;
         z-index: 2;
         left: 21mm;
-        top: 131mm;
+        top: 139mm;
         width: 168mm;
         padding: 9mm 6mm 6mm;
         border: 1.2mm solid var(--marino);
@@ -180,9 +183,12 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 17mm;
-        height: 17mm;
-        transform: translate(-50%, -46%);
+        width: 16mm;
+        height: 16mm;
+        padding: 0.6mm;
+        border-radius: 2.4mm;
+        background: #fff;
+        transform: translate(-50%, -44%);
       }
 
       .dia-cal--distinto .estrellita {
@@ -243,6 +249,17 @@
       .icono-historia svg {
         width: 15mm;
         height: 15mm;
+      }
+
+      /* En las historias, la cabecera lleva el pictograma de ARASAAC de ese día, el mismo de su tarjeta */
+      .icono-historia--picto {
+        border-radius: 4.2mm;
+        background: #fff;
+      }
+
+      .icono-historia--picto img {
+        width: 17mm;
+        height: 17mm;
       }
 
       .cabecera .antetitulo {
@@ -447,7 +464,7 @@
         border-radius: 2mm;
       }
 
-      .opciones .otra span {
+      .opciones .otra div span {
         display: block;
         height: 5mm;
         margin-top: 1mm;
@@ -487,119 +504,149 @@
         color: var(--suave);
       }
 
-      /* ---------- Plantilla ---------- */
-      .plantilla {
+      /* ---------- Pasos para escribir una historia propia ----------
+         Marta (08/12/2026): los pasos van en un cuadro, en su hoja, y la plantilla en blanco, en la siguiente. */
+      .pasos-historia {
         display: flex;
         flex-direction: column;
         height: 258mm;
       }
 
-      .rejilla-plantilla {
-        flex: 1;
-        display: grid;
-        grid-template-columns: 46mm minmax(0, 1fr);
-        grid-template-rows: auto auto auto repeat(7, minmax(16mm, 1fr)) auto;
-        gap: 2mm 5mm;
+      .pasos-intro {
+        margin: 0 0 3mm;
+        font-size: 11.5pt;
+        line-height: 1.35;
       }
 
-      .pauta {
+      .cuadro-pasos {
+        flex: 1;
         display: flex;
+        flex-direction: column;
+        padding: 4mm 5mm 3mm;
+        border: 0.9mm solid var(--amarillo);
+        border-radius: 5mm;
+        background: #fff;
+      }
+
+      .cuadro-pasos__pautas {
+        margin: 0 0 2mm;
+        padding: 2.6mm 3.5mm;
+        border-radius: 3mm;
+        background: var(--amarillo-tinte);
+        font-size: 10.5pt;
+        line-height: 1.38;
+      }
+
+      .lista-pasos {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .lista-pasos li {
+        display: grid;
+        grid-template-columns: 22mm minmax(0, 1fr);
         align-items: center;
-        padding: 1.4mm 2.6mm;
-        border-radius: 2.5mm;
-        background: var(--crema);
-        font-size: 8.4pt;
-        line-height: 1.28;
+        gap: 4mm;
+        margin: 0;
+        padding: 1.8mm 0;
+        border-bottom: 0.3mm solid var(--linea);
+        font-size: 11pt;
+        line-height: 1.3;
+      }
+
+      .lista-pasos li:last-child {
+        border-bottom: 0;
+      }
+
+      .lista-pasos .marca {
+        justify-self: center;
+        display: grid;
+        place-items: center;
+        min-width: 9mm;
+        height: 9mm;
+        padding: 0 2.4mm;
+        border-radius: 4.5mm;
+        background: var(--amarillo);
+        font-family: var(--titulos);
+        font-weight: 800;
+        font-size: 11.5pt;
+        white-space: nowrap;
+      }
+
+      .lista-pasos .marca--texto {
+        border: 0.5mm solid var(--amarillo);
+        background: var(--amarillo-tinte);
+        font-size: 9.5pt;
+      }
+
+      .lista-pasos .ejemplo {
+        display: block;
+        margin-top: 0.6mm;
+        font-size: 10pt;
         color: var(--suave);
       }
 
-      .pauta b {
-        color: var(--marino);
-      }
-
-      .pauta--general {
-        grid-column: 1 / -1;
-        font-size: 9pt;
-        border-left: 1.4mm solid var(--amarillo);
-      }
-
+      /* ---------- Plantilla en blanco: como una historia, para completarla siguiendo los pasos ---------- */
       .titulo-vacio {
         display: flex;
         align-items: flex-end;
-        height: 12mm;
+        gap: 3mm;
+        margin: 0 0 2.5mm;
+        font-family: var(--titulos);
+        font-weight: 700;
+        font-size: 14pt;
       }
 
       .titulo-vacio span {
         flex: 1;
+        height: 9mm;
         border-bottom: 0.45mm solid var(--marino);
       }
 
-      .paso-vacio {
+      .marco-picto--vacio {
+        border-style: dashed;
+      }
+
+      .plantilla .paso {
+        grid-template-columns: 17mm minmax(0, 1fr);
+        min-height: 17mm;
+      }
+
+      .plantilla .marco-picto {
+        width: 17mm;
+        height: 17mm;
+      }
+
+      .plantilla .camino::before {
+        left: 8mm;
+        top: 8.5mm;
+        bottom: 8.5mm;
+      }
+
+      .marco-picto .num {
+        position: absolute;
+        left: -2.4mm;
+        top: -2.4mm;
         display: grid;
-        grid-template-columns: 16mm minmax(0, 1fr);
-        align-items: center;
-        gap: 4mm;
+        place-items: center;
+        width: 6.6mm;
+        height: 6.6mm;
+        border-radius: 50%;
+        background: var(--amarillo);
+        font-family: var(--titulos);
+        font-weight: 800;
+        font-size: 10pt;
       }
 
-      .paso-vacio .marco-picto {
-        width: 16mm;
-        height: 16mm;
-        border: 0.5mm dashed var(--suave);
-        border-radius: 3.5mm;
-      }
-
-      .paso-vacio .renglones span {
+      .renglones span {
         display: block;
-        height: 7.5mm;
+        height: 8.5mm;
         border-bottom: 0.35mm solid var(--marino);
-      }
-
-      .plantilla .cuando {
-        margin: 0;
-        font-size: 11pt;
-      }
-
-      .plantilla .cuando .linea {
-        width: 38mm;
-      }
-
-      .plantilla .cuando .leido {
-        font-size: 9pt;
-      }
-
-      .plantilla .cuando .leido svg {
-        width: 5.4mm;
-        height: 5.4mm;
-      }
-
-      .plantilla .cierre {
-        margin: 0;
-        grid-template-columns: minmax(0, 1fr) 36mm;
-        gap: 3mm;
-      }
-
-      .plantilla .plan {
-        padding: 2.2mm 3mm 2.6mm;
-      }
-
-      .plantilla .opciones {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-top: 1.8mm;
-      }
-
-      .plantilla .opciones li {
-        min-height: 13mm;
-        padding: 1mm 2mm;
-      }
-
-      .plantilla .opciones .dibujo {
-        width: 11mm;
-        height: 11mm;
-      }
-
-      .plantilla .foto {
-        padding: 2mm;
-        font-size: 9pt;
       }
 
       /* ---------- Tarjetas ---------- */
@@ -778,27 +825,9 @@
         margin-top: 0.9em;
       }
 
-      .guia .caja {
-        padding: 3mm 4mm;
-      }
-
-      .guia .caja h3 {
-        font-size: 11.5pt;
-        margin-bottom: 1.5mm;
-      }
-
       .guia ol li,
       .guia ul li {
         margin-bottom: 0.9mm;
-      }
-
-      .tipos-frases th[scope='row'] {
-        white-space: nowrap;
-      }
-
-      .tipos-frases td,
-      .tipos-frases th {
-        font-size: 9.5pt;
       }
 
       .registro td {
@@ -866,61 +895,14 @@
         line-height: 1.2;
       }
 
-      .mini-iconos svg {
-        width: 13mm;
-        height: 13mm;
+      .mini-iconos img {
+        display: block;
+        width: 14mm;
+        height: 14mm;
         margin: 0 auto 1mm;
-      }
-
-      .recuadro {
-        margin-top: 3mm;
-        padding: 3mm 4mm;
-        border: 0.45mm dashed var(--suave);
-        border-radius: 3mm;
-      }
-
-      .recuadro h2 {
-        margin-top: 0;
-      }
-
-      .casillas {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.2mm 6mm;
-        margin: 0 0 2mm;
-        padding: 0;
-        list-style: none;
-        font-size: 11pt;
-      }
-
-      .casillas li {
-        display: flex;
-        align-items: center;
-        gap: 2.4mm;
-        margin: 0;
-      }
-
-      .casillas li::before {
-        content: '';
-        flex: none;
-        width: 4.6mm;
-        height: 4.6mm;
-        border: 0.45mm solid var(--marino);
-        border-radius: 1mm;
-      }
-
-      .renglon-etiqueta {
-        display: flex;
-        align-items: flex-end;
-        gap: 2mm;
-        margin: 0 0 1mm;
-        font-size: 11pt;
-      }
-
-      .renglon-etiqueta span {
-        flex: 1;
-        height: 7mm;
-        border-bottom: 0.35mm solid var(--linea);
+        padding: 0.5mm;
+        border-radius: 2.2mm;
+        background: #fff;
       }
 
       .familias .creditos {
@@ -957,22 +939,44 @@
     <div id="historias"></div>
 
     <!-- ======================================================================
-         PLANTILLA EN BLANCO
+         PASOS PARA ESCRIBIR UNA HISTORIA PROPIA (en un cuadro, en su hoja)
          ====================================================================== -->
-    <section class="hoja plantilla c-amarillo">
+    <section class="hoja pasos-historia c-amarillo">
       <div class="cabecera">
         <div class="icono-historia" data-icono="estrella"></div>
         <div>
-          <p class="antetitulo">Plantilla para escribir tu propia historia</p>
+          <p class="antetitulo">Historia de un día distinto · Paso a paso</p>
+          <h1>Cómo escribir tu propia historia</h1>
+        </div>
+        <img src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
+      </div>
+      <div class="franja"></div>
+      <p class="pasos-intro">
+        Sigue estos pasos para completar la plantilla de la hoja siguiente. Los ejemplos son de las historias de este kit.
+      </p>
+      <div class="cuadro-pasos">
+        <p class="cuadro-pasos__pautas" id="pautas-generales"></p>
+        <ol class="lista-pasos" id="lista-pasos"></ol>
+      </div>
+      <p class="atribucion">Pautas basadas en los criterios de Carol Gray (versión 10.4, 2023). La estrella es de IdEducando.</p>
+    </section>
+
+    <!-- ======================================================================
+         PLANTILLA EN BLANCO (se completa con los pasos de la hoja anterior)
+         ====================================================================== -->
+    <section class="hoja historia plantilla c-amarillo">
+      <div class="cabecera">
+        <div class="icono-historia" data-icono="estrella"></div>
+        <div>
+          <p class="antetitulo">Plantilla · Sigue los pasos de la hoja anterior</p>
           <h1>Mi historia de un día distinto</h1>
         </div>
         <img src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
       </div>
       <div class="franja"></div>
-      <div class="rejilla-plantilla" id="rejilla-plantilla"></div>
       <p class="atribucion">
         Pictograma del calendario: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia CC BY-NC-SA. Propiedad: Gobierno de
-        Aragón. Pautas basadas en los criterios de Carol Gray (versión 10.4, 2023).
+        Aragón. La estrella es de IdEducando.
       </p>
     </section>
 
@@ -1023,9 +1027,9 @@
       <h1>Anticipar los días que cambian la rutina</h1>
       <p id="intro-dias">
         La agenda visual ayuda en los días normales. Este kit es para los días distintos: un simulacro, una sustitución, una
-        excursión, una fiesta, un recreo sin patio o un cambio de horario. Para muchos alumnos y alumnas con TRASTORNO DEL
-        ESPECTRO AUTISTA (TEA), y para cualquiera que lleve mal los cambios, saber antes qué va a pasar da seguridad. Cada
-        historia cuenta el día en primera persona, con frases cortas y pictogramas, para leerla varias veces antes.
+        excursión, una fiesta, un recreo sin patio o un cambio de horario. Para aquellos alumnos y alumnas que lleven mal los
+        cambios, saber antes qué va a pasar les va a dar seguridad. Cada historia cuenta el día en primera persona, con frases
+        cortas y pictogramas, para leerla varias veces antes.
       </p>
 
       <h2>Qué incluye</h2>
@@ -1034,7 +1038,10 @@
           <strong>Seis historias</strong>, una por hoja, con hueco para la fecha, estrellas para colorear cada lectura, «Mi
           plan» y un recuadro para una foto de tu cole.
         </li>
-        <li><strong>Una plantilla en blanco</strong> con pautas al margen para escribir las tuyas.</li>
+        <li>
+          <strong>Los pasos para escribir tu propia historia</strong>, en un cuadro, y <strong>una plantilla en blanco</strong>
+          para completarla.
+        </li>
         <li><strong>25 tarjetas «Hoy hay un cambio»</strong> para la agenda visual, en dos tamaños.</li>
         <li><strong>Esta guía y una nota para las familias.</strong></li>
       </ul>
@@ -1052,75 +1059,6 @@
         Siguen las pautas de lectura fácil de la norma UNE 153101:2018 EX: frases cortas, una idea por frase, presente y
         palabras de uso diario. Usan «a veces» y «normalmente» en lugar de «siempre» y «nunca»: un día puede cambiar algo.
       </p>
-
-      <h2>Cómo y cuándo leerlas</h2>
-      <ol>
-        <li>
-          <strong>Prepárala.</strong> Pega la foto del sitio antes de plastificarla. Escribe la fecha y los huecos con
-          rotulador de pizarra y rodead juntos una o dos ideas de «Mi plan» que ya conozca.
-        </li>
-        <li>
-          <strong>Empieza unos días antes.</strong> Leedla en un momento tranquilo, una o dos veces al día, y colorea una
-          estrella cada vez.
-        </li>
-        <li><strong>Lee despacio.</strong> Señala cada pictograma y deja que pregunte o que vuelva a leerla cuando quiera.</li>
-        <li>
-          <strong>El día del cambio</strong>, repasadla por la mañana y pon la tarjeta «Hoy hay un cambio» en su agenda.
-        </li>
-        <li>
-          <strong>Después, celebrad.</strong> Escribid con la plantilla una historia corta sobre lo que salió bien: Carol Gray
-          propone que al menos la mitad de las historias de cada alumno o alumna celebren sus logros (Gray y otros, 2023).
-        </li>
-        <li><strong>Guárdala</strong> en una carpeta para la próxima vez.</li>
-      </ol>
-
-      <h2>Cómo escribir una propia</h2>
-      <p>
-        Usa la plantilla. Los criterios actuales de Carol Gray (versión 10.4) piden un título, una introducción, un desarrollo
-        y un cierre que respondan a dónde, cuándo, quién, qué, cómo y por qué, y solo dos tipos de frases (Gray y otros, 2023):
-      </p>
-      <table class="tipos-frases">
-        <thead>
-          <tr>
-            <th scope="col">Frases</th>
-            <th scope="col">Qué hacen</th>
-            <th scope="col">Ejemplos de este kit</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Descriptivas</th>
-            <td>Cuentan qué pasa, dónde, cuándo, quién, cómo y por qué. También lo que sienten o saben otras personas.</td>
-            <td>«El simulacro empieza cuando suena la alarma.» «A algunos niños y niñas el ruido les molesta mucho.»</td>
-          </tr>
-          <tr>
-            <th scope="row">Orientativas</th>
-            <td>
-              Sugieren con suavidad una respuesta: lo que puede hacer el alumno o la alumna, o cómo le ayudan los adultos.
-            </td>
-            <td>«Puedo taparme los oídos o ponerme mis cascos.» «Mi profe me avisa con la tarjeta del cambio.»</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>
-        <strong>La proporción:</strong> por cada frase orientativa, al menos cuatro descriptivas, y como mucho una que
-        oriente al propio alumno o alumna; el título cuenta como descriptiva. Por eso, en este kit las ideas para actuar van
-        aparte, en «Mi plan». Escribe en primera persona y en presente, con palabras literales (nada de «llueve a cántaros»),
-        cuenta lo que no cambia y explica por qué pasa el cambio.
-      </p>
-
-      <div class="caja caja--coral">
-        <h3>Errores frecuentes</h3>
-        <ul>
-          <li>
-            Convertirla en normas: «Tengo que estar callado». Mejor: «En el simulacro, hablamos poco para oír a mi profe».
-          </li>
-          <li>Prometer lo que no depende de ti: «La alarma no sonará fuerte» o «Volvemos a las doce».</li>
-          <li>Leerla por primera vez el mismo día, o en plena crisis: en ese momento, primero la calma.</li>
-          <li>Hacerla larga o con varios pictogramas por frase.</li>
-          <li>Usarla como premio o como castigo, o con fotos en las que salgan otros niños o niñas.</li>
-        </ul>
-      </div>
 
       <h2>Ideas para adaptarlo</h2>
       <p>
@@ -1140,14 +1078,6 @@
           <li><strong>Si ya escribe:</strong> que escriba su propia historia con la plantilla.</li>
         </ul>
       </div>
-
-      <h2>Coordinación y fotos</h2>
-      <p>
-        Comparte la historia con quien estará ese día con el alumno o la alumna: el maestro o la maestra de Pedagogía
-        Terapéutica (PT) o de Audición y Lenguaje (AL), el comedor, el autobús o quien haga la sustitución. Si tras unas
-        semanas no notas mejora, revisadla con el equipo de orientación. Haz las fotos sin alumnado y con permiso de los
-        adultos que salgan.
-      </p>
 
       <h2 class="hoja-nueva">Anota cómo va</h2>
       <p>Así sabrás si la historia le ayuda. Escribe solo iniciales y guarda la hoja en el centro.</p>
@@ -1185,8 +1115,8 @@
         <p>
           Pictogramas: «Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido creados por
           Sergio Palao para ARASAAC (https://arasaac.org), que los distribuye bajo Licencia Creative Commons BY-NC-SA». Si
-          adaptas el material, mantén este texto. Con pictogramas de ARASAAC, el material no se puede vender. La estrella, la
-          agenda y los iconos de las cabeceras son de IdEducando.
+          adaptas el material, mantén este texto. Con pictogramas de ARASAAC, el material no se puede vender. La estrella y la
+          agenda son de IdEducando.
         </p>
         <p>Licencia CC BY-NC-SA 4.0: puedes copiarlo y adaptarlo citando a IdEducando, sin fines comerciales.</p>
       </div>
@@ -1221,21 +1151,6 @@
         su tutor o tutora: así podréis prepararlo juntos.
       </p>
 
-      <div class="recuadro">
-        <h2>Mensaje del cole</h2>
-        <p style="margin: 0 0 2mm">Estos días leemos la historia:</p>
-        <ul class="casillas">
-          <li>Hoy hay un simulacro</li>
-          <li>Hoy viene otra seño u otro profe</li>
-          <li>Nos vamos de excursión</li>
-          <li>Hoy hay fiesta en el cole</li>
-          <li>Hoy no salimos al patio</li>
-          <li>Hoy cambia mi horario</li>
-        </ul>
-        <p class="renglon-etiqueta">Será el día:<span></span></p>
-        <p class="renglon-etiqueta">Os pedimos:<span></span></p>
-      </div>
-
       <div class="creditos">
         <p>
           <strong>Días distintos.</strong> IdEducando, octubre de 2026. Licencia CC BY-NC-SA 4.0. Los símbolos pictográficos
@@ -1247,8 +1162,10 @@
 
     <script>
       // ---------------------------------------------------------------------
-      // Las seis historias. Cada paso: un pictograma de ARASAAC (número) o un dibujo de IdEducando
-      // (texto), y sus frases, una por línea. {hueco} se convierte en una raya para escribir a mano.
+      // Las seis historias. picto es el pictograma de ARASAAC de la cabecera: el mismo de la tarjeta de ese
+      // día para la agenda (Marta, 08/12/2026: fuera los dibujos de cada día). Cada paso: un pictograma de
+      // ARASAAC (número) o un dibujo de IdEducando (texto), y sus frases, una por línea. {hueco} se convierte
+      // en una raya para escribir a mano.
       // En cada historia hay muchas más frases que describen que frases que orientan, y solo una
       // orienta al propio alumno o alumna. Las ideas para actuar van en «Mi plan».
       // ---------------------------------------------------------------------
@@ -1256,7 +1173,7 @@
         {
           titulo: 'Hoy hay un simulacro',
           color: 'coral',
-          icono: 'campana',
+          picto: 36342,
           pasos: [
             [3082, ['Algunos días, en el cole hay un simulacro.', 'Es un ensayo: practicamos cómo salir del cole si un día hace falta.']],
             [36342, ['El simulacro empieza cuando suena la alarma.', 'La alarma suena muy fuerte para que la oiga todo el cole.']],
@@ -1272,7 +1189,7 @@
         {
           titulo: 'Hoy viene otra seño u otro profe',
           color: 'morado',
-          icono: 'persona',
+          picto: 28003,
           pasos: [
             [6556, ['A veces, mi profe no puede venir al cole.', 'Ese día, viene otra persona a mi clase.']],
             [9853, ['Esa persona también es profe.', 'Se llama {hueco}.']],
@@ -1288,7 +1205,7 @@
         {
           titulo: 'Nos vamos de excursión',
           color: 'verde',
-          icono: 'autobus',
+          picto: 4671,
           pasos: [
             [4671, ['Hoy nos vamos de excursión.', 'Una excursión es una salida para aprender fuera del cole.']],
             [6564, ['Vamos a {hueco}.', 'Allí vemos cosas nuevas.']],
@@ -1304,7 +1221,7 @@
         {
           titulo: 'Hoy hay fiesta en el cole',
           color: 'amarillo',
-          icono: 'fiesta',
+          picto: 7099,
           pasos: [
             [7099, ['Hoy hay una fiesta en el cole.', 'Celebramos {hueco}.']],
             [6012, ['Hoy el horario es distinto.', 'Algunas clases de siempre no se hacen.']],
@@ -1320,14 +1237,14 @@
         {
           titulo: 'Hoy no salimos al patio',
           color: 'azul',
-          icono: 'lluvia',
+          picto: 7148,
           pasos: [
             [7148, ['Hoy llueve mucho.', 'El patio está mojado.']],
             [9028, ['Con el suelo mojado, es fácil resbalar y caerse.', 'Por eso, hoy no salimos al patio.']],
             [9814, ['Hoy, el recreo es en clase.', 'A veces, es en otro sitio del cole, como el gimnasio.']],
             [28206, ['Primero, almorzamos, como otros días.', 'Después, es la hora de jugar.']],
             [32580, ['En clase hay juegos, construcciones, cuentos y papel para dibujar.', 'Puedo elegir a qué jugar.']],
-            [7062, ['A muchos niños y niñas les gusta más el patio.', 'En clase hay menos sitio y, a veces, más ruido.']],
+            [7062, ['A muchos niños y niñas les gusta más el patio.', 'En clase hay menos sitio.', 'Durante el recreo en clase, puede haber más ruido que otros días.']],
             [2798, ['Cuando deja de llover, el patio se seca.', 'Entonces, volvemos a salir.']],
           ],
           plan: [[6537, 'Juego con un amigo'], [4935, 'Juego con bloques'], [7141, 'Miro un cuento'], [8088, 'Dibujo'], [32826, 'Voy a un sitio tranquilo']],
@@ -1336,7 +1253,7 @@
         {
           titulo: 'Hoy cambia mi horario',
           color: 'naranja',
-          icono: 'reloj',
+          picto: 7229,
           pasos: [
             ['agenda', ['Cada día, mi agenda me dice qué toca.', 'Normalmente, los días se parecen.']],
             ['estrella', ['A veces, hay un cambio.', 'Mi profe me avisa con la tarjeta del cambio.']],
@@ -1351,23 +1268,23 @@
         },
       ];
 
-      // Pautas de la plantilla, alineadas con cada fila.
-      const PAUTAS = {
-        general:
-          '<b>Pautas:</b> frases cortas, en presente y en primera persona. Usa «a veces» y «normalmente». Por cada frase que orienta («Puedo…»), escribe al menos cuatro que describen, y solo una frase orientada al propio alumno o alumna.',
-        titulo: '<b>Título.</b> Di qué pasa: «Hoy hay…», «Nos vamos…».',
-        cuando: '<b>Fecha.</b> Léela varios días antes. Colorea una estrella cada vez.',
-        pasos: [
-          '<b>1. Empieza.</b> Qué va a pasar y cuándo. Una idea por frase.',
-          '<b>2. Dónde y quién.</b> Nombra el sitio y a las personas que estarán.',
-          '<b>3. Cómo es.</b> Lo que se verá, se oirá o se notará. Di por qué pasa.',
-          '<b>4. Otras personas.</b> Qué sienten o saben: «A muchos niños y niñas…».',
-          '<b>5. Lo que puedo hacer.</b> Una sola frase: «Puedo…». Nada de «tengo que».',
-          '<b>6. Lo que no cambia.</b> La clase, los compañeros o quién le ayuda.',
-          '<b>7. Final.</b> Cuándo acaba y qué viene después. Termina en positivo.',
-        ],
-        plan: '<b>Mi plan.</b> Pega o dibuja ideas que ya conozca y practicadlas antes. La foto, del sitio real y sin otros niños ni niñas.',
-      };
+      // Pasos para escribir una historia propia: el cuadro de su hoja. Cada uno: [marca, qué escribir, ejemplo del kit].
+      // La marca es la misma palabra o el mismo número que se ve en la plantilla en blanco.
+      const PAUTAS_GENERALES =
+        '<b>Antes de empezar:</b> frases cortas, en presente y en primera persona, con una idea por frase. Usa «a veces» y «normalmente». Por cada frase que orienta («Puedo…»), escribe al menos cuatro que describen, y solo una que oriente al propio alumno o alumna. En el cuadro de cada paso, pega un pictograma (los tienes en arasaac.org) o haz un dibujo.';
+      const PASOS_PLANTILLA = [
+        ['Título', 'Di qué pasa ese día.', '«Hoy hay un simulacro»'],
+        ['¿Cuándo?', '<b>Fecha.</b> Escribe cuándo será. Leed la historia varios días antes y colorea una estrella cada vez.'],
+        ['1', '<b>Empieza.</b> Qué va a pasar y cuándo.', '«Algunos días, en el cole hay un simulacro.»'],
+        ['2', '<b>Dónde y quién.</b> Nombra el sitio y a las personas que estarán.', '«Vamos en grupo, con mi profe y otros adultos del cole.»'],
+        ['3', '<b>Cómo es.</b> Lo que se verá, se oirá o se notará. Di por qué pasa.', '«La alarma suena muy fuerte para que la oiga todo el cole.»'],
+        ['4', '<b>Otras personas.</b> Qué sienten o qué saben.', '«A algunos niños y niñas el ruido les molesta mucho.»'],
+        ['5', '<b>Lo que puedo hacer.</b> Una sola frase: «Puedo…». Nada de «tengo que».', '«Puedo taparme los oídos o ponerme mis cascos.»'],
+        ['6', '<b>Lo que no cambia.</b> La clase, los compañeros o quién le ayuda.', '«Mi clase es la misma. Mis compañeros y compañeras, también.»'],
+        ['7', '<b>Final.</b> Cuándo acaba y qué viene después. Termina en positivo.', '«Después, volvemos a clase y seguimos con el día. ¡Ya hemos practicado!»'],
+        ['Mi plan', 'Pega o dibuja ideas que ya conozca y practicadlas antes.', '«Me pongo los cascos», «Respiro despacio»'],
+        ['Foto', 'Del sitio real, sin alumnado y con permiso de los adultos que salgan.'],
+      ];
 
       // Tarjetas «Hoy hay un cambio»: [pictograma, texto]. 'aviso' es la tarjeta de la estrella; null, una tarjeta en blanco.
       const TARJETAS_SEMANA = [
@@ -1383,7 +1300,7 @@
       ];
 
       // ---------------------------------------------------------------------
-      // Dibujos de IdEducando (no son de ARASAAC)
+      // Dibujos de IdEducando (no son de ARASAAC): la estrella del cambio y la agenda
       // ---------------------------------------------------------------------
       const M = '#1e2b55';
       const svg = (contenido, clase = '', vista = '0 0 100 100') =>
@@ -1391,59 +1308,6 @@
       const ESTRELLA = 'M50 8 L61.2 36.6 L91.8 38.4 L68.1 57.9 L75.9 87.6 L50 71 L24.1 87.6 L31.9 57.9 L8.2 38.4 L38.8 36.6 Z';
 
       const DIBUJOS = {
-        campana: `
-          <path d="M17 39 q-6 11 0 22 M83 39 q6 11 0 22" fill="none" stroke="${M}" stroke-width="5" stroke-linecap="round"/>
-          <path d="M8 32 q-10 18 0 36 M92 32 q10 18 0 36" fill="none" stroke="${M}" stroke-width="5" stroke-linecap="round" opacity=".45"/>
-          <path d="M50 14 v9" stroke="${M}" stroke-width="5" stroke-linecap="round"/>
-          <path d="M29 71 V50 a21 21 0 0 1 42 0 V71 l7 8 H22 z" fill="#e8553e" stroke="${M}" stroke-width="5" stroke-linejoin="round"/>
-          <path d="M37 52 a13 13 0 0 1 8 -11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-          <circle cx="50" cy="86" r="6" fill="#f6c12e" stroke="${M}" stroke-width="4"/>`,
-        persona: `
-          <circle cx="50" cy="30" r="15" fill="#fde8cf" stroke="${M}" stroke-width="5"/>
-          <circle cx="44.5" cy="29" r="2.6" fill="${M}"/><circle cx="55.5" cy="29" r="2.6" fill="${M}"/>
-          <path d="M44 36 q6 5 12 0" fill="none" stroke="${M}" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M20 93 V80 a22 22 0 0 1 22 -22 h16 a22 22 0 0 1 22 22 V93 z" fill="#8c4fb8" stroke="${M}" stroke-width="5" stroke-linejoin="round"/>
-          <rect x="51" y="67" width="21" height="14" rx="3" fill="#fff" stroke="${M}" stroke-width="3"/>
-          <path d="M55.5 72.5 h12 M55.5 76.5 h8" stroke="${M}" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M83 9 v14 M76 16 h14" stroke="#f6c12e" stroke-width="5" stroke-linecap="round"/>
-          <path d="M17 13 v8 M13 17 h8" stroke="#f6c12e" stroke-width="4" stroke-linecap="round"/>`,
-        autobus: `<g transform="translate(0 -5)">
-          <rect x="7" y="28" width="86" height="46" rx="10" fill="#1fa67a" stroke="${M}" stroke-width="5"/>
-          <path d="M11 61 h78" stroke="#f6c12e" stroke-width="5"/>
-          <g fill="#e4edfb" stroke="${M}" stroke-width="3.5">
-            <rect x="15" y="36" width="15" height="15" rx="3"/><rect x="35" y="36" width="15" height="15" rx="3"/>
-            <rect x="55" y="36" width="15" height="15" rx="3"/><rect x="75" y="36" width="11" height="20" rx="3"/>
-          </g>
-          <g fill="#fff" stroke="${M}" stroke-width="5"><circle cx="28" cy="76" r="9"/><circle cx="72" cy="76" r="9"/></g>
-          <circle cx="28" cy="76" r="2.8" fill="${M}"/><circle cx="72" cy="76" r="2.8" fill="${M}"/></g>`,
-        fiesta: `
-          <path d="M5 14 Q50 40 95 14" fill="none" stroke="${M}" stroke-width="3"/>
-          <g stroke="${M}" stroke-width="2.5" stroke-linejoin="round">
-            <path d="M9.8 19.5 h12 l-6 13 z" fill="#2f6fd6"/><path d="M26.9 25.1 h12 l-6 13 z" fill="#1fa67a"/>
-            <path d="M44 27 h12 l-6 13 z" fill="#f6c12e"/><path d="M61.1 25.1 h12 l-6 13 z" fill="#e8553e"/>
-            <path d="M78.2 19.5 h12 l-6 13 z" fill="#8c4fb8"/>
-          </g>
-          <path d="M50 46 L67 91 H33 Z" fill="#f6c12e" stroke="${M}" stroke-width="5" stroke-linejoin="round"/>
-          <circle cx="50" cy="66" r="3.2" fill="#e8553e"/><circle cx="44" cy="80" r="3.2" fill="#2f6fd6"/><circle cx="57" cy="81" r="3.2" fill="#8c4fb8"/>
-          <circle cx="50" cy="44" r="6" fill="#e8553e" stroke="${M}" stroke-width="4"/>
-          <rect x="15" y="58" width="8" height="3.6" rx="1.6" fill="#2f6fd6" transform="rotate(-25 19 60)"/>
-          <rect x="77" y="54" width="8" height="3.6" rx="1.6" fill="#1fa67a" transform="rotate(30 81 56)"/>
-          <rect x="19" y="80" width="8" height="3.6" rx="1.6" fill="#8c4fb8" transform="rotate(15 23 82)"/>
-          <rect x="75" y="79" width="8" height="3.6" rx="1.6" fill="#e8553e" transform="rotate(-20 79 81)"/>`,
-        lluvia: `
-          <path d="M26 60 a14 14 0 0 1 1 -28 a20 20 0 0 1 38 -5 a15 15 0 0 1 10 33 z" fill="#e4edfb" stroke="${M}" stroke-width="5" stroke-linejoin="round"/>
-          <g fill="#2f6fd6" stroke="${M}" stroke-width="2.5">
-            <path d="M34 70 C30 77 30 83 34 83 C38 83 38 77 34 70 Z"/>
-            <path d="M51 75 C47 82 47 88 51 88 C55 88 55 82 51 75 Z"/>
-            <path d="M68 70 C64 77 64 83 68 83 C72 83 72 77 68 70 Z"/>
-          </g>`,
-        reloj: `
-          <circle cx="46" cy="56" r="31" fill="#fff" stroke="${M}" stroke-width="5"/>
-          <path d="M46 31 v5 M71 56 h-5 M46 81 v-5 M21 56 h5" stroke="${M}" stroke-width="4" stroke-linecap="round"/>
-          <path d="M46 56 V41 M46 56 L58 63" stroke="${M}" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="46" cy="56" r="3.5" fill="${M}"/>
-          <path d="M58 13 A44 44 0 0 1 90 41" fill="none" stroke="#f5961f" stroke-width="6" stroke-linecap="round"/>
-          <path d="M90 41 l-9.5 -2.5 M90 41 l3.5 -9" stroke="#f5961f" stroke-width="6" stroke-linecap="round"/>`,
         estrella: `<path d="${ESTRELLA}" fill="#f6c12e" stroke="${M}" stroke-width="5" stroke-linejoin="round"/>
           <path d="M40 40 l4 -9" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`,
         agenda: `
@@ -1481,6 +1345,15 @@
       // Hojas de las historias
       // ---------------------------------------------------------------------
       const contenedor = document.getElementById('historias');
+      const NOMBRES_DIBUJOS = { agenda: 'la agenda', estrella: 'la estrella' };
+      const atribucionDibujos = (h) => {
+        const propios = [...new Set([...h.pasos, ...h.plan].map(([picto]) => picto).filter((picto) => typeof picto === 'string'))];
+        if (!propios.length) return '';
+        const nombres = propios.map((nombre) => NOMBRES_DIBUJOS[nombre]);
+        const lista = nombres.length > 1 ? `${nombres.slice(0, -1).join(', ')} y ${nombres.at(-1)}` : nombres[0];
+        const texto = `${nombres.length > 1 ? 'Los dibujos de' : 'El dibujo de'} ${lista} ${nombres.length > 1 ? 'son' : 'es'} de IdEducando.`;
+        return ` ${texto}`;
+      };
       HISTORIAS.forEach((h, i) => {
         const pasos = h.pasos
           .map(([picto, frases]) => `<li class="paso"><div class="marco-picto">${imagen(picto)}</div><p>${frases.map(frase).join('')}</p></li>`)
@@ -1492,7 +1365,7 @@
           'beforeend',
           `<section class="hoja historia c-${h.color}">
             <div class="cabecera">
-              <div class="icono-historia">${dibujo(h.icono)}</div>
+              <div class="icono-historia icono-historia--picto">${imagen(h.picto)}</div>
               <div><p class="antetitulo">Historia ${i + 1} de 6 · Para leer antes del día</p><h1>${h.titulo}</h1></div>
               ${logo}
             </div>
@@ -1506,29 +1379,36 @@
               </div>
               <div class="foto">${CAMARA}<div>Pega aquí una foto de:<b>${h.foto}</b></div></div>
             </div>
-            <p class="atribucion">Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia CC BY-NC-SA. Propiedad: Gobierno de Aragón. Los dibujos de la cabecera son de IdEducando.</p>
+            <p class="atribucion">Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia CC BY-NC-SA. Propiedad: Gobierno de Aragón.${atribucionDibujos(h)}</p>
           </section>`,
         );
       });
 
       // ---------------------------------------------------------------------
-      // Plantilla en blanco con pautas al margen
+      // Hoja de los pasos (en un cuadro) y plantilla en blanco, cada una en su hoja
       // ---------------------------------------------------------------------
-      const rejilla = document.getElementById('rejilla-plantilla');
-      const pauta = (texto, clase = '') => `<div class="pauta ${clase}"><span>${texto}</span></div>`;
-      let filas = pauta(PAUTAS.general, 'pauta--general');
-      filas += `${pauta(PAUTAS.titulo)}<div class="titulo-vacio"><span></span></div>`;
-      filas += `${pauta(PAUTAS.cuando)}${barraCuando()}`;
-      for (const texto of PAUTAS.pasos) {
-        filas += `${pauta(texto)}<div class="paso-vacio"><div class="marco-picto"></div><div class="renglones"><span></span><span></span></div></div>`;
+      document.getElementById('pautas-generales').innerHTML = PAUTAS_GENERALES;
+      document.getElementById('lista-pasos').innerHTML = PASOS_PLANTILLA.map(([marca, texto, ejemplo]) => {
+        const clase = /^\d$/.test(marca) ? 'marca' : 'marca marca--texto';
+        const ej = ejemplo ? `<span class="ejemplo">Ejemplo: ${ejemplo}</span>` : '';
+        return `<li><span class="${clase}">${marca}</span><div>${texto}${ej}</div></li>`;
+      }).join('');
+
+      let pasosVacios = '';
+      for (let n = 1; n <= 7; n++) {
+        pasosVacios += `<li class="paso"><div class="marco-picto marco-picto--vacio"><span class="num">${n}</span></div><div class="renglones"><span></span><span></span></div></li>`;
       }
-      const opcionesVacias = '<li class="otra"><span class="dibujo"></span><div><span></span></div></li>'.repeat(4);
-      filas += `${pauta(PAUTAS.plan)}
+      const opcionesVacias = '<li class="otra"><span class="dibujo"></span><div><span></span></div></li>'.repeat(6);
+      document.querySelector('.plantilla .franja').insertAdjacentHTML(
+        'afterend',
+        `<div class="titulo-vacio">Título:<span></span></div>
+        ${barraCuando()}
+        <ol class="camino">${pasosVacios}</ol>
         <div class="cierre">
-          <div class="plan"><h2>Mi plan <small>Rodea una o dos.</small></h2><ul class="opciones">${opcionesVacias}</ul></div>
+          <div class="plan"><h2>Mi plan <small>Rodea una o dos cosas que te ayudan.</small></h2><ul class="opciones">${opcionesVacias}</ul></div>
           <div class="foto">${CAMARA}<div>Pega aquí una foto del sitio</div></div>
-        </div>`;
-      rejilla.innerHTML = filas;
+        </div>`,
+      );
 
       // ---------------------------------------------------------------------
       // Tarjetas
@@ -1569,7 +1449,7 @@
         .map((n) => {
           const h = HISTORIAS[DIAS_DISTINTOS[n]];
           if (!h) return `<div class="dia-cal dia-cal--normal"><b>${n}</b></div>`;
-          return `<div class="dia-cal dia-cal--distinto c-${h.color}"><b>${n}</b>${dibujo(h.icono, 'icono')}${dibujo('estrella', 'estrellita')}</div>`;
+          return `<div class="dia-cal dia-cal--distinto c-${h.color}"><b>${n}</b>${imagen(h.picto, 'icono')}${dibujo('estrella', 'estrellita')}</div>`;
         })
         .join('');
       document.getElementById('calendario').innerHTML = `
@@ -1580,7 +1460,7 @@
       // Nota para las familias: los seis días en pequeño
       const NOMBRES_CORTOS = ['Simulacro', 'Otra seño u otro profe', 'Excursión', 'Fiesta', 'Recreo en clase', 'Cambio de horario'];
       document.getElementById('mini-iconos').innerHTML = HISTORIAS.map(
-        (h, i) => `<figure class="c-${h.color}">${dibujo(h.icono)}<figcaption>${NOMBRES_CORTOS[i]}</figcaption></figure>`,
+        (h, i) => `<figure class="c-${h.color}">${imagen(h.picto)}<figcaption>${NOMBRES_CORTOS[i]}</figcaption></figure>`,
       ).join('');
     </script>
   </body>
