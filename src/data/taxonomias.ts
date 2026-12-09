@@ -239,10 +239,10 @@ export const PUBLICOS = {
 
 /** En qué punto está cada producto. Se dice tal cual: nada de urgencias falsas. */
 export const ESTADOS_TIENDA = {
-  // Con precio y enlace de compra en su ficha (campos «precio» y «comprar»).
+  // Con precio y enlace de compra en su ficha (campos «precio» y «comprar», y los del montado si se vende así).
   'a-la-venta': {
     nombre: 'A la venta',
-    descripcion: 'Ya se puede comprar en PDF y descargar al momento.',
+    descripcion: 'Ya se puede comprar. El PDF se descarga al momento.',
     color: 'verde',
   },
   aprobado: {

@@ -58,15 +58,15 @@ En las fichas del material que hay que montar y en la [tienda](/tienda/) puedes 
 
 ## Si compras en la tienda
 
-Los PDF de la [tienda](/tienda/) se compran en Payhip, la plataforma con la que vendemos. Desde nuestra web solo hay un enlace a su tienda: no carga nada de Payhip ni pone cookies. La tienda de Payhip es otra web, con su propia [política de privacidad y cookies](https://payhip.com/privacy).
+Lo que vendemos en la [tienda](/tienda/), en PDF o montado, se compra en Payhip, la plataforma con la que vendemos. Desde nuestra web solo hay un enlace a su tienda: no carga nada de Payhip ni pone cookies. La tienda de Payhip es otra web, con su propia [política de privacidad y cookies](https://payhip.com/privacy).
 
-**Qué datos.** Tu correo, tu nombre si lo escribes, el país desde el que compras (para aplicar el IVA que toca), lo que compras, lo que pagas y tu respuesta a la casilla de la descarga. Los datos de tu tarjeta los trata Stripe: nosotros no los vemos.
+**Qué datos.** Tu correo, tu nombre si lo escribes, el país desde el que compras (para aplicar el IVA que toca), lo que compras, lo que pagas y tu respuesta a la casilla de la descarga. Si compras algo montado, también tu nombre y la dirección de envío, y tu teléfono si lo escribes. Los datos de tu tarjeta los trata Stripe: nosotros no los vemos.
 
-**Para qué.** Para venderte el PDF y mandártelo, para la facturación y la contabilidad, y para atenderte si algo va mal. No te apuntamos a ninguna lista ni te mandamos publicidad por haber comprado.
+**Para qué.** Para venderte lo que compras y hacértelo llegar, para la facturación y la contabilidad, y para atenderte si algo va mal. No te apuntamos a ninguna lista ni te mandamos publicidad por haber comprado.
 
 **Base legal.** El contrato de compra (artículo 6.1.b del RGPD) y las obligaciones fiscales y contables que tenemos que cumplir (artículo 6.1.c del RGPD).
 
-**Quién los trata.** Payhip Ltd (Londres, Reino Unido) lleva la tienda, el cobro y la descarga, por encargo nuestro. El Reino Unido tiene una decisión de adecuación de la Comisión Europea, renovada hasta el 27 de diciembre de 2031: protege los datos como la Unión Europea. El pago con tarjeta lo cobra Stripe, a través de Stripe Payments Europe, Ltd. (Dublín, Irlanda), como explica su [aviso de privacidad](https://stripe.com/es/privacy). No vendemos ni cedemos tus datos.
+**Quién los trata.** Payhip Ltd (Londres, Reino Unido) lleva la tienda, el cobro y la descarga, por encargo nuestro. El Reino Unido tiene una decisión de adecuación de la Comisión Europea, renovada hasta el 27 de diciembre de 2031: protege los datos como la Unión Europea. El pago con tarjeta lo cobra Stripe, a través de Stripe Payments Europe, Ltd. (Dublín, Irlanda), como explica su [aviso de privacidad](https://stripe.com/es/privacy). Para enviarte lo montado, damos tu nombre, tu dirección y, si lo has escrito, tu teléfono a Correos (Sociedad Estatal Correos y Telégrafos, S.A., S.M.E.), que lo entrega. Fuera de eso, no vendemos ni cedemos tus datos.
 
 **Cuánto tiempo.** Los datos de cada compra, el tiempo que piden las leyes fiscales: cuatro años como regla (artículo 66 de la Ley General Tributaria), o más si otra ley lo exige.
 

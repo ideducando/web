@@ -39,7 +39,9 @@ Se repasan antes de escribir el guion y otra vez con las muestras.
 
 - El nombre siempre es «IdEducando», con la I y la E en mayúscula. El lema es «Cada peque, una idea.». La web,
   ideducando.es (la voz la lee bien así).
-- Nada de precios: la web no vende todavía. Lo montado y lo de la tienda se piden escribiendo, sin cifras.
+- Precios, solo los de lo que está a la venta en la tienda, tal como salen en su ficha (José, 09/12/2026: «Fiestas
+  sin sobresaltos», el PDF a 2,50 € y montado a 5,95 € más el envío). Sin precio tachado. El montaje del material
+  gratuito se pide escribiendo, sin cifras.
 - Montado (José, 02/12/2026): se monta con los pictogramas que elija cada persona y se cobra el trabajo de
   montarlo (imprimir, plastificar, encuadernar, poner anillas y velcro, enviar), como hace una copistería. Los
   pictogramas de ARASAAC no se venden nunca. En los reels y en redes (José, 04/12/2026) se dice que lo montamos

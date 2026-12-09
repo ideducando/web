@@ -46,6 +46,14 @@ const aLaVenta = d.estado === 'a-la-venta' && Boolean(d.precio);
       </Titulo>
       <p class="producto__resumen">{d.resumen}</p>
       {
+        aLaVenta && d.montado_precio && (
+          <p class="producto__medidas">
+            <Icono nombre="paquete" />
+            También montado, por {d.montado_precio} más el envío
+          </p>
+        )
+      }
+      {
         d.medidas_exactas && (
           <p class="producto__medidas">
             <Icono nombre="regla" />

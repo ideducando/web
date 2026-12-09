@@ -100,6 +100,17 @@ const tienda = defineCollection({
     // estado «a-la-venta» (lo comprueba src/pages/tienda/[id].astro al construir).
     precio: opcional(z.string().regex(/^\d{1,3},\d{2} €$/, 'El precio va así: «4,90 €».').optional()),
     comprar: opcional(z.string().url().startsWith('https://payhip.com/', 'El enlace de compra es el de Payhip.').optional()),
+    // Una nota corta junto al precio, como «Precio de lanzamiento» (José, 09/12/2026: «por ser nuestro primer
+    // material»). Nunca un precio tachado: solo se puede tachar un precio que de verdad se haya cobrado antes.
+    precio_nota: opcional(z.string().min(5).max(120).optional()),
+    // Montado y enviado a casa (José, 09/12/2026): el precio con IVA, el envío y el enlace de su producto
+    // físico en Payhip, que cobra con tarjeta y pide la dirección. Van los tres juntos y solo con el estado
+    // «a-la-venta». Lo que se vende montado no lleva «¿Lo necesitas montado?» (src/lib/montado.ts).
+    montado_precio: opcional(z.string().regex(/^\d{1,3},\d{2} €$/, 'El precio va así: «5,95 €».').optional()),
+    montado_envio: opcional(z.string().regex(/^\d{1,3},\d{2} €$/, 'El envío va así: «8,20 €».').optional()),
+    montado_comprar: opcional(
+      z.string().url().startsWith('https://payhip.com/', 'El enlace de compra es el de Payhip.').optional(),
+    ),
     // Portada de 1200 × 900, nítida. Dentro de public/, por ejemplo /tienda/ortografia-por-reglas/portada.webp.
     portada: z.string(),
     portada_alt: z.string().min(10),

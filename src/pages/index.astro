@@ -23,6 +23,7 @@ const necesidades = Object.entries(NECESIDADES)
 // está a la venta, el bloque lo dice en lugar de «Todavía no vendemos nada».
 const tienda = (await productosOrdenados()).slice(0, 3);
 const tiendaEnVenta = tienda.some((p) => p.data.estado === 'a-la-venta');
+const tiendaMontado = tienda.some((p) => p.data.estado === 'a-la-venta' && Boolean(p.data.montado_comprar));
 
 const consejos = (await getCollection('consejos'))
   .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
@@ -123,7 +124,7 @@ const consejos = (await getCollection('consejos'))
           </div>
           <p class="entradilla">
             {tiendaEnVenta
-              ? 'Material con dibujos y pictogramas propios, en PDF para descargar al momento. Mira las muestras antes de comprar.'
+              ? `Material con dibujos y pictogramas propios, en PDF para descargar al momento${tiendaMontado ? ' o ya montado y enviado a casa' : ''}. Mira las muestras antes de comprar.`
               : 'Historias sociales, cuadernos y kits para montar. Todavía no vendemos nada: mira las muestras y escríbenos si algo te interesa.'}
           </p>
           <ul class="rejilla">

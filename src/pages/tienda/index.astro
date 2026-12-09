@@ -19,14 +19,16 @@ const hayProductos = productos.length > 0;
 const enVenta = productos.filter((p) => p.data.estado === 'a-la-venta').length;
 const hayVenta = enVenta > 0;
 const todoEnVenta = hayVenta && enVenta === productos.length;
+// Montado y enviado a casa (José, 09/12/2026): algunos productos se compran también montados.
+const hayMontado = productos.some((p) => p.data.estado === 'a-la-venta' && Boolean(p.data.montado_comprar));
 
 const entradilla = hayVenta
-  ? `Aquí está lo que hacemos con dibujos y pictogramas propios. De cada producto te enseñamos la portada y algunas páginas. Lo que está a la venta lo compras en PDF y te llega al correo al momento.${todoEnVenta ? '' : ' De lo demás, escríbenos y te contamos cómo va.'}`
+  ? `Aquí está lo que hacemos con dibujos y pictogramas propios. De cada producto te enseñamos la portada y algunas páginas. Lo que está a la venta lo compras en PDF y te llega al correo al momento.${hayMontado ? ' Si su ficha lo ofrece, también lo compras montado y te lo enviamos a casa.' : ''}${todoEnVenta ? '' : ' De lo demás, escríbenos y te contamos cómo va.'}`
   : hayProductos
     ? 'Aquí está lo que preparamos y será de pago. Todavía no vendemos nada: de cada cosa te enseñamos la portada y algunas páginas, y el resto va bloqueado. Si algo te interesa, escríbenos y te contamos cómo va.'
     : 'Aquí estará lo que preparamos y será de pago. Todavía no vendemos nada. Si algo te interesa, escríbenos y te contamos cómo va.';
 const descripcion = hayVenta
-  ? 'Material de IdEducando con dibujos y pictogramas propios, en PDF para descargar al momento. Lo que lleva pictogramas de ARASAAC no está aquí: es gratis y lo tienes en Materiales.'
+  ? `Material de IdEducando con dibujos y pictogramas propios, en PDF para descargar al momento${hayMontado ? ' o ya montado' : ''}. Lo que lleva pictogramas de ARASAAC no está aquí: es gratis y lo tienes en Materiales.`
   : 'Lo que estamos preparando y será de pago: historias sociales, cuadernos, kits para montar y asesorías. Todavía no vendemos nada: escríbenos si algo te interesa.';
 ---
 
@@ -96,10 +98,18 @@ const descripcion = hayVenta
             </li>
             <li class="posit posit--coral">
               <h3>¿Lo quieres montado?</h3>
-              <p>
-                Pídelo en la ficha con «¿Lo necesitas montado?» y te escribimos. Si tienes dudas, escribe a{' '}
-                <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.
-              </p>
+              {hayMontado ? (
+                <p>
+                  Si la ficha lo ofrece, pulsa «Comprar montado»: lo imprimimos, lo plastificamos y te lo enviamos por
+                  Correos. Si no, pídelo con «¿Lo necesitas montado?» y te escribimos. Si tienes dudas, escribe a{' '}
+                  <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.
+                </p>
+              ) : (
+                <p>
+                  Pídelo en la ficha con «¿Lo necesitas montado?» y te escribimos. Si tienes dudas, escribe a{' '}
+                  <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.
+                </p>
+              )}
             </li>
           </ol>
         ) : (

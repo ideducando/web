@@ -73,13 +73,28 @@ if (aLaVenta !== Boolean(d.precio) || aLaVenta !== Boolean(d.comprar)) {
     `La ficha de la tienda «${producto.id}»: el estado «a-la-venta» lleva «precio» y «comprar», y sin ese estado no lleva ninguno.`,
   );
 }
+// Montado y enviado a casa (José, 09/12/2026): precio, envío y enlace van juntos, y solo si está a la venta.
+const camposMontado = [d.montado_precio, d.montado_envio, d.montado_comprar].filter(Boolean).length;
+const montado = camposMontado === 3;
+if ((camposMontado !== 0 && !montado) || (montado && !aLaVenta)) {
+  throw new Error(
+    `La ficha de la tienda «${producto.id}»: «montado_precio», «montado_envio» y «montado_comprar» van los tres juntos y solo con el estado «a-la-venta».`,
+  );
+}
+// Fabricante del montado (Reglamento (UE) 2023/988 de seguridad de los productos): sale de las mismas
+// variables de Netlify que el aviso legal, para no escribir el domicilio en el repositorio.
+const fabricante =
+  [process.env.TITULAR_NOMBRE, process.env.TITULAR_DOMICILIO]
+    .map((v) => (v ?? '').trim())
+    .filter(Boolean)
+    .join(', ') || 'IdEducando E.A.R., en Cartagena (Murcia)';
 const bloqueadas = fotos.filter((f) => f.bloqueada).length;
 const nitidas = fotos.length - bloqueadas;
 const notaGaleria =
   bloqueadas > 0
     ? `${nitidas === 1 ? 'La portada se ve entera' : `${nitidas} fotos se ven enteras`} y ${
         bloqueadas === 1 ? 'una página va bloqueada' : `${bloqueadas} páginas van bloqueadas`
-      } hasta que salga a la venta.`
+      }${aLaVenta ? ': las tienes enteras al comprarlo.' : ' hasta que salga a la venta.'}`
     : '';
 
 const materialRelacionado = d.relacionado
@@ -129,6 +144,7 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
           {
             aLaVenta ? (
               <div class="compra">
+                {d.precio_nota && <p class="compra__etiqueta">{d.precio_nota}</p>}
                 <p class="compra__precio">
                   <strong>{d.precio}</strong>
                   <span>IVA incluido · PDF para descargar</span>
@@ -139,8 +155,27 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
                 </a>
                 <p class="compra__nota">
                   Pagas con tarjeta en Payhip, la tienda que cobra por nosotros. Al momento recibes el PDF por correo.
-                  Antes de pagar, lee las{' '}
-                  <a href={ruta('/condiciones-de-venta/')}>condiciones de venta</a>.
+                </p>
+                {montado && (
+                  <div class="compra__montado">
+                    <p class="compra__subtitulo">Montado y enviado a casa</p>
+                    <p class="compra__precio">
+                      <strong>{d.montado_precio}</strong>
+                      <span>IVA incluido · más {d.montado_envio} de envío</span>
+                    </p>
+                    <a class="boton boton--secundario compra__boton" href={d.montado_comprar}>
+                      <Icono nombre="paquete" />
+                      Comprar montado
+                    </a>
+                    <p class="compra__nota">
+                      Lo imprimimos en cartulina, lo plastificamos y lo montamos en Cartagena. Te lo enviamos por
+                      Correos en un plazo de 7 días, solo a la Península y Baleares. Pagas con tarjeta en Payhip, que
+                      te pide la dirección de envío.
+                    </p>
+                  </div>
+                )}
+                <p class="compra__nota">
+                  Antes de pagar, lee las <a href={ruta('/condiciones-de-venta/')}>condiciones de venta</a>.
                 </p>
                 {pedirMontado && <LoNecesitasMontado producto={`tienda:${producto.id}`} titulo={d.titulo} />}
               </div>
@@ -260,8 +295,32 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
         </div>
         <div>
           <dt>Precio</dt>
-          <dd>{aLaVenta ? `${d.precio}, IVA incluido (PDF)` : 'Todavía sin precio: no está a la venta'}</dd>
+          <dd>
+            {aLaVenta ? `${d.precio}, IVA incluido (PDF)` : 'Todavía sin precio: no está a la venta'}
+            {montado && (
+              <>
+                <br />
+                {`${d.montado_precio}, IVA incluido, más ${d.montado_envio} de envío (montado)`}
+              </>
+            )}
+          </dd>
         </div>
+        {
+          montado && (
+            <>
+              <div>
+                <dt>Seguridad del montado</dt>
+                <dd>Lleva piezas pequeñas, como los círculos de velcro: no es apto para menores de 3 años.</dd>
+              </div>
+              <div>
+                <dt>Lo monta y lo vende</dt>
+                <dd>
+                  {fabricante}. <a href="mailto:hola@ideducando.es">hola@ideducando.es</a>
+                </dd>
+              </div>
+            </>
+          )
+        }
         <div>
           <dt>Derechos</dt>
           <dd><a href={ruta('/licencias/')}>Todos los derechos reservados</a></dd>
@@ -395,6 +454,32 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
     margin: 0.8rem 0 0;
     font-size: 0.92rem;
     color: var(--texto-suave);
+  }
+
+  .compra .compra__etiqueta {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: var(--amarillo);
+    color: var(--marino);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .compra__montado {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--linea);
+  }
+
+  .compra__montado > p {
+    margin: 0 0 0.8rem;
+  }
+
+  .compra .compra__subtitulo {
+    margin-bottom: 0.3rem;
+    font: 700 1.05rem / 1.3 var(--letra-titulos);
   }
 
   .bloqueo {

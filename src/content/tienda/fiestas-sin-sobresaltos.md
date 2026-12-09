@@ -6,7 +6,7 @@ para: [docentes, familias]
 edades: "De 3 a 12 años"
 formatos:
   - "PDF para descargar al momento e imprimir, en casa o en el cole"
-  - "Ya montado, si nos lo pedís con «¿Lo necesitas montado?»"
+  - "Ya montado, con las hojas plastificadas y el velcro puesto, y enviado a casa por Correos (Península y Baleares)"
 tabla:
   tipo: papel
   formato: "PDF de 18 páginas (A4 vertical), para imprimir"
@@ -14,8 +14,12 @@ tabla:
   papel: "El que elijas al imprimir. Para que dure: cartulina blanca de 160 g y fundas de plastificar de 125 micras"
   encuadernacion: "Sin encuadernar. Las tarjetas para llevar van unidas con una anilla de 3 cm"
 estado: a-la-venta
-precio: "4,90 €"
+precio: "2,50 €"
 comprar: "https://payhip.com/b/PENDIENTE"
+precio_nota: "Precio de lanzamiento: es nuestro primer material a la venta"
+montado_precio: "5,95 €"
+montado_envio: "8,20 €"
+montado_comprar: "https://payhip.com/b/PENDIENTE-MONTADO"
 portada: /tienda/fiestas-sin-sobresaltos/portada.webp
 portada_alt: "Portada de «Fiestas sin sobresaltos»: un niño baila contento en un escenario con telón rojo, banderines de colores e instrumentos de música. Abajo, unos cascos y un niño que se tapa los oídos con los ojos cerrados. Un sello amarillo dice «Con plan de descanso»."
 orientacion: vertical
@@ -68,4 +72,4 @@ Con este material contáis la fiesta antes de que llegue y preparáis un plan: c
 
 ## Para montarlo
 
-Para que dure, imprime las páginas 3 a 13 en cartulina y plastifícalas. Te hacen falta 11 hojas de cartulina blanca A4 de 160 g, 11 fundas de plastificar A4 de 125 micras, 14 círculos de velcro rugoso y 45 de velcro suave de 1,5 cm, una anilla de 3 cm y una funda con pinza de 8,6 × 5,4 cm. Se monta en una hora y cuarto, más o menos. Si no tienes tiempo o con qué hacerlo, pídenoslo montado.
+Para que dure, imprime las páginas 3 a 13 en cartulina y plastifícalas. Te hacen falta 11 hojas de cartulina blanca A4 de 160 g, 11 fundas de plastificar A4 de 125 micras, 14 círculos de velcro rugoso y 45 de velcro suave de 1,5 cm, una anilla de 3 cm y una funda con pinza de 8,6 × 5,4 cm. Se monta en una hora y cuarto, más o menos. Si no tienes tiempo o con qué hacerlo, cómpralo montado: te lo enviamos a casa.
