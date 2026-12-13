@@ -1,5 +1,6 @@
-// Ayudas de la tienda (src/content/tienda). Hoy no se vende nada: cada producto enseña su portada,
-// algunas páginas y el resto bloqueado, y un botón para escribirnos (José, 04/11/2026).
+// Ayudas de la tienda (src/content/tienda). Cada producto enseña su portada, algunas páginas y el resto
+// bloqueado (José, 04/11/2026). Si está a la venta (estado «a-la-venta», José, 09/12/2026), su ficha lleva el
+// precio y el botón para comprar el PDF en Payhip; si no, un botón para escribirnos.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Foto } from '../components/Galeria.astro';
 import sitio from '../data/sitio.json';

@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IdEducando · Fiestas sin sobresaltos</title>
+<link rel="stylesheet" href="estilos.css">
+<!-- v3: los subtítulos, por encima de las escenas: los pictogramas que salen de las esquinas de arriba pasan por debajo -->
+<style>#subs { z-index: 2; }</style>
+</head>
+<body>
+<div id="escena">
+  <div id="fondo"></div>
+  <div id="franja"></div>
+  <div id="subs"></div>
+  <div id="visual"></div>
+  <div id="firma"><img src="recursos/simbolo-3d.png" alt=""><span>@ideducando</span></div>
+</div>
+<script src="datos.js"></script>
+<script src="biblioteca.js"></script>
+<script>
+// Reel «Fiestas sin sobresaltos», v4 (José, 09/12/2026: «ponerlo como que ya está disponible en nuestra tienda… y hacer
+// la guía o la ruta de cómo tienen que hacer para comprarlo… que sea la promoción del material que estamos vendiendo
+// ahora mismo»). 14 frases, 14 escenas, 71 s de voz. Después del lema, dos escenas nuevas: la venta, con los precios
+// (el PDF, 2,50 €, y montado, 5,95 € más 8,20 € de envío, con el IVA incluido; «Precio de lanzamiento» solo se ve), y
+// la ruta para comprarlo en el móvil, con capturas de la web y los tres pasos. Fuera la escena del cartel de la entrada
+// (para no pasar de 75 s), «Muy pronto» y la campana. Ni ARASAAC ni «gratis».
+// v3 (José, 09/12/2026, 13:22: el material «está hecho con pictogramas de RORESMO
+// hecho por nosotros mismos bajo nuestra marca de IdEducando… son pictogramas en 3D… estamos construyendo nuestra
+// propia base de pictogramas»). 15 frases, 15 escenas, 70 s de voz. Es el primer reel que nombra RORESMO (lo decidió
+// José para este reel; la regla de redes del 04/12/2026 decía que no se nombraba). Escenas 11 y 12 nuevas: el chorro
+// de pictogramas 3D desde las cuatro esquinas (José, 13:26) y la base de pictogramas que se va llenando.
+// v2 (José, 09/12/2026, 12:23: «no es gratis, va con RORESMO con los nuevos pictogramas y será de pago… Ese
+// material no debe llevar Arasaac»): enseña la versión de pago, con los pictogramas 3D propios. Ni ARASAAC, ni
+// «gratis», ni el crédito de ARASAAC en el post. No habla del montaje. Todavía no se vende: «Muy pronto».
+// Páginas: recursos/pagina-NN.jpg, a 1000 px, de «Fiestas sin sobresaltos (RORESMO 3D).pdf» (repositorio privado,
+// borradores-sin-publicar/fiestas-roresmo, pdftoppm). Recortes a 2000 px, con las mismas cajas que la v1, de las
+// páginas 3 («Se llama ___»), 6 (tarjetas de la agenda), 8 (así quiero participar), 10 (tarjetas para pedir),
+// 12 (el cartel de la entrada) y 13 (tarjetas de aviso). La campana enseña las páginas 6 y 10 a los lados (las
+// portadas de otros materiales llevan ARASAAC). Firma, lema y «Síguenos» llevan la bombilla 3D
+// (marca/12-simbolo-3d-transparente.png), como la web desde el 08/12/2026.
+
+// Una página del PDF como hoja de papel (ancho en px; el A4 mide 1 × 1,414).
+function hoja(padre, n, ancho) {
+  const h = crea('div', 'abs', padre);
+  Object.assign(h.style, { width: `${ancho}px`, height: `${Math.round(ancho * 1.414)}px`, background: '#fff', borderRadius: '12px', boxShadow: 'var(--sombra)', overflow: 'hidden' });
+  const img = crea('img', '', h);
+  img.src = `recursos/pagina-${String(n).padStart(2, '0')}.jpg`; img.alt = '';
+  Object.assign(img.style, { width: '100%', height: '100%', display: 'block' });
+  return h;
+}
+// Una tarjeta recortada del PDF, sobre cartulina blanca.
+function recorte(padre, src, ancho) {
+  const c = crea('div', 'abs', padre);
+  Object.assign(c.style, { width: `${ancho}px`, background: '#fff', borderRadius: '24px', boxShadow: 'var(--sombra)', padding: '16px', boxSizing: 'border-box' });
+  const img = crea('img', '', c); img.src = src; img.alt = '';
+  Object.assign(img.style, { width: '100%', display: 'block' });
+  return c;
+}
+function pastilla(padre, html, fondo, tam = 44, borde = '') {
+  const p = crea('div', 'pastilla', padre, html);
+  p.style.background = fondo; p.style.fontSize = `${tam}px`;
+  if (borde) p.style.border = `5px solid ${borde}`;
+  const svg = p.querySelector('svg');
+  if (svg) svg.style.cssText = `width:${Math.round(tam * 1.2)}px;height:${Math.round(tam * 1.2)}px`;
+  return p;
+}
+const COLORES = ['#2f6fd6', '#1fa67a', '#f6c12e', '#e8553e', '#8c4fb8', '#f5961f'];
+function confeti(el) {
+  const piezas = [];
+  for (let i = 0; i < 34; i++) {
+    const c = crea('div', 'confeti', el); c.style.background = COLORES[i % COLORES.length];
+    piezas.push({ c, x0: 80 + ((i * 53) % 920), v: 220 + ((i * 37) % 200), g: (i * 29) % 360 });
+  }
+  return piezas;
+}
+function pintaConfeti(piezas, t, t0) {
+  piezas.forEach((c, i) => {
+    const dt = t - t0;
+    if (dt < 0) { c.c.style.visibility = 'hidden'; return; }
+    pon(c.c, { x: c.x0 + Math.sin(dt * 3 + i) * 30, y: -40 + c.v * dt + 260 * dt * dt, r: c.g + dt * 280, o: clamp(1.8 - dt) });
+  });
+}
+// Ondas de sonido (la izquierda se pinta en espejo con sx negativo).
+const ONDAS = `<svg viewBox="0 0 100 200"><path d="M18 62q20 38 0 76" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/><path d="M48 34q36 66 0 132" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/></svg>`;
+function suenan(t, t0, periodo = 0.45) {
+  const dt = t - t0, ciclo = dt > 0 ? (dt / periodo) % 1 : 0;
+  return { o: dt > 0 ? salida(1 - ciclo) : 0, s: 0.8 + 0.35 * ciclo };
+}
+
+// La portada en el primer fotograma (500 px de ancho): el cierre vuelve aquí para que el reel se vea en bucle.
+const POS_PORTADA = { x: 290, y: 150, r: -2 };
+
+// 1. Gancho: la portada (el escenario) con música, ruido y gente
+escena(0, F(0).f + 0.3, (el) => {
+  const portada = hoja(el, 1, 500);
+  const nota1 = dibujo(el, ICONOS.musica, 130), nota2 = dibujo(el, ICONOS.musica, 100);
+  const ondaI = dibujo(el, ONDAS, 90, 180), ondaD = dibujo(el, ONDAS, 90, 180);
+  const ruido = chip(el, 'Ruido', 'coral'), gente = chip(el, 'Gente', 'morado');
+  [ruido, gente].forEach((c) => (c.style.fontSize = '46px'));
+  const tFes = T(0, 'festival'), tRui = T(0, 'ruido'), tGen = T(0, 'gente');
+  return (t) => {
+    pon(portada, { ...POS_PORTADA, s: 1 + 0.012 * Math.sin(t * 2) });
+    pon(nota1, { x: 120, y: 130 + flota(t, 0), ...sale(t, tFes - 0.1), r: -8 });
+    pon(nota2, { x: 840, y: 520 + flota(t, 2), ...sale(t, tFes + 0.2), r: 10 });
+    const s = suenan(t, tRui);
+    pon(ondaI, { x: 190, y: 300, sx: -s.s, sy: s.s, o: s.o });
+    pon(ondaD, { x: 800, y: 300, s: s.s, o: s.o });
+    pon(ruido, { x: 790, y: 150, ...sale(t, tRui - 0.08), r: 4 });
+    pon(gente, { x: 70, y: 640, ...sale(t, tGen - 0.08), r: -4 });
+  };
+});
+
+// 2. Un mal trago: la tarjeta «Me molesta el ruido» (página 10)
+escena(F(1).i - 0.25, F(1).f + 0.3, (el) => {
+  const tarjeta = recorte(el, 'recursos/molesta-ruido.png', 620);
+  const rayo1 = dibujo(el, MAS.rayo, 120), rayo2 = dibujo(el, MAS.rayo, 95);
+  const cambios = chip(el, 'Cambios', 'morado'); cambios.style.fontSize = '44px';
+  const mal = pastilla(el, '<span>Mal trago</span>', 'var(--coral-t)', 56, 'var(--coral)');
+  const tCam = T(1, 'cambios'), tTra = T(1, 'trago');
+  return (t, a) => {
+    pon(tarjeta, { x: 230, y: 150, ...sale(t, a + 0.1, 0.45), r: -2 });
+    pon(rayo1, { x: 150, y: 120, ...sale(t, a + 0.35), r: -12 });
+    pon(rayo2, { x: 850, y: 420, ...sale(t, a + 0.5), r: 14 });
+    pon(cambios, { x: 410, y: 30, ...sale(t, tCam - 0.1), r: -3 });
+    const dt = t - tTra;
+    const tiembla = dt > 0 ? 4 * Math.sin(dt * 28) * Math.exp(-3 * dt) : 0;
+    pon(mal, { x: 360, y: 620, ...sale(t, tTra - 0.3), r: 2 + tiembla });
+  };
+});
+
+// 3. Se lo cuentas antes: el título, la portada y un reloj que va hacia atrás
+escena(F(2).i - 0.25, F(2).f + 0.3, (el) => {
+  const titulo = crea('div', 'pastilla', el, '<span>Fiestas sin sobresaltos</span>');
+  Object.assign(titulo.style, { background: '#fff', border: '6px solid var(--azul)', font: "900 60px/1 'Outfit', sans-serif", padding: '18px 40px' });
+  const portada = hoja(el, 1, 330);
+  const reloj = relojVivo(el, 300);
+  const antes = pastilla(el, '<span>Antes de que llegue</span>', 'var(--amarillo)', 46);
+  const tFie = T(2, 'fiestas'), tAnt = T(2, 'antes');
+  return (t, a) => {
+    pon(titulo, { x: 165, y: 30, ...sale(t, tFie - 0.12, 0.45), r: -1.5 });
+    pon(portada, { x: 110, y: 200, ...sale(t, a + 0.1, 0.45), r: -5 });
+    pon(reloj.el, { x: 600, y: 220, ...sale(t, a + 0.3, 0.45) });
+    const g = suave(prog(t, tAnt - 0.15, 1.3));
+    reloj.minutero.setAttribute('transform', `rotate(${-720 * g} 50 50)`);
+    reloj.horaria.setAttribute('transform', `rotate(${120 - 60 * g} 50 50)`);
+    pon(antes, { x: 470, y: 590, ...sale(t, tAnt - 0.1), r: 2 });
+  };
+});
+
+// 4. La historia social (páginas 3 y 4): la lupa se acerca a «Se llama ___» y el hueco se rellena
+escena(F(3).i - 0.25, F(3).f + 0.3, (el) => {
+  const p3 = hoja(el, 3, 500), p4 = hoja(el, 4, 400);
+  const historia = chip(el, 'Historia social', 'azul'); historia.style.fontSize = '44px';
+  // La fila de la página 3 a 930 px (1720 × 262 recortada a 2000 px): el hueco va del 30,5 % al 64,7 % del ancho
+  // y la raya está al 67,2 % del alto.
+  const lupa = crea('div', 'abs', el);
+  Object.assign(lupa.style, { width: '940px', padding: '14px 0', boxSizing: 'border-box', background: '#fff', border: '5px solid var(--azul)', borderRadius: '24px', boxShadow: 'var(--sombra)' });
+  const fila = crea('img', '', lupa); fila.src = 'recursos/se-llama.png'; fila.alt = '';
+  Object.assign(fila.style, { width: '100%', display: 'block' });
+  const escrito = crea('div', 'abs', lupa, 'festival de Navidad');
+  Object.assign(escrito.style, { left: '292px', top: '74px', font: "italic 700 32px/1 'Atkinson', sans-serif", color: 'var(--azul)', whiteSpace: 'nowrap' });
+  const cole = pastilla(el, `${MAS.cole}<span>Tu cole</span>`, 'var(--verde-t)', 46, 'var(--verde)');
+  const tHis = T(3, 'historia'), tHue = T(3, 'huecos'), tFie = T(3, 'fiesta');
+  return (t, a) => {
+    pon(p3, { x: 60, y: 60, ...sale(t, a + 0.1, 0.45), r: -3 });
+    pon(p4, { x: 620, y: 110, ...sale(t, a + 0.3, 0.45), r: 3 });
+    pon(historia, { x: 300, y: 10, ...sale(t, tHis - 0.1), r: -2 });
+    pon(lupa, { x: 70, y: 560, ...sale(t, tHue - 0.2, 0.45) });
+    const p = prog(t, tHue + 0.15, 0.9);
+    escrito.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+    pon(cole, { x: 690, y: 770, ...sale(t, tFie - 0.1), r: 2 });
+  };
+});
+
+// 5. La agenda con velcro (página 5): tres tarjetas en «Hoy» y la primera pasa a «Terminado»
+escena(F(4).i - 0.25, F(4).f + 0.3, (el) => {
+  const K = 0.6, X = 240, Y = 20; // la página a 600 px; las medidas salen de la página a 1000 px
+  const agenda = hoja(el, 5, 600);
+  const FILAS = [361, 497, 633];
+  const tarjetas = ['llego-cole', 'en-fila', 'al-salon'].map((n) => {
+    const i = crea('img', 'abs', el); i.src = `recursos/${n}.png`; i.alt = ''; i.style.width = '174px';
+    return i;
+  });
+  const HOY = X + 331.5 * K - 87, TERMINADO = X + 731.5 * K - 87;
+  const filaY = (k) => Y + FILAS[k] * K - 34;
+  const hecho = dibujo(el, SVG.check, 70);
+  const velcro = chip(el, 'Con velcro', 'verde'); velcro.style.fontSize = '40px';
+  const tAge = T(4, 'agenda'), tVel = T(4, 'velcro'), tPas = T(4, 'pasa'), tTer = T(4, 'terminado');
+  return (t, a) => {
+    pon(agenda, { x: X, y: Y, ...sale(t, a + 0.05, 0.45) });
+    tarjetas.forEach((c, k) => {
+      const en = sale(t, tAge + 0.1 + k * 0.15, 0.4);
+      if (k > 0) { pon(c, { x: HOY, y: filaY(k), ...en }); return; }
+      const levanta = salida(prog(t, tPas - 0.25, 0.2));
+      const vuela = suave(prog(t, tPas - 0.05, 0.6));
+      const posa = salida(prog(t, tPas + 0.55, 0.15));
+      pon(c, {
+        x: mezcla(HOY, TERMINADO, vuela),
+        y: filaY(0) - Math.sin(Math.PI * vuela) * 90,
+        s: en.s * mezcla(mezcla(1, 1.25, levanta), 1, posa),
+        o: en.o,
+        r: mezcla(0, -5, levanta) * (1 - posa),
+      });
+      c.style.filter = levanta > 0 && posa < 1 ? 'drop-shadow(0 12px 16px rgb(30 43 85 / .35))' : 'none';
+    });
+    pon(hecho, { x: TERMINADO + 174 - 40, y: filaY(0) - 30, ...sale(t, tTer - 0.05, 0.4) });
+    pon(velcro, { x: 50, y: 120, ...sale(t, tVel - 0.1), r: -4 });
+  };
+});
+
+// 6. Elegís juntos cómo participa (página 8): en el escenario o desde su sitio
+escena(F(5).i - 0.25, F(5).f + 0.3, (el) => {
+  const pagina = hoja(el, 8, 470);
+  const juntos = pastilla(el, `${MAS.corazon}<span>Juntos</span>`, 'var(--morado-t)', 46, 'var(--morado)');
+  const sale1 = recorte(el, 'recursos/salgo-clase.png', 420), mira = recorte(el, 'recursos/miro-sitio.png', 420);
+  // el círculo de cada tarjeta está al 90 % del ancho y al 19 % del alto de la imagen (388 × 255 dentro del recorte)
+  const ok1 = dibujo(el, SVG.check, 80), ok2 = dibujo(el, SVG.check, 80);
+  const tJun = T(5, 'juntos'), tEsc = T(5, 'escenario'), tMir = T(5, 'mirando');
+  return (t, a) => {
+    pon(pagina, { x: 50, y: 90, ...sale(t, a + 0.1, 0.45), r: -3 });
+    pon(juntos, { x: 90, y: 10, ...sale(t, tJun - 0.1), r: -2 });
+    pon(sale1, { x: 590, y: 60, ...sale(t, tEsc - 0.15, 0.45) });
+    pon(mira, { x: 590, y: 430, ...sale(t, tMir - 0.15, 0.45) });
+    const o1 = sale(t, tEsc + 0.35, 0.4);
+    pon(ok1, { x: 915, y: 84, s: o1.s, o: o1.o * (1 - prog(t, tMir + 0.1, 0.2)) });
+    pon(ok2, { x: 915, y: 454, ...sale(t, tMir + 0.25, 0.4) });
+  };
+});
+
+// 7. El plan de descanso (página 9) y las tarjetas para pedirlo (página 10)
+escena(F(6).i - 0.25, F(6).f + 0.3, (el) => {
+  const pagina = hoja(el, 9, 460);
+  const plan = chip(el, 'Plan de descanso', 'verde'); plan.style.fontSize = '42px';
+  const descansar = recorte(el, 'recursos/descansar.png', 440), cascos = recorte(el, 'recursos/cascos.png', 440);
+  const tPla = T(6, 'plan'), tTar = T(6, 'tarjetas');
+  return (t, a) => {
+    pon(pagina, { x: 50, y: 110, ...sale(t, a + 0.1, 0.45), r: -3 });
+    pon(plan, { x: 70, y: 20, ...sale(t, tPla - 0.1), r: -2 });
+    pon(descansar, { x: 560, y: 90, ...sale(t, tTar - 0.15, 0.45), r: 3 });
+    pon(cascos, { x: 575, y: 440, ...sale(t, tTar + 0.3, 0.45), r: -3 });
+  };
+});
+
+// 8. Quien presenta avisa antes (página 13): sube la tarjeta «Ahora, un ruido fuerte»
+escena(F(7).i - 0.25, F(7).f + 0.3, (el) => {
+  const pagina = hoja(el, 13, 380);
+  const quien = chip(el, 'Quien presenta', 'azul'); quien.style.fontSize = '42px';
+  const tarjeta = recorte(el, 'recursos/ruido-fuerte.png', 470);
+  const ondaI = dibujo(el, ONDAS, 70, 140), ondaD = dibujo(el, ONDAS, 70, 140);
+  const avisa = pastilla(el, '<span>Avisa antes</span>', 'var(--amarillo)', 50);
+  const tPre = T(7, 'presenta'), tAvi = T(7, 'avisa'), tTar = T(7, 'tarjeta'), tRui = T(7, 'ruido');
+  return (t, a) => {
+    pon(pagina, { x: 50, y: 150, ...sale(t, a + 0.1, 0.45), r: -4 });
+    pon(quien, { x: 60, y: 40, ...sale(t, tPre - 0.15), r: -2 });
+    const sube = salida(prog(t, tTar - 0.25, 0.55));
+    pon(tarjeta, { x: 460, y: mezcla(420, 110, sube), o: sube > 0 ? clamp(sube * 3) : 0, r: mezcla(6, 2, sube) });
+    const s = suenan(t, tRui);
+    pon(ondaI, { x: 380, y: 220, sx: -s.s, sy: s.s, o: s.o });
+    pon(ondaD, { x: 940, y: 220, s: s.s, o: s.o });
+    pon(avisa, { x: 520, y: 600, ...sale(t, tAvi - 0.1), r: -2 });
+  };
+});
+
+// 9. Para cualquier fiesta y para toda la clase (página 7, «Más tarjetas de la fiesta»)
+escena(F(8).i - 0.25, F(8).f + 0.3, (el) => {
+  const pagina = hoja(el, 7, 450);
+  const FIESTAS = [['Navidad', 'coral'], ['Fin de trimestre', 'azul'], ['Carnaval', 'morado'], ['Fin de curso', 'verde']];
+  const chips = FIESTAS.map(([texto, color]) => { const c = chip(el, texto, color); c.style.fontSize = '42px'; return c; });
+  const toda = pastilla(el, `${MAS.cole}<span>Toda la clase</span>`, 'var(--amarillo)', 50);
+  const tCua = T(8, 'cualquier'), tTod = T(8, 'toda');
+  return (t, a) => {
+    pon(pagina, { x: 50, y: 70, ...sale(t, a + 0.1, 0.45), r: -3 });
+    chips.forEach((c, k) => pon(c, { x: k % 2 ? 590 : 560, y: 80 + 120 * k, ...sale(t, tCua - 0.1 + k * 0.18), r: k % 2 ? 2 : -2 }));
+    pon(toda, { x: 470, y: 640, ...sale(t, tTod - 0.15), r: -1.5 });
+  };
+});
+
+// 10. RORESMO (José, 09/12/2026, 13:26: «cuando nombras RORESMO… salen así, de las 4 esquinas del reel hacia el
+// centro, varios así como si fuera un chorro… de pictogramas… boom, boom, boom»). Primero, la portada de «Fiestas»
+// («Está hecho con…»). En «RORESMO», cuatro pictogramas salen de las cuatro esquinas del reel, chocan en el centro y sale
+// el nombre; después, cuatro golpes más, de cuatro pictogramas cada uno, que se quedan en corro alrededor. En «3D» dan
+// la vuelta uno detrás de otro; en «IdEducando», la bombilla 3D; en «nuestros», el sello. Son las imágenes 3D finales de
+// RORESMO (repositorio privado, generadores/roresmo/3d/finales), copiadas a 200 px en recursos/roresmo/.
+function carta(padre, nombre, lado) {
+  const c = crea('div', 'abs', padre);
+  Object.assign(c.style, { width: `${lado}px`, height: `${lado}px`, background: '#fff', borderRadius: `${Math.round(lado * 0.18)}px`, boxShadow: 'var(--sombra)', padding: `${Math.round(lado * 0.04)}px`, boxSizing: 'border-box' });
+  const img = crea('img', '', c); img.src = `recursos/roresmo/${nombre}.jpg`; img.alt = '';
+  Object.assign(img.style, { width: '100%', height: '100%', display: 'block', borderRadius: `${Math.round(lado * 0.14)}px` });
+  return c;
+}
+// Como pon(), con una vuelta en 3D sobre el eje vertical (ry, en grados).
+function ponGiro(el, { x = 0, y = 0, s = 1, r = 0, o = 1, ry = 0 }) {
+  el.style.transform = `translate(${x}px, ${y}px) perspective(800px) rotateY(${ry}deg) scale(${s}) rotate(${r}deg)`;
+  el.style.opacity = o;
+  el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+}
+escena(F(9).i - 0.25, F(9).f + 0.3, (el) => {
+  const LADO = 124, VUELO = 0.48;
+  // de dónde salen: el centro de cada carta, justo fuera de cada esquina del reel (la zona de escenas empieza a 555 px)
+  const ESQ = [[-110, -660], [1190, -660], [1190, 1460], [-110, 1460]]; // arriba izq., arriba der., abajo der., abajo izq.
+  // el corro: 16 sitios en una elipse alrededor del centro; cada esquina llena su cuarto, primero lo más cercano a la diagonal
+  const GRADOS = [[213.75, 236.25, 191.25, 258.75], [326.25, 303.75, 348.75, 281.25], [33.75, 56.25, 11.25, 78.75], [146.25, 123.75, 168.75, 101.25]];
+  const NOMBRES = ['fiesta', 'musica', 'disfraz', 'aplaudir', 'festival', 'cascos', 'bailar', 'contento',
+    'teatro', 'cantar', 'navidad', 'rincon-tranquilo', 'villancico', 'me-molesta-el-ruido', 'salon-de-actos', 'descanso'];
+  const PRIMEROS = ['instrumentos', 'adornos', 'mascaras', 'publico']; // chocan en el centro y sale el nombre
+  const tRor = T(9, 'roresmo'), tPic = T(9, 'pictogramas'), t3d = T(9, '3d'), tMar = T(9, 'marca'), tSon = T(9, 'son');
+  const CENTRO = [540, 292];
+  const portada = hoja(el, 1, 340);
+  const capa = crea('div', 'abs', el); // las estelas, debajo de los pictogramas
+  const estela = () => [0.5, 0.25].map((o) => {
+    const e = crea('div', 'abs', capa);
+    Object.assign(e.style, { width: `${LADO}px`, height: `${LADO}px`, borderRadius: `${Math.round(LADO * 0.18)}px`, background: '#fff', boxShadow: '0 10px 24px -14px rgb(30 43 85 / .35)' });
+    return { e, o };
+  });
+  const primeros = PRIMEROS.map((n, c) => ({ el: carta(el, n, LADO), de: ESQ[c], t0: tRor - 0.36, estela: estela() }));
+  const corro = [];
+  for (let k = 0; k < 4; k++) for (let c = 0; c < 4; c++) {
+    const g = GRADOS[c][k], a = (g * Math.PI) / 180;
+    corro.push({
+      el: carta(el, NOMBRES[k * 4 + c], LADO), de: ESQ[c], t0: tRor + 0.05 + 0.3 * k, estela: estela(),
+      a: [540 + 432 * Math.cos(a), 450 + 372 * Math.sin(a)], r0: c % 2 ? 40 : -40, r1: ((k * 4 + c) * 37) % 9 - 4,
+      vuelta: (((g - 258.75 + 360) % 360) / 22.5) * 0.035, // en «3D» dan la vuelta en orden, desde arriba y como las agujas del reloj
+    });
+  }
+  const destello = crea('div', 'abs', el);
+  Object.assign(destello.style, { width: '220px', height: '220px', borderRadius: '50%', border: '14px solid var(--amarillo)', boxSizing: 'border-box' });
+  const nombre = crea('div', 'pastilla', el, '<span>RORESMO</span>');
+  Object.assign(nombre.style, { background: 'var(--marino)', color: '#fff', font: "900 92px/1 'Outfit', sans-serif", letterSpacing: '4px', padding: '22px 40px', border: '7px solid var(--amarillo)' });
+  const en3d = pastilla(el, '<span>Pictogramas en 3D</span>', 'var(--amarillo)', 46);
+  const marca = pastilla(el, '<img src="recursos/simbolo-3d.png" style="width:64px;height:64px" alt=""><span>Hechos por IdEducando</span>', '#fff', 42, 'var(--azul)');
+  const sello = pastilla(el, `${MAS.corazon}<span>¡Son nuestros!</span>`, '#fff', 54, 'var(--coral)');
+  // cada estela va por el mismo camino, 0,04 y 0,08 s por detrás, y se apaga antes de que el pictograma llegue
+  const pintaEstela = (p, hasta) => p.estela.forEach(({ e, o }, i) => {
+    const q = salida(prog(t0de(p, i), 0, 1));
+    pon(e, { x: mezcla(p.de[0], hasta[0], q) - LADO / 2, y: mezcla(p.de[1], hasta[1], q) - LADO / 2, s: mezcla(0.5, 1, q) * (0.9 - 0.12 * i), o: q > 0 ? o * (1 - prog(q, 0.75, 0.25)) : 0 });
+  });
+  let ahora = 0;
+  const t0de = (p, i) => (ahora - 0.04 * (i + 1) - p.t0) / VUELO;
+  return (t, a) => {
+    ahora = t;
+    const fuera = suave(prog(t, tRor - 0.32, 0.3));
+    pon(portada, { x: 370, y: 110, s: sale(t, a + 0.05, 0.4).s * (1 - fuera), o: fuera < 1 && t > a ? 1 : 0, r: -2 });
+    // primer golpe: al centro, y allí revientan
+    primeros.forEach((p) => {
+      pintaEstela(p, CENTRO);
+      const q = salida(prog(t, p.t0, VUELO));
+      const fin = prog(t, p.t0 + VUELO - 0.04, 0.18);
+      pon(p.el, { x: mezcla(p.de[0], CENTRO[0], q) - LADO / 2, y: mezcla(p.de[1], CENTRO[1], q) - LADO / 2, s: mezcla(0.5, 0.95, q) + 0.6 * fin, r: mezcla(30, 0, q), o: t >= p.t0 ? 1 - fin : 0 });
+    });
+    const pd = prog(t, tRor + 0.06, 0.5);
+    pon(destello, { x: CENTRO[0] - 110, y: CENTRO[1] - 110, s: mezcla(0.3, 3.4, salida(pd)), o: pd > 0 && pd < 1 ? 1 - pd : 0 });
+    // cuatro golpes más, que se quedan en corro; tiemblan un poco cuando cae el sello
+    const golpe = t > tSon + 0.12 ? 7 * Math.exp(-7 * (t - tSon - 0.12)) * Math.sin((t - tSon - 0.12) * 45) : 0;
+    corro.forEach((p, j) => {
+      pintaEstela(p, p.a);
+      const q = salida(prog(t, p.t0, VUELO));
+      const bote = 0.14 * Math.sin(Math.PI * prog(t, p.t0 + VUELO * 0.8, 0.24));
+      const ry = 360 * suave(prog(t, t3d - 0.1 + p.vuelta, 0.6));
+      ponGiro(p.el, {
+        x: mezcla(p.de[0], p.a[0], q) - LADO / 2 + (j % 2 ? golpe : -golpe),
+        y: mezcla(p.de[1], p.a[1], q) - LADO / 2 + (q >= 1 ? flota(t, j) * 0.4 : 0),
+        s: mezcla(0.5, 1, q) + bote, r: mezcla(p.r0, p.r1, q), o: t >= p.t0 ? 1 : 0, ry,
+      });
+    });
+    const sn = sale(t, tRor + 0.04, 0.45);
+    pon(nombre, { x: (1080 - nombre.offsetWidth) / 2, y: CENTRO[1] - nombre.offsetHeight / 2, s: sn.s, o: sn.o });
+    const s3 = sale(t, tPic - 0.1);
+    ponGiro(en3d, { x: (1080 - en3d.offsetWidth) / 2, y: 404, s: s3.s, o: s3.o, r: -2, ry: 360 * suave(prog(t, t3d - 0.15, 0.6)) });
+    const sm = sale(t, tMar - 0.1);
+    pon(marca, { x: (1080 - marca.offsetWidth) / 2, y: 506, s: sm.s, o: sm.o, r: 1.5 });
+    // el sello cae de golpe: grande y transparente, a su tamaño en 0,18 s
+    const ps = prog(t, tSon + 0.12 - 0.18, 0.18);
+    pon(sello, { x: (1080 - sello.offsetWidth) / 2, y: 606, s: mezcla(2.3, 1, salida(ps)), o: ps > 0 ? Math.min(1, ps * 2) : 0, r: -7 });
+  };
+});
+
+// 11. La base de pictogramas: los 3D de RORESMO caen uno a uno en una rejilla, como ladrillos («Estamos construyendo»).
+// Las dos últimas casillas se llenan con «material» y «creando», y la última se queda vacía con su «+»: la base sigue
+// creciendo con cada material.
+const BASE = ['ayudar', 'beber', 'esperar', 'adios', 'ya-esta', 'bano', 'descanso', 'aplaudir', 'actuar',
+  'familia', 'docente', 'contento', 'cascos', 'me-molesta-el-ruido', 'rincon-tranquilo', 'salon-de-actos', 'musica', 'fiesta',
+  'festival', 'disfraz', 'casa', 'volver', 'coger-de-la-mano', 'sentarse', 'bailar', 'publico', 'cuento',
+  'instrumentos', 'silencio', 'cantar', 'villancico', 'colegio', 'navidad', 'reyes-magos', 'papa-noel', 'invierno',
+  'chocolate', 'altavoz', 'respirar', 'teatro', 'adornos', 'mascaras', 'camara', 'patio'];
+escena(F(10).i - 0.25, F(10).f + 0.3, (el) => {
+  const COLS = 9, FILAS = 5, LADO = 92, HUECO = 12, X0 = 78, Y0 = 124;
+  const sitio = (k) => [X0 + (k % COLS) * (LADO + HUECO), Y0 + Math.floor(k / COLS) * (LADO + HUECO)];
+  const huecos = [];
+  for (let k = 0; k < COLS * FILAS; k++) {
+    const h = crea('div', 'abs', el, '+');
+    Object.assign(h.style, { width: `${LADO}px`, height: `${LADO}px`, boxSizing: 'border-box', border: '4px dashed #d9c8a6', borderRadius: '18px', background: 'rgb(255 255 255 / .4)', font: "900 46px/84px 'Outfit', sans-serif", color: '#c9b48c', textAlign: 'center' });
+    huecos.push(h);
+  }
+  const tCon = T(10, 'construyendo'), tBas = T(10, 'base'), tPeq = T(10, 'peques'), tMat = T(10, 'material'), tCre = T(10, 'creando');
+  const llegan = BASE.map((n, k) => (k < 42 ? tCon + 0.05 + 0.055 * k : k === 42 ? tMat + 0.1 : tCre + 0.05));
+  const fichas = BASE.map((n) => {
+    const c = carta(el, n, LADO);
+    c.style.boxShadow = '0 2px 0 rgb(30 43 85 / .06), 0 12px 24px -12px rgb(30 43 85 / .4)';
+    return c;
+  });
+  const titulo = pastilla(el, '<img src="recursos/simbolo-3d.png" style="width:62px;height:62px" alt=""><span>Nuestra base de pictogramas</span>', '#fff', 44, 'var(--azul)');
+  const peques = pastilla(el, `${MAS.corazon}<span>Lo que necesitan los peques</span>`, 'var(--coral-t)', 38, 'var(--coral)');
+  const material = pastilla(el, `${MAS.hoja}<span>Cada material nuevo</span>`, 'var(--verde-t)', 38, 'var(--verde)');
+  return (t, a) => {
+    huecos.forEach((h, k) => {
+      const [x, y] = sitio(k);
+      const ultimo = k === COLS * FILAS - 1;
+      const late = ultimo && t > tCre + 0.3 ? 1 + 0.08 * Math.sin((t - tCre - 0.3) * 7) : 1;
+      pon(h, { x, y, s: aparece(t, a + 0.02 * k, 0.3) * late, o: t > a ? 1 : 0 });
+    });
+    fichas.forEach((f, k) => {
+      const [x, y] = sitio(k);
+      const p = prog(t, llegan[k], 0.32);
+      pon(f, { x, y: y - 70 * (1 - salida(p)), s: mezcla(0.7, 1, salida(p)) + 0.1 * Math.sin(Math.PI * prog(t, llegan[k] + 0.22, 0.2)), o: clamp(p * 4) });
+    });
+    const st = sale(t, tBas - 0.15);
+    pon(titulo, { x: (1080 - titulo.offsetWidth) / 2, y: 16, s: st.s, o: st.o });
+    const sp = sale(t, tPeq - 0.1);
+    pon(peques, { x: 70, y: 664, s: sp.s, o: sp.o, r: -1.5 });
+    const sm = sale(t, tMat - 0.1);
+    pon(material, { x: 1010 - material.offsetWidth, y: 772, s: sm.s, o: sm.o, r: 1.5 });
+  };
+});
+
+// 12. El lema, con la bombilla 3D
+escena(F(11).i - 0.25, F(11).f + 0.45, (el) => {
+  const rayos = crea('div', 'abs', el);
+  Object.assign(rayos.style, { width: '640px', height: '640px', left: '220px', top: '0px', borderRadius: '50%', background: 'repeating-conic-gradient(from 0deg, rgb(246 193 46 / .35) 0 10deg, transparent 10deg 30deg)' });
+  const bombilla = crea('img', 'abs', el); bombilla.src = 'recursos/simbolo-3d.png'; bombilla.style.cssText = 'width:330px;height:330px;left:375px;top:150px';
+  const lema = crea('div', 'lema', el, '<span>Cada peque,</span><br><span>una idea.</span>');
+  const [l1, l2] = lema.querySelectorAll('span');
+  const t1 = T(11, 'cada'), t2 = T(11, 'una');
+  return (t, a) => {
+    pon(rayos, { r: t * 18, s: aparece(t, a, 0.6) });
+    pon(bombilla, { s: aparece(t, a + 0.05, 0.5), r: Math.sin(t * 3) * 3 });
+    pon(lema, { x: 0, y: 520 });
+    l1.style.opacity = salida(prog(t, t1 - 0.05, 0.3)); l2.style.opacity = salida(prog(t, t2 - 0.05, 0.3));
+  };
+});
+
+// 13. Ya a la venta (José, 09/12/2026: «ponerlo como que ya está disponible en nuestra tienda»): la portada y dos tarjetas
+// de precio, como en la ficha de la tienda. El PDF, a 2,50 €, y montado, a 5,95 € más 8,20 € de envío, con el IVA incluido.
+// «Precio de lanzamiento» solo se ve: la voz no lo dice.
+// Una tienda con su toldo (dibujo propio).
+const TIENDA = `<svg viewBox="0 0 100 100">
+  <rect x="18" y="44" width="64" height="44" rx="3" fill="#fff" stroke="${C.marino}" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="41" y="60" width="18" height="28" rx="2" fill="${C.amarillo}" stroke="${C.marino}" stroke-width="5"/>
+  <path d="M12 20h76v18a9.5 9.5 0 0 1-19 0a9.5 9.5 0 0 1-19 0a9.5 9.5 0 0 1-19 0a9.5 9.5 0 0 1-19 0z" fill="${C.coral}" stroke="${C.marino}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M31 22v14M69 22v14" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</svg>`;
+// Una tarjeta de precio: el dibujo en un círculo; a su lado, el nombre con «IVA incluido» y la cifra; debajo, una nota.
+function precio(padre, { color, icono, fondo, lado, nombre, cifra, nota, notaLado }) {
+  const c = crea('div', 'abs', padre);
+  Object.assign(c.style, { width: '630px', padding: '18px 30px 20px 22px', background: '#fff', border: `6px solid var(--${color})`, borderRadius: '34px', boxShadow: 'var(--sombra)' });
+  const fila = crea('div', '', c);
+  Object.assign(fila.style, { display: 'flex', alignItems: 'center', gap: '26px' });
+  const ic = crea('div', '', fila, icono);
+  Object.assign(ic.style, { width: '124px', height: '124px', flex: 'none', borderRadius: '50%', background: fondo, display: 'flex', alignItems: 'center', justifyContent: 'center' });
+  Object.assign(ic.querySelector('svg').style, { width: `${lado[0]}px`, height: `${lado[1]}px` });
+  const col = crea('div', '', fila);
+  col.style.flex = '1';
+  const cab = crea('div', '', col);
+  Object.assign(cab.style, { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '18px' });
+  crea('div', '', cab, nombre).style.cssText = "font:800 44px/1 'Outfit', sans-serif;color:var(--marino);white-space:nowrap";
+  const iva = crea('div', '', cab, 'IVA incluido');
+  iva.style.cssText = "font:700 28px/1 'Atkinson', sans-serif;color:var(--suave);white-space:nowrap";
+  const cif = crea('div', '', col, cifra);
+  cif.style.cssText = "font:900 92px/1 'Outfit', sans-serif;color:var(--marino);transform-origin:0 75%;white-space:nowrap;margin-top:8px";
+  const pie = crea('div', '', c, nota);
+  Object.assign(pie.style, { display: 'flex', alignItems: 'center', gap: '14px', marginTop: '12px', paddingTop: '12px', borderTop: '4px dashed #ecdcb8', font: "700 32px/1.1 'Atkinson', sans-serif", color: 'var(--marino)', whiteSpace: 'nowrap' });
+  Object.assign(pie.querySelector('svg').style, { width: `${notaLado[0]}px`, height: `${notaLado[1]}px`, flex: 'none' });
+  return { c, cif, iva, pie };
+}
+escena(F(12).i - 0.25, F(12).f + 0.3, (el) => {
+  const titulo = crea('div', 'pastilla', el, `${TIENDA}<span>¡Ya a la venta!</span>`);
+  Object.assign(titulo.style, { background: 'var(--amarillo)', font: "900 84px/1 'Outfit', sans-serif", padding: '16px 48px 16px 30px' });
+  titulo.querySelector('svg').style.cssText = 'width:100px;height:100px';
+  const portada = hoja(el, 1, 330);
+  const pdf = precio(el, { color: 'azul', icono: SVG.descarga, fondo: 'var(--azul)', lado: [66, 66], nombre: 'PDF', cifra: '2,50 €', nota: `${MAS.sobre}<span>Al momento, en tu correo</span>`, notaLado: [48, 48] });
+  const mon = precio(el, { color: 'morado', icono: MAS.cajaCerrada, fondo: 'var(--morado-t)', lado: [92, 78], nombre: 'Montado', cifra: '5,95 €', nota: `${MAS.furgoneta}<span>+ 8,20 € de envío</span>`, notaLado: [80, 48] });
+  const sello = pastilla(el, `${MAS.destello}<span>Precio de lanzamiento</span>`, '#fff', 42, 'var(--naranja)');
+  const conf = confeti(el);
+  const tYa = T(12, 'ya'), tTie = T(12, 'tienda'), tPdf = T(12, 'pdf'), tP1 = T(12, '2,50');
+  const tMon = T(12, 'montado'), tP2 = T(12, '5,95'), tMas = T(12, 'más');
+  return (t) => {
+    pon(titulo, { x: (1080 - titulo.offsetWidth) / 2, y: 6, ...sale(t, tYa - 0.12, 0.45), r: -2 });
+    pintaConfeti(conf, t, tYa + 0.05);
+    pon(portada, { x: 52, y: 182, ...sale(t, tTie - 0.15, 0.45), r: -3 });
+    // las tarjetas entran desde la derecha; la cifra salta cuando la voz la dice
+    const e1 = salida(prog(t, tPdf - 0.3, 0.45)), e2 = salida(prog(t, tMon - 0.3, 0.45));
+    pon(pdf.c, { x: mezcla(1120, 410, e1), y: 156, o: e1 > 0 ? 1 : 0, r: mezcla(6, 0, e1) });
+    pon(mon.c, { x: mezcla(1120, 410, e2), y: 452, o: e2 > 0 ? 1 : 0, r: mezcla(6, 0, e2) });
+    pon(pdf.cif, sale(t, tP1 - 0.05, 0.45)); pon(pdf.iva, sale(t, tP1 + 0.3)); pon(pdf.pie, sale(t, tP1 + 0.75));
+    pon(mon.cif, sale(t, tP2 - 0.05, 0.45)); pon(mon.iva, sale(t, tP2 + 0.3)); pon(mon.pie, sale(t, tMas - 0.1));
+    // el sello cae de golpe, como un tampón
+    const ps = prog(t, tP2 + 0.8, 0.18);
+    pon(sello, { x: (1080 - sello.offsetWidth) / 2, y: 760, s: mezcla(2.2, 1, salida(ps)), o: ps > 0 ? Math.min(1, ps * 2) : 0, r: -3 });
+  };
+});
+
+// 14. Cómo se compra: el móvil con la web (inicio, menú, tienda y ficha) y los tres pasos al lado. Capturas de la web
+// construida en local con la tienda abierta (capturar-local.cjs, rehechas el 09/12/2026 con el envío «a toda España»);
+// las medidas son de recursos/capturas-v4.json, en px de la captura de 780 px. Al final todo se va menos la portada, que
+// vuelve a su sitio del primer fotograma: el reel se ve en bucle.
+// Un paso de la ruta: el número en un círculo y el texto en dos líneas.
+function paso(padre, n, arriba, grande, color, tinta = '#fff') {
+  const p = crea('div', 'abs', padre);
+  Object.assign(p.style, { display: 'flex', alignItems: 'center', gap: '20px', padding: '14px 30px 14px 14px', background: '#fff', border: `5px solid var(--${color})`, borderRadius: '30px', boxShadow: 'var(--sombra)', whiteSpace: 'nowrap' });
+  const num = crea('div', '', p, String(n));
+  Object.assign(num.style, { width: '80px', height: '80px', flex: 'none', borderRadius: '50%', background: `var(--${color})`, color: tinta, font: "900 50px/80px 'Outfit', sans-serif", textAlign: 'center' });
+  crea('div', '', p, `<small style="display:block;font:700 30px/1.15 'Atkinson', sans-serif;color:var(--suave)">${arriba}</small><b style="display:block;font:900 44px/1.1 'Outfit', sans-serif;color:var(--marino)">${grande}</b>`);
+  return p;
+}
+// Dónde se toca en cada captura: el menú, «Tienda», la portada de la tarjeta y los dos botones de compra de la ficha.
+const CAP = {
+  menu: { x: 657, y: 34, w: 91, h: 88 }, tienda: { x: 32, y: 346, w: 716, h: 87 }, tarjeta: { x: 210, y: 1620, w: 370, h: 480 },
+  pdf: { x: 74, y: 2801, w: 631, h: 109 }, montado: { x: 74, y: 3354, w: 631, h: 109 },
+};
+escena(F(13).i - 0.25, D + 1, (el) => {
+  const MX = 36, MY = 0, MS = 0.95; // el móvil, a la izquierda y al 95 %
+  const m = telefono(el, ['inicio', 'menu', 'tienda', 'ficha']);
+  const tEnt = T(13, 'entra'), tPul = T(13, 'pulsa'), tTie = T(13, 'tienda'), tEli = T(13, 'elige'), tPdf = T(13, 'pdf'), tMon = T(13, 'montado');
+  // los toques, en orden, y la pantalla en la que se dan (0 inicio, 1 menú, 2 tienda, 3 ficha); cada uno con su foco,
+  // su onda y su dedo, para que la onda de un toque acabe aunque empiece el siguiente
+  const TOQUES = [
+    { t: tPul - 0.5, pantalla: 0, caja: CAP.menu },
+    { t: tTie, pantalla: 1, caja: CAP.tienda },
+    { t: tTie + 0.55, pantalla: 2, caja: CAP.tarjeta },
+    { t: tPdf, pantalla: 3, caja: CAP.pdf },
+    { t: tMon, pantalla: 3, caja: CAP.montado },
+  ].map((q) => ({ ...q, foco: crea('div', 'foco', el), onda: crea('div', 'onda', el), dedo: crea('div', 'dedo', el) }));
+  const pasos = [paso(el, 1, 'Entra en', 'ideducando.es', 'azul'), paso(el, 2, 'Pulsa', '«Tienda»', 'morado'), paso(el, 3, 'Elige', 'PDF o montado', 'amarillo', 'var(--marino)')];
+  const cPdf = chip(el, 'PDF · 2,50 €', 'azul'), cMon = chip(el, 'Montado · 5,95 € + envío', 'morado');
+  [cPdf, cMon].forEach((c) => (c.style.fontSize = '34px'));
+  const portada = hoja(el, 1, 500);
+  const ALTO = Math.round(500 * 1.414);
+  const ENTRA = [0, TOQUES[0].t + 0.15, TOQUES[1].t + 0.15, TOQUES[2].t + 0.15]; // cuándo sale cada pantalla
+  const scroll = (k, t) => (k === 3 ? mezcla(2100, 2392, suave(prog(t, ENTRA[3], 0.4))) : k === 2 ? 1560 : 0);
+  // de un punto de la captura a la escena: el borde del móvil (16 px), la escala de la pantalla y el 95 % del móvil
+  const enEscena = (cx, cy, sy) => [MX + 235 + (16 + cx * ESCALA - 235) * MS, MY + 450 + (16 + (cy - sy) * ESCALA - 450) * MS];
+  return (t, a, b) => {
+    const bucle = suave(prog(t, D - 0.6, 0.5)), fuera = 1 - bucle;
+    pon(m.t, { x: MX, y: MY + 50 * (1 - salida(prog(t, a, 0.45))), s: MS, o: fuera });
+    m.imgs.forEach((img, k) => {
+      desplaza(img, scroll(k, t));
+      if (k > 0) img.style.opacity = salida(prog(t, ENTRA[k], 0.18));
+    });
+    // cada toque: el foco amarillo un poco antes, el dedo que aprieta y la onda
+    TOQUES.forEach((q) => {
+      const [x0, y0] = enEscena(q.caja.x, q.caja.y, scroll(q.pantalla, t));
+      const w = q.caja.w * ESCALA * MS, h = q.caja.h * ESCALA * MS;
+      Object.assign(q.foco.style, { left: `${x0 - 10}px`, top: `${y0 - 10}px`, width: `${w + 20}px`, height: `${h + 20}px` });
+      const vf = t < q.t + 0.25 ? salida(prog(t, q.t - 0.3, 0.2)) : 1 - prog(t, q.t + 0.25, 0.15);
+      pon(q.foco, { s: 1 + 0.03 * Math.sin(t * 9), o: vf * fuera });
+      q.onda.style.left = q.dedo.style.left = `${x0 + w / 2}px`; q.onda.style.top = q.dedo.style.top = `${y0 + h / 2}px`;
+      const pT = prog(t, q.t, 0.6);
+      pon(q.onda, { s: mezcla(0.6, 3.2, salida(pT)), o: pT > 0 && pT < 1 ? (1 - pT) * fuera : 0 });
+      pon(q.dedo, { s: mezcla(1.25, 0.9, salida(prog(t, q.t - 0.2, 0.2))), o: t > q.t - 0.2 && t < q.t + 0.45 ? fuera : 0 });
+    });
+    // los tres pasos, a la derecha, cuando la voz los dice; debajo, lo que cuesta cada cosa
+    const X = Math.min(515, 1030 - Math.max(...pasos.map((p) => p.offsetWidth)));
+    const tP = [tEnt - 0.05, tPul - 0.1, tEli - 0.1];
+    pasos.forEach((p, i) => { const s = sale(t, tP[i]); pon(p, { x: X, y: 62 + 172 * i, s: s.s, o: s.o * fuera, r: i % 2 ? 1.2 : -1.2 }); });
+    const c1 = sale(t, tPdf - 0.05), c2 = sale(t, tMon - 0.05);
+    pon(cPdf, { x: Math.min(X + 6, 1025 - cPdf.offsetWidth), y: 600, s: c1.s, o: c1.o * fuera, r: -2 });
+    pon(cMon, { x: Math.min(X + 6, 1025 - cMon.offsetWidth), y: 696, s: c2.s, o: c2.o * fuera, r: 1.5 });
+    // bucle: la portada sale del móvil y crece hasta su sitio del primer fotograma. La escena crece un 3,5 % mientras dura
+    // (desde el centro, 540 × 450): se compensa para casar con el fotograma 0.
+    const z = mezcla(1, 1.035, prog(t, a, Math.max(1, b - a)));
+    const xFin = 540 + (POS_PORTADA.x + 250 - 540) / z - 250;
+    const yFin = 450 + (POS_PORTADA.y + ALTO / 2 - 450) / z - ALTO / 2;
+    pon(portada, {
+      x: mezcla(MX + 235 - 250, xFin, bucle), y: mezcla(450 - ALTO / 2, yFin, bucle),
+      s: mezcla(0.3, 1 / z, bucle), r: mezcla(-4, POS_PORTADA.r, bucle), o: clamp(bucle * 2.5),
+    });
+  };
+});
+
+arranca();
+</script>
+</body>
+</html>

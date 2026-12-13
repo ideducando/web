@@ -1,6 +1,7 @@
 ---
 // Ficha de un producto de la tienda, como en cualquier tienda: la galería a un lado y, al otro, qué es,
-// en qué punto está y el botón para escribirnos. Todavía no está a la venta (José, 04/11/2026).
+// en qué punto está y el botón para escribirnos (José, 04/11/2026). Si está a la venta, el precio y el
+// botón para comprarlo en Payhip, con un enlace normal (José, 09/12/2026).
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
@@ -65,13 +66,43 @@ const filasTabla: { etiqueta: string; texto: string; enlace?: string }[] = !t
         { etiqueta: 'Encuadernación', texto: t.encuadernacion ?? '' },
       ];
 const estado = ESTADOS_TIENDA[d.estado];
+// A la venta (José, 09/12/2026): con su precio y su enlace de Payhip. Los dos van juntos y solo con ese estado.
+const aLaVenta = d.estado === 'a-la-venta';
+if (aLaVenta !== Boolean(d.precio) || aLaVenta !== Boolean(d.comprar)) {
+  throw new Error(
+    `La ficha de la tienda «${producto.id}»: el estado «a-la-venta» lleva «precio» y «comprar», y sin ese estado no lleva ninguno.`,
+  );
+}
+// Montado y enviado a casa (José, 09/12/2026): precio, envío y enlace van juntos, y solo si está a la venta.
+const camposMontado = [d.montado_precio, d.montado_envio, d.montado_comprar].filter(Boolean).length;
+const montado = camposMontado === 3;
+if ((camposMontado !== 0 && !montado) || (montado && !aLaVenta)) {
+  throw new Error(
+    `La ficha de la tienda «${producto.id}»: «montado_precio», «montado_envio» y «montado_comprar» van los tres juntos y solo con el estado «a-la-venta».`,
+  );
+}
+// Mientras falte el enlace de verdad de Payhip, la ficha lleva «PENDIENTE». La vista previa se construye igual,
+// pero la web publicada no: si se fusiona antes de tiempo, la publicación se para y la web sigue como estaba.
+// CONTEXT lo pone Netlify («production» en main).
+if (process.env.CONTEXT === 'production' && [d.comprar, d.montado_comprar].some((enlace) => enlace?.includes('PENDIENTE'))) {
+  throw new Error(
+    `La ficha de la tienda «${producto.id}»: falta el enlace de Payhip (pone PENDIENTE). Pon el de verdad antes de publicar.`,
+  );
+}
+// Fabricante del montado (Reglamento (UE) 2023/988 de seguridad de los productos): sale de las mismas
+// variables de Netlify que el aviso legal, para no escribir el domicilio en el repositorio.
+const fabricante =
+  [process.env.TITULAR_NOMBRE, process.env.TITULAR_DOMICILIO]
+    .map((v) => (v ?? '').trim())
+    .filter(Boolean)
+    .join(', ') || 'IdEducando E.A.R., en Cartagena (Murcia)';
 const bloqueadas = fotos.filter((f) => f.bloqueada).length;
 const nitidas = fotos.length - bloqueadas;
 const notaGaleria =
   bloqueadas > 0
     ? `${nitidas === 1 ? 'La portada se ve entera' : `${nitidas} fotos se ven enteras`} y ${
         bloqueadas === 1 ? 'una página va bloqueada' : `${bloqueadas} páginas van bloqueadas`
-      } hasta que salga a la venta.`
+      }${aLaVenta ? ': las tienes enteras al comprarlo.' : ' hasta que salga a la venta.'}`
     : '';
 
 const materialRelacionado = d.relacionado
@@ -118,25 +149,66 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
           <h1>{d.titulo}</h1>
           <p class="entradilla">{d.resumen}</p>
 
-          <div class="bloqueo">
-            <p class="bloqueo__titulo">
-              <Icono nombre="candado" />
-              <span><strong>Bloqueado.</strong> Todavía no está a la venta.</span>
-            </p>
-            <p>
-              Escríbenos y te contamos qué tenemos, en qué punto está y cuándo saldrá. Lo que nos pidáis nos ayuda a
-              decidir qué terminamos primero.
-            </p>
-            <a class="boton boton--principal bloqueo__boton" href={enlaceContacto(d.titulo)}>
-              <Icono nombre="correo" />
-              Ponte en contacto con nosotros
-            </a>
-            <p class="bloqueo__nota">
-              Se abre tu programa de correo con el mensaje empezado. Si no se abre, escríbenos a{' '}
-              <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.
-            </p>
-            {pedirMontado && <LoNecesitasMontado producto={`tienda:${producto.id}`} titulo={d.titulo} />}
-          </div>
+          {
+            aLaVenta ? (
+              <div class="compra">
+                {d.precio_nota && <p class="compra__etiqueta">{d.precio_nota}</p>}
+                <p class="compra__precio">
+                  <strong>{d.precio}</strong>
+                  <span>IVA incluido · PDF para descargar</span>
+                </p>
+                <a class="boton boton--principal compra__boton" href={d.comprar}>
+                  <Icono nombre="descarga" />
+                  Comprar el PDF
+                </a>
+                <p class="compra__nota">
+                  Pagas con tarjeta en Payhip, la tienda que cobra por nosotros. Al momento recibes el PDF por correo.
+                </p>
+                {montado && (
+                  <div class="compra__montado">
+                    <p class="compra__subtitulo">Montado y enviado a casa</p>
+                    <p class="compra__precio">
+                      <strong>{d.montado_precio}</strong>
+                      <span>IVA incluido · más {d.montado_envio} de envío</span>
+                    </p>
+                    <a class="boton boton--secundario compra__boton" href={d.montado_comprar}>
+                      <Icono nombre="paquete" />
+                      Comprar montado
+                    </a>
+                    <p class="compra__nota">
+                      Lo imprimimos en cartulina, lo plastificamos y lo montamos en Cartagena. Te lo enviamos por
+                      Correos a toda España en un plazo de 7 días (a Canarias, Ceuta y Melilla, con aduana). Pagas con tarjeta en Payhip, que
+                      te pide la dirección de envío.
+                    </p>
+                  </div>
+                )}
+                <p class="compra__nota">
+                  Antes de pagar, lee las <a href={ruta('/condiciones-de-venta/')}>condiciones de venta</a>.
+                </p>
+                {pedirMontado && <LoNecesitasMontado producto={`tienda:${producto.id}`} titulo={d.titulo} />}
+              </div>
+            ) : (
+              <div class="bloqueo">
+                <p class="bloqueo__titulo">
+                  <Icono nombre="candado" />
+                  <span><strong>Bloqueado.</strong> Todavía no está a la venta.</span>
+                </p>
+                <p>
+                  Escríbenos y te contamos qué tenemos, en qué punto está y cuándo saldrá. Lo que nos pidáis nos ayuda a
+                  decidir qué terminamos primero.
+                </p>
+                <a class="boton boton--principal bloqueo__boton" href={enlaceContacto(d.titulo)}>
+                  <Icono nombre="correo" />
+                  Ponte en contacto con nosotros
+                </a>
+                <p class="bloqueo__nota">
+                  Se abre tu programa de correo con el mensaje empezado. Si no se abre, escríbenos a{' '}
+                  <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.
+                </p>
+                {pedirMontado && <LoNecesitasMontado producto={`tienda:${producto.id}`} titulo={d.titulo} />}
+              </div>
+            )
+          }
 
           <p class={`estado-tienda estado-tienda--${estado.color}`}>
             <strong>{estado.nombre}.</strong>
@@ -171,12 +243,12 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
     <article class="prosa ficha-texto">
       <Content />
 
-      <h2>Qué incluirá</h2>
+      <h2>{aLaVenta ? 'Qué incluye' : 'Qué incluirá'}</h2>
       <ul>
         {d.incluye.map((i) => <li>{i}</li>)}
       </ul>
 
-      <h2>Cómo se podrá conseguir</h2>
+      <h2>{aLaVenta ? 'Cómo conseguirlo' : 'Cómo se podrá conseguir'}</h2>
       <ul>
         {d.formatos.map((f) => <li>{f}</li>)}
       </ul>
@@ -231,8 +303,32 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
         </div>
         <div>
           <dt>Precio</dt>
-          <dd>Todavía sin precio: no está a la venta</dd>
+          <dd>
+            {aLaVenta ? `${d.precio}, IVA incluido (PDF)` : 'Todavía sin precio: no está a la venta'}
+            {montado && (
+              <>
+                <br />
+                {`${d.montado_precio}, IVA incluido, más ${d.montado_envio} de envío (montado)`}
+              </>
+            )}
+          </dd>
         </div>
+        {
+          montado && (
+            <>
+              <div>
+                <dt>Seguridad del montado</dt>
+                <dd>Lleva piezas pequeñas, como los círculos de velcro: no es apto para menores de 3 años.</dd>
+              </div>
+              <div>
+                <dt>Lo monta y lo vende</dt>
+                <dd>
+                  {fabricante}. <a href="mailto:hola@ideducando.es">hola@ideducando.es</a>
+                </dd>
+              </div>
+            </>
+          )
+        }
         <div>
           <dt>Derechos</dt>
           <dd><a href={ruta('/licencias/')}>Todos los derechos reservados</a></dd>
@@ -321,6 +417,77 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
 
   .ficha__info h1 {
     font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.8rem);
+  }
+
+  .compra {
+    margin-block: 1.25rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: var(--radio);
+    background: var(--blanco);
+    border: 2px solid var(--verde);
+  }
+
+  .compra > p {
+    margin: 0 0 0.8rem;
+  }
+
+  .compra__precio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.75rem;
+  }
+
+  .compra__precio strong {
+    font: 700 clamp(1.8rem, 1.5rem + 1vw, 2.2rem) / 1.1 var(--letra-titulos);
+  }
+
+  .compra__precio span {
+    color: var(--texto-suave);
+  }
+
+  .compra__boton {
+    width: 100%;
+    min-height: 3.4rem;
+    font-size: 1.1rem;
+  }
+
+  @media (min-width: 30em) {
+    .compra__boton {
+      width: auto;
+    }
+  }
+
+  .compra .compra__nota {
+    margin: 0.8rem 0 0;
+    font-size: 0.92rem;
+    color: var(--texto-suave);
+  }
+
+  .compra .compra__etiqueta {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: var(--amarillo);
+    color: var(--marino);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .compra__montado {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--linea);
+  }
+
+  .compra__montado > p {
+    margin: 0 0 0.8rem;
+  }
+
+  .compra .compra__subtitulo {
+    margin-bottom: 0.3rem;
+    font: 700 1.05rem / 1.3 var(--letra-titulos);
   }
 
   .bloqueo {
