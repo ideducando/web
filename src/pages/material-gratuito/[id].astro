@@ -155,6 +155,9 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
                       </span>
                     </span>
                   </button>
+                  <p class="ficha__pista" data-mochila-pista hidden>
+                    Puedes juntar varios materiales en tu mochila y te llegan todos en un solo correo.
+                  </p>
                   <div class="ficha__en-mochila" data-mochila-hecho hidden>
                     <p class="ficha__aviso" role="status">
                       <Icono nombre="ok" />
@@ -420,6 +423,8 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
 
     const boton = document.querySelector<HTMLButtonElement>('[data-mochila-anadir]');
     const hecho = document.querySelector<HTMLElement>('[data-mochila-hecho]');
+    // «Puedes juntar varios materiales…» (José, 14/12/2026): sale con el botón y se va con él.
+    const pista = document.querySelector<HTMLElement>('[data-mochila-pista]');
 
     if (boton && hecho) {
       const id = boton.dataset.mochilaAnadir!;
@@ -427,6 +432,7 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
       const pintar = () => {
         const dentro = estaEnMochila(id);
         boton.hidden = dentro;
+        if (pista) pista.hidden = dentro;
         hecho.hidden = !dentro;
         if (llevas) llevas.textContent = `Llevas ${cuantos(leerMochila().length)}.`;
       };
@@ -590,6 +596,12 @@ const cita = `«${d.titulo}», ${d.autoria === 'Equipo IdEducando' ? 'IdEducando
   }
   .ficha__pronto {
     margin: 0;
+  }
+
+  .ficha__pista {
+    margin: 0.6rem 0 0;
+    font-size: 0.95rem;
+    color: var(--texto-suave);
   }
 
   .ficha__aviso {

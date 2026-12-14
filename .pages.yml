@@ -220,6 +220,13 @@ content:
         default: ""
         options:
           format: yyyy-MM-dd
+      - name: novedad
+        label: Día en que sale en la web
+        type: date
+        default: ""
+        description: "Opcional. Rellénalo solo si no es la fecha de publicación, por ejemplo al desbloquear un material. Durante 48 horas desde ese día (o desde la fecha de publicación) sale con «Nuevo» arriba de la portada."
+        options:
+          format: yyyy-MM-dd
       - name: destacado
         label: Destacado en el escaparate
         type: boolean
@@ -315,7 +322,7 @@ content:
       - name: precio_nota
         label: Nota junto al precio
         type: string
-        description: "Opcional. Por ejemplo: Precio de lanzamiento: es nuestro primer material a la venta. Nunca un precio tachado."
+        description: "Opcional. Por ejemplo: Precio de lanzamiento: es nuestro primer material a la venta. Nunca un precio tachado. Con nota, el producto sale arriba de la portada, en «Novedades», con lo que va antes de los dos puntos."
       - name: montado_precio
         label: Precio montado, con IVA
         type: string
@@ -445,6 +452,13 @@ content:
         label: Fecha de la última revisión
         type: date
         default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: novedad
+        label: Día en que sale en la tienda
+        type: date
+        default: ""
+        description: "Opcional. Rellénalo solo si no es la fecha, por ejemplo al desbloquear un producto. Durante 48 horas desde ese día (o desde la fecha) sale con «Nuevo» arriba de la portada."
         options:
           format: yyyy-MM-dd
       - name: borrador
