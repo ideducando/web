@@ -48,7 +48,7 @@ autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-11-08
 actualizado: 2026-12-03
-destacado: false
+destacado: true
 borrador: false
 ---
 

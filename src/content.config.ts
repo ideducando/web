@@ -48,6 +48,9 @@ const materiales = defineCollection({
     licencia: z.enum(['CC BY-NC-SA 4.0', 'Todos los derechos reservados']).default('CC BY-NC-SA 4.0'),
     fecha: z.coerce.date(),
     actualizado: opcional(z.coerce.date().optional()),
+    // Día en que sale en la web, si no es su fecha de publicación (por ejemplo, al desbloquearlo). Durante 48
+    // horas desde ese día, o desde la fecha si no lo lleva, sale con «Nuevo» en la portada (src/components/Novedades.astro).
+    novedad: opcional(z.coerce.date().optional()),
     destacado: z.boolean().default(false),
     borrador: z.boolean().default(false),
   }),
@@ -102,6 +105,7 @@ const tienda = defineCollection({
     comprar: opcional(z.string().url().startsWith('https://payhip.com/', 'El enlace de compra es el de Payhip.').optional()),
     // Una nota corta junto al precio, como «Precio de lanzamiento» (José, 09/12/2026: «por ser nuestro primer
     // material»). Nunca un precio tachado: solo se puede tachar un precio que de verdad se haya cobrado antes.
+    // Con nota, el producto sale en la franja «Novedades» de la portada, con la nota hasta los dos puntos.
     precio_nota: opcional(z.string().min(5).max(120).optional()),
     // Montado y enviado a casa (José, 09/12/2026): el precio con IVA, el envío y el enlace de su producto
     // físico en Payhip, que cobra con tarjeta y pide la dirección. Van los tres juntos y solo con el estado
@@ -174,6 +178,8 @@ const tienda = defineCollection({
     orden: z.number().int().default(100),
     fecha: z.coerce.date(),
     actualizado: opcional(z.coerce.date().optional()),
+    // Como en los materiales: el día en que sale en la tienda, para el «Nuevo» de la portada.
+    novedad: opcional(z.coerce.date().optional()),
     borrador: z.boolean().default(false),
   }),
 });
