@@ -169,16 +169,21 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
                     <p class="compra__subtitulo">Montado y enviado a casa</p>
                     <p class="compra__precio">
                       <strong>{d.montado_precio}</strong>
-                      <span>IVA incluido · más {d.montado_envio} de envío</span>
+                      <span>IVA incluido · más el envío</span>
+                    </p>
+                    <p class="compra__nota">
+                      Lo imprimimos en cartulina, lo plastificamos y lo montamos en Cartagena.
+                    </p>
+                    <p class="compra__envio">
+                      Envío por Correos a toda España: {(d.montado_envio ?? '').replace(' €', ' €')}. Llega en un plazo de
+                      7 días (a Canarias, Ceuta y Melilla, con aduana).
                     </p>
                     <a class="boton boton--secundario compra__boton" href={d.montado_comprar}>
                       <Icono nombre="paquete" />
                       Comprar montado
                     </a>
                     <p class="compra__nota">
-                      Lo imprimimos en cartulina, lo plastificamos y lo montamos en Cartagena. Te lo enviamos por
-                      Correos a toda España en un plazo de 7 días (a Canarias, Ceuta y Melilla, con aduana). Pagas con tarjeta en Payhip, que
-                      te pide la dirección de envío.
+                      Pagas con tarjeta en Payhip, que te pide la dirección de envío.
                     </p>
                   </div>
                 )}
@@ -308,7 +313,7 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
             {montado && (
               <>
                 <br />
-                {`${d.montado_precio}, IVA incluido, más ${d.montado_envio} de envío (montado)`}
+                {`${d.montado_precio}, IVA incluido, más el envío (montado)`}
               </>
             )}
           </dd>
@@ -316,6 +321,10 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
         {
           montado && (
             <>
+              <div>
+                <dt>Envío del montado</dt>
+                <dd>{`${d.montado_envio} por Correos a toda España, en un plazo de 7 días`}</dd>
+              </div>
               <div>
                 <dt>Seguridad del montado</dt>
                 <dd>Lleva piezas pequeñas, como los círculos de velcro: no es apto para menores de 3 años.</dd>
@@ -483,6 +492,14 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
 
   .compra__montado > p {
     margin: 0 0 0.8rem;
+  }
+
+  /* El envío, en su propia línea justo antes de «Comprar montado» y no junto al precio (José, 14/12/2026):
+     se lee bien, en marino, sin negrita para que no tape el precio. */
+  .compra .compra__envio {
+    margin: 0.6rem 0 0.9rem;
+    font-size: 0.92rem;
+    color: var(--marino);
   }
 
   .compra .compra__subtitulo {
