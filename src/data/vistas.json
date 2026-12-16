@@ -315,7 +315,7 @@
     ]
   },
   "carta-de-deseos": {
-    "total": 17,
+    "total": 29,
     "fotos": [
       {
         "pagina": 1,
@@ -364,6 +364,14 @@
         "mini_ancho": 113,
         "mini_alto": 160,
         "titulo": "Para recortar · hoja 1 de 3"
+      },
+      {
+        "pagina": 20,
+        "ancho": 707,
+        "alto": 1000,
+        "mini_ancho": 113,
+        "mini_alto": 160,
+        "titulo": "Carta a los Reyes Magos"
       }
     ]
   },
