@@ -96,7 +96,7 @@ function tituloDe(pdf, pagina) {
 // Los antetítulos van en mayúsculas en el PDF; en el texto alternativo se leen mejor en minúsculas,
 // salvo las siglas.
 const SIGLAS = ['PT', 'AL', 'TEA', 'TDAH', 'TDL', 'DUA', 'BORM', 'BOE', 'ABC', 'CAA', 'LOMLOE', 'PTI', 'ARASAAC'];
-const NOMBRES = ['Región de Murcia', 'Maestros', 'Educación Infantil', 'Infantil', 'Primaria', 'Pedagogía Terapéutica', 'Audición y Lenguaje'];
+const NOMBRES = ['Región de Murcia', 'Maestros', 'Educación Infantil', 'Infantil', 'Primaria', 'Pedagogía Terapéutica', 'Audición y Lenguaje', 'Reyes Magos', 'Papá Noel'];
 function suavizar(linea) {
   const letras = linea.replace(/[^\p{L}]/gu, '');
   if (letras.length < 6 || letras !== letras.toUpperCase()) return linea;

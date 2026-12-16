@@ -389,6 +389,16 @@
         text-align: center;
       }
 
+      /* Debajo de cada página, la de la misma carta en mayúsculas */
+      .tabla-cartas .pag-mayus {
+        display: block;
+        margin-top: 0.6mm;
+        font-size: 8.5pt;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--suave);
+      }
+
       .tabla-cartas thead th:first-child {
         text-align: left;
       }
@@ -802,6 +812,35 @@
         color: var(--suave);
       }
 
+      /* ---------- En mayúsculas (Marta y José, 16/12/2026) ----------
+         Las mismas cartas y hojas de pictogramas para quien empieza a leer y todavía no reconoce la letra de
+         imprenta, como muchos peques de 1.º de Primaria. Lo que lee el adulto (el nivel, el pie y la
+         atribución) se queda como está. */
+      .mayus {
+        text-transform: uppercase;
+      }
+
+      .mayus .carta__nivel,
+      .mayus .pie-carta,
+      .mayus .atribucion {
+        text-transform: none;
+      }
+
+      /* En mayúsculas, las palabras ocupan más: el título de la cabecera y el saludo, un poco más pequeños,
+         para que quepan en una línea y la carta no pase a otra hoja; los nombres de los pictogramas, para que
+         ninguno se corte («UN INSTRUMENTO», «A LA BIBLIOTECA»). */
+      .mayus .carta__cabeza h1 {
+        font-size: 22pt;
+      }
+
+      .mayus .fila-saludo .saludo {
+        font-size: 16pt;
+      }
+
+      .mayus .deseo span {
+        font-size: 14.5pt;
+      }
+
       /* ---------- Hojas de pictogramas para recortar ---------- */
       .grupo {
         margin: 0 0 3mm;
@@ -1091,7 +1130,8 @@
       <h1>De un vistazo</h1>
       <p class="vistazo__intro">
         Cada peque puede decir qué desea a su manera, también quien todavía no escribe o se comunica con un tablero. Hay tres
-        niveles y tres versiones de la carta. El nivel y la versión los elegís con cada peque.
+        niveles y tres versiones de la carta, y todas están también en mayúsculas. El nivel y la versión los elegís con cada
+        peque.
       </p>
       <ul class="formas-decir">
         <li><div><img src="pictogramas/2511.png" alt="" /><img src="pictogramas/6612.png" alt="" /></div><strong>Pego o señalo</strong>Elige pictogramas y los pega, o los señala y un adulto los pega.</li>
@@ -1117,6 +1157,9 @@
 
     <!-- Las tres hojas de pictogramas para recortar también se generan con el guion -->
     <div id="hojas-deseos"></div>
+
+    <!-- Las nueve cartas y las tres hojas de pictogramas otra vez, en mayúsculas -->
+    <div id="mayusculas"></div>
 
     <!-- ======================================================================
          GUÍA PARA EL DOCENTE
@@ -1144,6 +1187,11 @@
         <li><span><span class="nv n2">2</span></span><span><strong>Frases para completar.</strong> Pega o dibuja su deseo y escribe o copia una palabra.</span></li>
         <li><span><span class="nv n3">3</span></span><span><strong>Con mis palabras.</strong> Escribe la carta, con el principio de algunas frases.</span></li>
       </ul>
+      <p>
+        <strong>También en mayúsculas.</strong> Para quien empieza a leer y todavía no reconoce la letra de imprenta, las
+        nueve cartas y los pictogramas están también en mayúsculas (págs. <span data-pagina="mayusculas"></span> a
+        <span data-pagina="finMayusculas"></span>).
+      </p>
       <p>
         El nivel describe la tarea, nunca al niño o la niña. CAST, que publica las pautas del Diseño Universal para el
         Aprendizaje (DUA), propone «Comunicar de diversas maneras que todos los modos de expresión alineados con la meta son
@@ -1300,9 +1348,13 @@
         vistazo: 2,
         plantillas: 3,
         deseos: 12,
-        guia: 15,
-        familias: 16,
-        fuentes: 17,
+        // Las mismas nueve cartas y las tres hojas de pictogramas, en mayúsculas (Marta y José, 16/12/2026)
+        mayusculas: 15,
+        deseosMayusculas: 24,
+        finMayusculas: 26,
+        guia: 27,
+        familias: 28,
+        fuentes: 29,
       };
 
       // ---------------------------------------------------------------------
@@ -1411,11 +1463,15 @@
       // ---------------------------------------------------------------------
       // Plantillas
       // ---------------------------------------------------------------------
-      function cabecera(v, nivel) {
-        return `<p class="carta__nivel">${marca(nivel)}Nivel ${nivel} · ${NIVELES[nivel - 1]}</p>
+      // En mayúsculas y con sus tildes (MAMÁ, PAPÁ NOEL). El estilo .mayus pone en mayúsculas todo lo que lee el
+      // peque; los títulos se cambian también en el texto para que los marcadores del PDF distingan las versiones.
+      const enMayus = (texto, may) => (may ? texto.toLocaleUpperCase('es-ES') : texto);
+
+      function cabecera(v, nivel, may) {
+        return `<p class="carta__nivel">${marca(nivel)}Nivel ${nivel} · ${NIVELES[nivel - 1]}${may ? ' · En mayúsculas' : ''}</p>
           <header class="carta__cabeza">
             <div class="carta__icono">${picto(v.picto)}</div>
-            <h1>${v.titulo}</h1>
+            <h1>${enMayus(v.titulo, may)}</h1>
             <div class="carta__adorno">${v.adorno.map((a) => adorno(a)).join('')}</div>
           </header>`;
       }
@@ -1457,15 +1513,19 @@
       }
 
       const CUERPOS = [nivel1, nivel2, nivel3];
-      document.getElementById('plantillas').outerHTML = VERSIONES.flatMap((v) =>
-        [1, 2, 3].map(
-          (nivel) => `<section class="hoja ancha carta c-${v.color}">
-            ${cabecera(v, nivel)}
+      const plantillas = (may) => {
+        const deseos = may ? PAGINAS.deseosMayusculas : PAGINAS.deseos;
+        return VERSIONES.flatMap((v) =>
+          [1, 2, 3].map(
+            (nivel) => `<section class="hoja ancha carta c-${v.color}${may ? ' mayus' : ''}">
+            ${cabecera(v, nivel, may)}
             ${CUERPOS[nivel - 1](v)}
-            <p class="pie-carta">${nivel < 3 ? `Los pictogramas para pegar están en las páginas ${PAGINAS.deseos} a ${PAGINAS.deseos + 2}. ` : ''}${ATRIBUCION} Dibujos: IdEducando.</p>
+            <p class="pie-carta">${nivel < 3 ? `Los pictogramas para pegar están en las páginas ${deseos} a ${deseos + 2}. ` : ''}${ATRIBUCION} Dibujos: IdEducando.</p>
           </section>`,
-        ),
-      ).join('');
+          ),
+        ).join('');
+      };
+      document.getElementById('plantillas').outerHTML = plantillas(false);
 
       // ---------------------------------------------------------------------
       // Hojas de pictogramas para recortar
@@ -1477,12 +1537,12 @@
         return `<div class="grupo c-${g.color}"><h2>${picto(g.picto)}${g.titulo}</h2><ul class="deseos">${casillas}</ul></div>`;
       }
 
-      document.getElementById('hojas-deseos').outerHTML = HOJAS_DESEOS.map(
-        (indices, h) => `<section class="hoja ancha">
+      const hojasDeseos = (may) => HOJAS_DESEOS.map(
+        (indices, h) => `<section class="hoja ancha${may ? ' mayus' : ''}">
           <div class="cabeza">
             <div>
-              <p class="antetitulo">Para recortar · Hoja ${h + 1} de 3</p>
-              <h1>Mis deseos en pictogramas</h1>
+              <p class="antetitulo">Para recortar · Hoja ${h + 1} de 3${may ? ' · En mayúsculas' : ''}</p>
+              <h1>${enMayus('Mis deseos en pictogramas', may)}</h1>
             </div>
             <img src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
           </div>
@@ -1491,6 +1551,8 @@
           <p class="atribucion">${ATRIBUCION}</p>
         </section>`,
       ).join('');
+      document.getElementById('hojas-deseos').outerHTML = hojasDeseos(false);
+      document.getElementById('mayusculas').outerHTML = plantillas(true) + hojasDeseos(true);
 
       // ---------------------------------------------------------------------
       // De un vistazo: tabla de plantillas y mapa
@@ -1499,13 +1561,15 @@
         .map(
           (nivel) =>
             `<tr><th scope="row"><span class="nivel"><span>${marca(nivel, 'grande')}</span><strong>${NIVELES[nivel - 1]}</strong></span></th>${VERSIONES.map(
-              (_, v) => `<td>Pág. ${PAGINAS.plantillas + v * 3 + nivel - 1}</td>`,
+              (_, v) =>
+                `<td>Pág. ${PAGINAS.plantillas + v * 3 + nivel - 1}<span class="pag-mayus">Mayúsculas: ${PAGINAS.mayusculas + v * 3 + nivel - 1}</span></td>`,
             ).join('')}</tr>`,
         )
         .join('');
 
       const MAPA = [
         ['azul', 35717, 'Pictogramas para recortar', '44 deseos en cinco grupos y cuatro casillas para dibujar.', `Págs. ${PAGINAS.deseos} a ${PAGINAS.deseos + 2}`],
+        ['verde', 28643, 'En mayúsculas', 'Las nueve cartas y los pictogramas, para quien todavía no reconoce la letra de imprenta.', `Págs. ${PAGINAS.mayusculas} a ${PAGINAS.finMayusculas}`],
         ['morado', 6556, 'Guía para el docente', 'Los tres niveles y cómo acompañar a cada peque.', `Pág. ${PAGINAS.guia}`],
         ['coral', 2392, 'Nota para las familias', 'Para elegir la versión de la carta. Una para cada casa.', `Pág. ${PAGINAS.familias}`],
       ];
