@@ -315,7 +315,7 @@
     ]
   },
   "carta-de-deseos": {
-    "total": 29,
+    "total": 17,
     "fotos": [
       {
         "pagina": 1,
@@ -364,14 +364,59 @@
         "mini_ancho": 113,
         "mini_alto": 160,
         "titulo": "Para recortar · hoja 1 de 3"
-      },
+      }
+    ]
+  },
+  "carta-de-deseos-mayusculas": {
+    "total": 17,
+    "fotos": [
       {
-        "pagina": 20,
+        "pagina": 1,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
         "mini_alto": 160,
-        "titulo": "Carta a los Reyes Magos"
+        "titulo": ""
+      },
+      {
+        "pagina": 3,
+        "ancho": 707,
+        "alto": 1000,
+        "mini_ancho": 113,
+        "mini_alto": 160,
+        "titulo": "1 Nivel 1 · Con pictogramas · En mayúsculas"
+      },
+      {
+        "pagina": 4,
+        "ancho": 707,
+        "alto": 1000,
+        "mini_ancho": 113,
+        "mini_alto": 160,
+        "titulo": "2 Nivel 2 · Frases para completar · En mayúsculas"
+      },
+      {
+        "pagina": 6,
+        "ancho": 707,
+        "alto": 1000,
+        "mini_ancho": 113,
+        "mini_alto": 160,
+        "titulo": "1 Nivel 1 · Con pictogramas · En mayúsculas"
+      },
+      {
+        "pagina": 9,
+        "ancho": 707,
+        "alto": 1000,
+        "mini_ancho": 113,
+        "mini_alto": 160,
+        "titulo": "1 Nivel 1 · Con pictogramas · En mayúsculas"
+      },
+      {
+        "pagina": 12,
+        "ancho": 707,
+        "alto": 1000,
+        "mini_ancho": 113,
+        "mini_alto": 160,
+        "titulo": "Para recortar · hoja 1 de 3 · en mayúsculas"
       }
     ]
   },
