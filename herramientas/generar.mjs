@@ -271,6 +271,19 @@ const DOCUMENTOS = [
     palabras: 'carta, deseos, Navidad, Reyes Magos, escritura, comunicación, CAA, pictogramas, ARASAAC, Infantil, Primaria',
   },
   {
+    // La misma carta, con todo lo que lee el peque en mayúsculas (Marta, 17/12/2026: cada versión en su documento).
+    // Sale de carta-de-deseos.html con su línea «const MAYUS = false;» cambiada a true.
+    id: 'carta-de-deseos-mayusculas',
+    asunto: 'Carta de deseos en mayúsculas: para escribir, dibujar o pegar lo que deseo, para quien empieza a leer, con versión para los Reyes Magos o Papá Noel',
+    palabras: 'carta, deseos, mayúsculas, lectoescritura, Navidad, Reyes Magos, escritura, comunicación, CAA, pictogramas, ARASAAC, Infantil, Primaria',
+    antes: () => {
+      const origen = readFileSync(join(carpetaPdf, 'carta-de-deseos.html'), 'utf8');
+      const linea = 'const MAYUS = false;';
+      if (origen.split(linea).length !== 2) throw new Error(`carta-de-deseos.html tiene que llevar una vez la línea «${linea}»`);
+      writeFileSync(join(carpetaPdf, 'carta-de-deseos-mayusculas.generado.html'), origen.replace(linea, 'const MAYUS = true;'));
+    },
+  },
+  {
     id: 'rincon-lenguaje-invierno',
     asunto:
       'Rincón de lenguaje de invierno: vocabulario, cazapalabras, sílabas que faltan y más actividades en tres niveles, con tarjetas de pasos con pictogramas de ARASAAC',

@@ -389,15 +389,6 @@
         text-align: center;
       }
 
-      /* Debajo de cada página, la de la misma carta en mayúsculas */
-      .tabla-cartas .pag-mayus {
-        display: block;
-        margin-top: 0.6mm;
-        font-size: 8.5pt;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        color: var(--suave);
-      }
 
       .tabla-cartas thead th:first-child {
         text-align: left;
@@ -1108,10 +1099,15 @@
       <div class="circulo" style="width: 72mm; height: 72mm; left: -34mm; top: 116mm; background: var(--amarillo-tinte)"></div>
       <div class="portada__cuerpo">
         <img class="portada__logo" src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
-        <p class="antetitulo portada__antetitulo">Plantilla · Escritura y comunicación</p>
-        <h1 class="portada__titulo">Carta<br />de deseos</h1>
-        <p class="portada__subtitulo">
+        <p class="antetitulo portada__antetitulo" data-solo="min">Plantilla · Escritura y comunicación</p>
+        <p class="antetitulo portada__antetitulo" data-solo="may">Plantilla en mayúsculas · Escritura y comunicación</p>
+        <h1 class="portada__titulo" data-solo="min">Carta<br />de deseos</h1>
+        <h1 class="portada__titulo portada__titulo--mayus" data-solo="may">CARTA<br />DE DESEOS</h1>
+        <p class="portada__subtitulo" data-solo="min">
           Para decir qué deseo escribiendo, dibujando o pegando pictogramas. Con versiones para los Reyes Magos y Papá Noel.
+        </p>
+        <p class="portada__subtitulo" data-solo="may">
+          Las nueve cartas y los pictogramas en mayúsculas, para quien empieza a leer. Con versiones para los Reyes Magos y Papá Noel.
         </p>
         <div class="portada__pie">
           <p>Pictogramas: Sergio Palao. ARASAAC (Gobierno de Aragón). CC BY-NC-SA.</p>
@@ -1119,7 +1115,8 @@
         </div>
       </div>
       <div class="escena" aria-hidden="true" id="escena"></div>
-      <div class="pegatina" aria-hidden="true"><div>3 niveles<br />y 3 versiones</div></div>
+      <div class="pegatina" aria-hidden="true" data-solo="min"><div>3 niveles<br />y 3 versiones</div></div>
+      <div class="pegatina" aria-hidden="true" data-solo="may"><div>En<br />mayúsculas</div></div>
     </section>
 
     <!-- ======================================================================
@@ -1130,8 +1127,8 @@
       <h1>De un vistazo</h1>
       <p class="vistazo__intro">
         Cada peque puede decir qué desea a su manera, también quien todavía no escribe o se comunica con un tablero. Hay tres
-        niveles y tres versiones de la carta, y todas están también en mayúsculas. El nivel y la versión los elegís con cada
-        peque.
+        niveles y tres versiones de la carta<span data-solo="may">, todas en mayúsculas, para quien empieza a leer</span>. El nivel y la
+        versión los elegís con cada peque.
       </p>
       <ul class="formas-decir">
         <li><div><img src="pictogramas/2511.png" alt="" /><img src="pictogramas/6612.png" alt="" /></div><strong>Pego o señalo</strong>Elige pictogramas y los pega, o los señala y un adulto los pega.</li>
@@ -1157,9 +1154,6 @@
 
     <!-- Las tres hojas de pictogramas para recortar también se generan con el guion -->
     <div id="hojas-deseos"></div>
-
-    <!-- Las nueve cartas y las tres hojas de pictogramas otra vez, en mayúsculas -->
-    <div id="mayusculas"></div>
 
     <!-- ======================================================================
          GUÍA PARA EL DOCENTE
@@ -1187,10 +1181,15 @@
         <li><span><span class="nv n2">2</span></span><span><strong>Frases para completar.</strong> Pega o dibuja su deseo y escribe o copia una palabra.</span></li>
         <li><span><span class="nv n3">3</span></span><span><strong>Con mis palabras.</strong> Escribe la carta, con el principio de algunas frases.</span></li>
       </ul>
-      <p>
+      <p data-solo="min">
         <strong>También en mayúsculas.</strong> Para quien empieza a leer y todavía no reconoce la letra de imprenta, las
-        nueve cartas y los pictogramas están también en mayúsculas (págs. <span data-pagina="mayusculas"></span> a
-        <span data-pagina="finMayusculas"></span>).
+        nueve cartas y los pictogramas están en mayúsculas en otro documento, «Carta de deseos en mayúsculas», en
+        ideducando.es.
+      </p>
+      <p data-solo="may">
+        <strong>En mayúsculas.</strong> Este documento lleva las nueve cartas y los pictogramas en mayúsculas, para quien
+        empieza a leer y todavía no reconoce la letra de imprenta. La misma carta en minúsculas está en otro documento,
+        «Carta de deseos», en ideducando.es.
       </p>
       <p>
         El nivel describe la tarea, nunca al niño o la niña. CAST, que publica las pautas del Diseño Universal para el
@@ -1272,7 +1271,8 @@
 
       <div class="creditos">
         <p>
-          <strong>Carta de deseos.</strong> IdEducando, noviembre de 2026. Licencia CC BY-NC-SA 4.0. Los
+          <strong data-solo="min">Carta de deseos.</strong><strong data-solo="may">Carta de deseos en mayúsculas.</strong> IdEducando,
+          <span data-solo="min">noviembre</span><span data-solo="may">diciembre</span> de 2026. Licencia CC BY-NC-SA 4.0. Los
           símbolos pictográficos utilizados son propiedad del Gobierno de Aragón y han sido creados por Sergio Palao para
           ARASAAC (https://arasaac.org), que los distribuye bajo Licencia Creative Commons BY-NC-SA.
         </p>
@@ -1287,8 +1287,9 @@
       <p class="antetitulo">Fuentes y créditos</p>
       <h1>De dónde sale este material</h1>
       <p>
-        <strong>Carta de deseos.</strong> Equipo IdEducando, noviembre de 2026.
-        <span class="url">ideducando.es/material-gratuito/carta-de-deseos</span>. Fuentes consultadas el 8 de noviembre de
+        <strong data-solo="min">Carta de deseos.</strong><strong data-solo="may">Carta de deseos en mayúsculas.</strong> Equipo
+        IdEducando, <span data-solo="min">noviembre</span><span data-solo="may">diciembre</span> de 2026.
+        <span class="url" data-solo="min">ideducando.es/material-gratuito/carta-de-deseos</span><span class="url" data-solo="may">ideducando.es/material-gratuito/carta-de-deseos-mayusculas</span>. Fuentes consultadas el 8 de noviembre de
         2026. Las plantillas y los niveles son una propuesta de IdEducando.
       </p>
 
@@ -1341,20 +1342,24 @@
 
     <script>
       // ---------------------------------------------------------------------
+      // Versión del documento. Este archivo es «Carta de deseos». «Carta de deseos en mayúsculas» sale de él:
+      // generar.mjs cambia esta línea a true (Marta, 17/12/2026: cada versión en su documento, con menos hojas).
+      // ---------------------------------------------------------------------
+      const MAYUS = false;
+      for (const el of document.querySelectorAll('[data-solo]')) if ((el.dataset.solo === 'may') !== MAYUS) el.remove();
+      if (MAYUS) document.title = 'Carta de deseos en mayúsculas: escribir, dibujar o pegar lo que deseo, en tres niveles · IdEducando';
+
+      // ---------------------------------------------------------------------
       // Números de página. Si cambia el orden de las hojas, hay que actualizarlos aquí
-      // y en «Qué incluye» de la ficha.
+      // y en «Qué incluye» de las dos fichas.
       // ---------------------------------------------------------------------
       const PAGINAS = {
         vistazo: 2,
         plantillas: 3,
         deseos: 12,
-        // Las mismas nueve cartas y las tres hojas de pictogramas, en mayúsculas (Marta y José, 16/12/2026)
-        mayusculas: 15,
-        deseosMayusculas: 24,
-        finMayusculas: 26,
-        guia: 27,
-        familias: 28,
-        fuentes: 29,
+        guia: 15,
+        familias: 16,
+        fuentes: 17,
       };
 
       // ---------------------------------------------------------------------
@@ -1514,7 +1519,7 @@
 
       const CUERPOS = [nivel1, nivel2, nivel3];
       const plantillas = (may) => {
-        const deseos = may ? PAGINAS.deseosMayusculas : PAGINAS.deseos;
+        const deseos = PAGINAS.deseos;
         return VERSIONES.flatMap((v) =>
           [1, 2, 3].map(
             (nivel) => `<section class="hoja ancha carta c-${v.color}${may ? ' mayus' : ''}">
@@ -1525,7 +1530,7 @@
           ),
         ).join('');
       };
-      document.getElementById('plantillas').outerHTML = plantillas(false);
+      document.getElementById('plantillas').outerHTML = plantillas(MAYUS);
 
       // ---------------------------------------------------------------------
       // Hojas de pictogramas para recortar
@@ -1551,8 +1556,7 @@
           <p class="atribucion">${ATRIBUCION}</p>
         </section>`,
       ).join('');
-      document.getElementById('hojas-deseos').outerHTML = hojasDeseos(false);
-      document.getElementById('mayusculas').outerHTML = plantillas(true) + hojasDeseos(true);
+      document.getElementById('hojas-deseos').outerHTML = hojasDeseos(MAYUS);
 
       // ---------------------------------------------------------------------
       // De un vistazo: tabla de plantillas y mapa
@@ -1562,14 +1566,13 @@
           (nivel) =>
             `<tr><th scope="row"><span class="nivel"><span>${marca(nivel, 'grande')}</span><strong>${NIVELES[nivel - 1]}</strong></span></th>${VERSIONES.map(
               (_, v) =>
-                `<td>Pág. ${PAGINAS.plantillas + v * 3 + nivel - 1}<span class="pag-mayus">Mayúsculas: ${PAGINAS.mayusculas + v * 3 + nivel - 1}</span></td>`,
+                `<td>Pág. ${PAGINAS.plantillas + v * 3 + nivel - 1}</td>`,
             ).join('')}</tr>`,
         )
         .join('');
 
       const MAPA = [
         ['azul', 35717, 'Pictogramas para recortar', '44 deseos en cinco grupos y cuatro casillas para dibujar.', `Págs. ${PAGINAS.deseos} a ${PAGINAS.deseos + 2}`],
-        ['verde', 28643, 'En mayúsculas', 'Las nueve cartas y los pictogramas, para quien todavía no reconoce la letra de imprenta.', `Págs. ${PAGINAS.mayusculas} a ${PAGINAS.finMayusculas}`],
         ['morado', 6556, 'Guía para el docente', 'Los tres niveles y cómo acompañar a cada peque.', `Pág. ${PAGINAS.guia}`],
         ['coral', 2392, 'Nota para las familias', 'Para elegir la versión de la carta. Una para cada casa.', `Pág. ${PAGINAS.familias}`],
       ];
@@ -1583,10 +1586,10 @@
       // ---------------------------------------------------------------------
       document.getElementById('escena').innerHTML =
         `<div class="hoja-portada">
-          <p class="hoja-portada__titulo">Mi carta de deseos</p>
-          <p class="hoja-portada__quiero">${picto(5441)}Quiero…</p>
+          <p class="hoja-portada__titulo">${enMayus('Mi carta de deseos', MAYUS)}</p>
+          <p class="hoja-portada__quiero">${picto(5441)}${enMayus('Quiero…', MAYUS)}</p>
           <div class="hoja-portada__deseos">
-            <div>${picto(4550)}abrazos</div><div>${picto(2859)}ir al parque</div><div>${picto(39128)}aprender a nadar</div>
+            <div>${picto(4550)}${enMayus('abrazos', MAYUS)}</div><div>${picto(2859)}${enMayus('ir al parque', MAYUS)}</div><div>${picto(39128)}${enMayus('aprender a nadar', MAYUS)}</div>
           </div>
           <div class="hoja-portada__linea"></div><div class="hoja-portada__linea"></div>
         </div>
