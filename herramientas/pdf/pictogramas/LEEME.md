@@ -12,6 +12,8 @@ https://static.arasaac.org/pictograms/NÚMERO/NÚMERO_500.png
 
 Para buscar el número de un pictograma, entra en [arasaac.org](https://arasaac.org), busca la palabra y abre el pictograma: el número sale en la dirección de la página.
 
+El 17 de diciembre de 2026, los 3 de «Retos de enero»: «ver los fuegos artificiales» (29198), «paloma» (2493) y «educación física» (13066).
+
 ## Licencia
 
 Los pictogramas no son de IdEducando. Su licencia es Creative Commons BY-NC-SA y obliga a citar este texto en cada material que los use:
