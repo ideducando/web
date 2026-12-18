@@ -894,7 +894,7 @@
         display: grid;
         place-items: center;
         width: 98mm;
-        height: 134mm;
+        height: 126mm;
         margin: 0 auto 4mm;
         border: 0.9mm dashed var(--suave);
         border-radius: 5mm;
@@ -952,6 +952,12 @@
         font-family: var(--titulos);
         font-weight: 700;
         font-size: 20pt;
+      }
+
+      /* Carlos (17/12/2026) preguntó si se elige uno de los tres: se dice en el propio cartel. */
+      .cartel__pista {
+        margin: -1mm 0 3mm;
+        font-size: 13pt;
       }
 
       .cartel__final {
@@ -1342,7 +1348,7 @@
       }
 
       .recuadro-dibujo--bajo {
-        height: 46mm;
+        height: 36mm;
       }
 
       .cierre .caras {
@@ -1357,8 +1363,17 @@
       }
 
       .cierre .caras img {
-        width: 30mm;
-        height: 30mm;
+        width: 24mm;
+        height: 24mm;
+      }
+
+      /* Hueco debajo de cada cara para las rayas de la clase */
+      .caras--recuento li::after {
+        content: '';
+        justify-self: stretch;
+        height: 16mm;
+        margin-top: 1mm;
+        border-top: 0.5mm dashed var(--suave);
       }
 
       .nota-adulto {
@@ -1555,7 +1570,7 @@
         <p><span><span class="nv n1 grande">1</span></span><span><strong>Con mucho apoyo.</strong> Lo hace con un adulto, que le enseña cómo y le ayuda. Vale responder con la voz, con un gesto, señalando o con su tablero de comunicación.</span></p>
         <p><span><span class="nv n2 grande">2</span></span><span><strong>Con algo de apoyo.</strong> Le basta una pista o un ejemplo.</span></p>
         <p><span><span class="nv n3 grande">3</span></span><span><strong>Sin apoyo.</strong> Lo hace solo o sola y, a veces, lo enseña a los demás.</span></p>
-        <p><span></span><span>Los niveles describen la tarea, nunca al niño o la niña. Cada día se puede cambiar de nivel.</span></p>
+        <p><span></span><span>Cada tarjeta trae el reto en los tres niveles, y cada peque hace solo el de su número. Los niveles describen la tarea, nunca al niño o la niña. Cada día se puede cambiar de nivel.</span></p>
       </div>
       <ol class="mapa" id="mapa"></ol>
     </section>
@@ -1652,6 +1667,7 @@
         <small>Velcro rugoso: aquí se pega la tarjeta del día</small>
       </div>
       <p class="cartel__pregunta">¿Cómo lo hago hoy?</p>
+      <p class="cartel__pista">Elijo un número y hago lo que dice la tarjeta en ese número.</p>
       <ul class="cartel__niveles">
         <li><span class="forma"><span class="nv n1 enorme">1</span></span>Con mucho apoyo</li>
         <li><span class="forma"><span class="nv n2 enorme">2</span></span>Con algo de apoyo</li>
@@ -1693,32 +1709,38 @@
     </section>
 
     <!-- ======================================================================
-         ¿QUÉ TAL LOS RETOS? (para el último día)
+         ¿QUÉ TAL LOS RETOS? (el último día, con toda la clase)
+         Marta (17/12/2026): en grupo y en voz alta, como una lluvia de ideas, sin fichas individuales.
          ====================================================================== -->
     <section class="hoja cierre">
       <div class="cabeza">
         <div>
-          <p class="antetitulo">Para el último día del mes</p>
+          <p class="antetitulo">Para el último día del mes · Con toda la clase</p>
           <h1>¿Qué tal los retos?</h1>
         </div>
         <img src="../../marca/09-logo-horizontal-transparente.png" alt="IdEducando" />
       </div>
-      <p class="me-llamo">Me llamo<span></span></p>
+      <p class="pista">
+        En asamblea y en voz alta, como una lluvia de ideas: tú preguntas, la clase contesta y tú lo apuntas aquí o en la
+        pizarra. Vale contestar con la voz, con un gesto, señalando o con el tablero de comunicación.
+      </p>
+      <p class="me-llamo">Nuestra clase<span></span></p>
       <div class="pregunta">
-        <h2><span class="numero">1</span>El reto que más me ha gustado</h2>
-        <div class="recuadro-dibujo"></div>
+        <h2><span class="numero">1</span>Los retos que más nos han gustado</h2>
+        <div class="recuadro-dibujo recuadro-dibujo--bajo"></div>
       </div>
       <div class="pregunta">
-        <h2><span class="numero">2</span>¿Cómo me he sentido?</h2>
-        <ul class="caras" id="caras-cierre"></ul>
+        <h2><span class="numero">2</span>¿Cómo nos hemos sentido?</h2>
+        <ul class="caras caras--recuento" id="caras-cierre"></ul>
+        <p class="nota-adulto">Cada peque hace una raya debajo de su cara, o levantáis la mano y contáis juntos.</p>
       </div>
       <div class="pregunta">
-        <h2><span class="numero">3</span>En febrero quiero repetir</h2>
+        <h2><span class="numero">3</span>En febrero queremos repetir</h2>
         <div class="recuadro-dibujo recuadro-dibujo--bajo"></div>
       </div>
       <p class="nota-adulto">
-        Para el adulto: puede dibujar, pegar la foto de la tarjeta o escribir el número del reto. Si señala, anota tú lo que
-        elige y rodea la cara que te indique.
+        Para cerrar, preguntad qué os ha costado más y qué habéis hecho bien como clase. En los recuadros podéis escribir el
+        número del reto o pegar su tarjeta.
       </p>
       <p class="atribucion">
         Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Licencia CC BY-NC-SA. Propiedad: Gobierno de Aragón.
@@ -1739,8 +1761,9 @@
 
       <h2><img src="pictogramas/5935.png" alt="" />Cómo lo hacemos</h2>
       <p>
-        Sacamos una tarjeta de una caja. Todo el grupo hace el mismo reto, y cada peque elige cómo: con mucho apoyo, con algo
-        de apoyo o sin apoyo. Después coloreamos el día en el calendario.
+        Sacamos una tarjeta de una caja. Cada tarjeta trae el reto de tres maneras: con mucho apoyo, con algo de apoyo y sin
+        apoyo. Todo el grupo hace el mismo reto, y cada peque hace solo la manera que elige. Después coloreamos el día en el
+        calendario.
       </p>
 
       <h2><img src="pictogramas/2317.png" alt="" />No hace falta traer nada</h2>
@@ -1785,7 +1808,7 @@
       <ol>
         <li>Al empezar la mañana, alguien saca una tarjeta de la caja y la pega en el cartel del reto de hoy (página <span data-pagina="cartel"></span>).</li>
         <li>Leed el reto en voz alta y señala el pictograma. Haz tú el reto delante, como ejemplo.</li>
-        <li>Cada peque elige su nivel: lo dice o lo señala en la tira de los niveles. Si le cuesta, propónselo tú.</li>
+        <li>Cada peque elige su nivel: lo dice o lo señala en la tira de los niveles, y hace solo lo que pone la tarjeta en ese número. Si le cuesta elegir, propónselo tú.</li>
         <li>Haced el reto a lo largo del día. Al terminar, colorea el día en el calendario de la clase, y cada cual en el suyo.</li>
       </ol>
 
@@ -1875,7 +1898,7 @@
           <li><strong>8.4 Fomentar la pertenencia y la comunidad:</strong> toda la clase hace el mismo reto.</li>
           <li><strong>9.2 Desarrollar la conciencia de sí mismo y de los demás:</strong> los retos de emociones.</li>
           <li><strong>7.3 Fomentar la alegría y el juego:</strong> retos cortos, para disfrutar.</li>
-          <li><strong>9.3 Promover la reflexión individual y colectiva:</strong> la hoja «¿Qué tal los retos?» (página <span data-pagina="cierre"></span>), el último día.</li>
+          <li><strong>9.3 Promover la reflexión individual y colectiva:</strong> «¿Qué tal los retos?» (página <span data-pagina="cierre"></span>), en asamblea el último día.</li>
         </ul>
       </div>
     </section>
@@ -2022,7 +2045,7 @@
         ['verde', 3071, 'Mi calendario de retos', 'Uno para cada peque: colorea su día al terminar el reto.', 'micalendario'],
         ['morado', 38276, 'El reto de hoy', 'El cartel donde se pega la tarjeta del día, con los tres niveles.', 'cartel'],
         ['coral', 5935, 'Tarjetas de los retos', 'Veinte tarjetas para sacar de una caja, dos en blanco y las tiras de emociones y de niveles.', 'tarjetas', 'blanco'],
-        ['azul', 2348, '¿Qué tal los retos?', 'Para el último día: el reto favorito y cómo me he sentido.', 'cierre'],
+        ['azul', 2348, '¿Qué tal los retos?', 'Para el último día, con toda la clase: los retos favoritos y cómo nos hemos sentido.', 'cierre'],
         ['coral', 2392, 'Nota para las familias', 'Con retos para hacer en casa. Una copia para cada familia.', 'familias'],
         ['morado', 6556, 'Guía para el docente y fuentes', 'Cómo usarlos, ideas para cada necesidad y currículo.', 'guia', 'fuentes'],
       ];
@@ -2031,7 +2054,7 @@
       const CADA_DIA = [
         [5935, 'Sacamos una tarjeta de la caja.'],
         [3345, 'Leemos el reto y vemos un ejemplo.'],
-        ['niveles', 'Cada peque elige su nivel.'],
+        ['niveles', 'Cada peque elige un nivel y hace solo ese.'],
         [2348, 'Hecho: coloreamos el día.'],
       ];
 
