@@ -266,6 +266,12 @@ const DOCUMENTOS = [
     palabras: 'diciembre, retos, calendario, convivencia, emociones, autonomía, DUA, pictogramas, ARASAAC, Infantil, Primaria',
   },
   {
+    // Un material de retos para cada mes (reunión del 03/12/2026): sale gratis el día 1.
+    id: 'retos-enero',
+    asunto: 'Retos de enero: un reto amable para cada día de clase de enero, en tres niveles, con pictogramas de ARASAAC',
+    palabras: 'enero, retos, calendario, vuelta al cole, rutinas, convivencia, emociones, autonomía, Día de la Paz, DUA, pictogramas, ARASAAC, Infantil, Primaria',
+  },
+  {
     id: 'carta-de-deseos',
     asunto: 'Carta de deseos: para escribir, dibujar o pegar lo que deseo, con versión para los Reyes Magos o Papá Noel',
     palabras: 'carta, deseos, Navidad, Reyes Magos, escritura, comunicación, CAA, pictogramas, ARASAAC, Infantil, Primaria',

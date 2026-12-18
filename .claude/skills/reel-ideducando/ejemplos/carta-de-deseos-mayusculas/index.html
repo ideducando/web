@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IdEducando · Carta de deseos en mayúsculas</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="escena">
+  <div id="fondo"></div>
+  <div id="franja"></div>
+  <div id="subs"></div>
+  <div id="visual"></div>
+  <div id="firma"><img src="recursos/simbolo.svg" alt=""><span>@ideducando</span></div>
+</div>
+<script src="datos.js"></script>
+<script src="biblioteca.js"></script>
+<script>
+// Reel «Carta de deseos en mayúsculas» (José, 17/12/2026). 10 frases y 10 escenas, unos 43 s de voz (toma 2, con
+// medio segundo más de pausa entre algunas frases para que respire).
+// Enseña páginas y portadas de los dos PDF publicados en la web (recursos/min-NN.jpg y may-NN.jpg, a 1000 px, con
+// pdftoppm desde www.ideducando.es/descargas/carta-de-deseos.pdf y carta-de-deseos-mayusculas.pdf) y la tarjeta
+// «al parque» de la página 12 de cada uno (recursos/parque-min.png y parque-may.png). Llevan pictogramas de ARASAAC:
+// el texto del post lleva su crédito. No habla del montaje ni de precios.
+
+// Una página del PDF como hoja de papel (ancho en px; el A4 mide 1 × 1,414). nombre: «may-01», «min-03»…
+function hoja(padre, nombre, ancho) {
+  const h = crea('div', 'abs', padre);
+  Object.assign(h.style, { width: `${ancho}px`, height: `${Math.round(ancho * 1.414)}px`, background: '#fff', borderRadius: '12px', boxShadow: 'var(--sombra)', overflow: 'hidden' });
+  const img = crea('img', '', h);
+  img.src = `recursos/${nombre}.jpg`; img.alt = '';
+  Object.assign(img.style, { width: '100%', height: '100%', display: 'block' });
+  return h;
+}
+// Una tarjeta recortada del PDF, sobre cartulina blanca.
+function recorte(padre, src, ancho) {
+  const c = crea('div', 'abs', padre);
+  Object.assign(c.style, { width: `${ancho}px`, background: '#fff', borderRadius: '24px', boxShadow: 'var(--sombra)', padding: '16px', boxSizing: 'border-box' });
+  const img = crea('img', '', c); img.src = src; img.alt = '';
+  Object.assign(img.style, { width: '100%', display: 'block' });
+  return c;
+}
+function pastilla(padre, html, fondo, tam = 44, borde = '') {
+  const p = crea('div', 'pastilla', padre, html);
+  p.style.background = fondo; p.style.fontSize = `${tam}px`;
+  if (borde) p.style.border = `5px solid ${borde}`;
+  const svg = p.querySelector('svg');
+  if (svg) svg.style.cssText = `width:${Math.round(tam * 1.2)}px;height:${Math.round(tam * 1.2)}px`;
+  return p;
+}
+// Una letra grande en una ficha de color, como las letras móviles de clase.
+function letra(padre, l, fondo, borde) {
+  const f = crea('div', 'abs', padre, l);
+  Object.assign(f.style, { width: '150px', height: '150px', borderRadius: '30px', background: fondo, border: `6px solid ${borde}`, boxSizing: 'border-box', boxShadow: 'var(--sombra)', font: "900 110px/138px 'Outfit', sans-serif", color: 'var(--marino)', textAlign: 'center' });
+  return f;
+}
+const COLORES = ['#2f6fd6', '#1fa67a', '#f6c12e', '#e8553e', '#8c4fb8', '#f5961f'];
+function confeti(el) {
+  const piezas = [];
+  for (let i = 0; i < 34; i++) {
+    const c = crea('div', 'confeti', el); c.style.background = COLORES[i % COLORES.length];
+    piezas.push({ c, x0: 80 + ((i * 53) % 920), v: 220 + ((i * 37) % 200), g: (i * 29) % 360 });
+  }
+  return piezas;
+}
+function pintaConfeti(piezas, t, t0) {
+  piezas.forEach((c, i) => {
+    const dt = t - t0;
+    if (dt < 0) { c.c.style.visibility = 'hidden'; return; }
+    pon(c.c, { x: c.x0 + Math.sin(dt * 3 + i) * 30, y: -40 + c.v * dt + 260 * dt * dt, r: c.g + dt * 280, o: clamp(1.8 - dt) });
+  });
+}
+
+// La portada en mayúsculas en el primer fotograma (500 px de ancho): el cierre vuelve aquí y el reel se ve en bucle.
+const POS_PORTADA = { x: 290, y: 150, r: -2 };
+
+// 1. Gancho: la portada en mayúsculas, la pregunta y tres letras móviles en mayúsculas
+escena(0, F(0).f + 0.3, (el) => {
+  const portada = hoja(el, 'may-01', 500);
+  const preg = dibujo(el, MAS.pregunta, 190);
+  const letras = [letra(el, 'A', 'var(--amarillo)', 'var(--naranja)'), letra(el, 'B', 'var(--azul-t)', 'var(--azul)'), letra(el, 'C', 'var(--morado-t)', 'var(--morado)')];
+  const tRec = T(0, 'reconocen'), tMay = T(0, 'mayusculas');
+  return (t) => {
+    pon(portada, { ...POS_PORTADA, s: 1 + 0.012 * Math.sin(t * 2) });
+    pon(preg, { x: 830, y: 40 + flota(t, 1), ...sale(t, tRec - 0.1), r: 8 });
+    letras.forEach((f, k) => pon(f, { x: [70, 850, 90][k], y: [150 + flota(t, k), 330 + flota(t, k), 560 + flota(t, k)][k], ...sale(t, tMay - 0.1 + k * 0.12), r: [-8, 6, -4][k] }));
+  };
+});
+
+// 2. La novedad: la portada de siempre y, al decir «mayúsculas», la nueva
+escena(F(1).i - 0.25, F(1).f + 0.3, (el) => {
+  const minC = hoja(el, 'min-01', 400), mayC = hoja(el, 'may-01', 400);
+  const tit = pastilla(el, '<span>Carta de deseos</span>', 'var(--amarillo)', 46);
+  const nuevo = chip(el, '¡Nuevo!', 'coral'); nuevo.style.fontSize = '42px';
+  const brillo1 = dibujo(el, MAS.destello, 100), brillo2 = dibujo(el, MAS.destello, 70);
+  const tCar = T(1, 'carta'), tMay = T(1, 'mayusculas');
+  return (t, a) => {
+    pon(tit, { x: 330, y: 10, ...sale(t, tCar - 0.1), r: -2 });
+    pon(minC, { x: 80, y: 150, ...sale(t, a + 0.1, 0.45), r: -4 });
+    pon(mayC, { x: 600, y: 150, ...sale(t, tMay - 0.15, 0.5), r: 4 });
+    pon(nuevo, { x: 820, y: 110, ...sale(t, tMay + 0.1), r: 8 });
+    pon(brillo1, { x: 560, y: 120, ...sale(t, tMay), r: t * 40 });
+    pon(brillo2, { x: 960, y: 690, ...sale(t, tMay + 0.2), r: -t * 50 });
+  };
+});
+
+// 3. Para quien empieza a leer o necesita más apoyo: una carta en mayúsculas en el centro
+escena(F(2).i - 0.25, F(2).f + 0.3, (el) => {
+  const pagina = hoja(el, 'may-03', 330);
+  const libro = dibujo(el, ICONOS.libro, 170), manos = dibujo(el, MAS.manos, 160);
+  const cLeer = chip(el, 'Empieza a leer', 'azul'), cApoyo = chip(el, 'Más apoyo', 'morado');
+  [cLeer, cApoyo].forEach((c) => (c.style.fontSize = '36px'));
+  const tEmp = T(2, 'empieza'), tApo = T(2, 'apoyo');
+  return (t, a) => {
+    pon(pagina, { x: 375, y: 200, ...sale(t, a + 0.1, 0.45), r: 0 });
+    pon(libro, { x: 105, y: 270 + flota(t, 0) * 0.6, ...sale(t, tEmp - 0.15), r: -5 });
+    pon(cLeer, { x: 30, y: 480, ...sale(t, tEmp - 0.05), r: -2 });
+    pon(manos, { x: 815, y: 270 + flota(t, 2) * 0.6, ...sale(t, tApo - 0.2), r: 5 });
+    pon(cApoyo, { x: 760, y: 480, ...sale(t, tApo - 0.1), r: 2 });
+  };
+});
+
+// 4. Las mismas nueve cartas en tres niveles (páginas 3, 4 y 5) y los 44 deseos (página 12), todo en mayúsculas
+escena(F(3).i - 0.25, F(3).f + 0.3, (el) => {
+  const cartas = ['may-03', 'may-04', 'may-05'].map((n) => hoja(el, n, 250));
+  const c9 = chip(el, '9 cartas · 3 niveles', 'azul'); c9.style.fontSize = '38px';
+  const recortes = hoja(el, 'may-12', 330);
+  const num = crea('div', 'titular', el, '44'); num.style.fontSize = '170px';
+  const lab = pastilla(el, '<span>deseos</span>', 'var(--amarillo)', 44);
+  const tNue = T(3, 'nueve'), t44 = T(3, '44'), tDes = T(3, 'deseos');
+  return (t, a) => {
+    cartas.forEach((h, k) => pon(h, { x: 40 + k * 190, y: [270, 245, 270][k], ...sale(t, a + 0.1 + k * 0.12, 0.45), r: [-6, 0, 6][k] }));
+    pon(c9, { x: 60, y: 130, ...sale(t, tNue - 0.1), r: -2 });
+    pon(recortes, { x: 665, y: 250, ...sale(t, t44 - 0.15, 0.45), r: 4 });
+    pon(num, { x: 595, y: 40, ...sale(t, t44 - 0.1, 0.5), r: -3 });
+    pon(lab, { x: 805, y: 95, ...sale(t, tDes - 0.05), r: 3 });
+  };
+});
+
+// 5. Dos documentos: las dos portadas y, debajo, «al parque» y «AL PARQUE»
+escena(F(4).i - 0.25, F(4).f + 0.3, (el) => {
+  const tit = pastilla(el, '<span>2 documentos</span>', 'var(--amarillo)', 50);
+  const minC = hoja(el, 'min-01', 330), mayC = hoja(el, 'may-01', 330);
+  const pMin = recorte(el, 'recursos/parque-min.png', 260), pMay = recorte(el, 'recursos/parque-may.png', 260);
+  const tDos = T(4, 'dos'), tMin = T(4, 'minusculas'), tMay = T(4, 'mayusculas');
+  return (t, a) => {
+    pon(tit, { x: 360, y: 10, ...sale(t, tDos - 0.1), r: -2 });
+    pon(minC, { x: 100, y: 120, ...sale(t, a + 0.1, 0.45), r: -3 });
+    pon(mayC, { x: 650, y: 120, ...sale(t, a + 0.25, 0.45), r: 3 });
+    pon(pMin, { x: 135, y: 600 + flota(t, 0) * 0.4, ...sale(t, tMin - 0.1, 0.45), r: -3 });
+    pon(pMay, { x: 685, y: 600 + flota(t, 2) * 0.4, ...sale(t, tMay - 0.1, 0.45), r: 3 });
+  };
+});
+
+// 6. Descargas solo el que necesitas, con menos hojas: de 29 a 17
+escena(F(5).i - 0.25, F(5).f + 0.3, (el) => {
+  const mayC = hoja(el, 'may-01', 380);
+  const solo = pastilla(el, '<span>Solo el que necesitas</span>', 'var(--amarillo)', 46);
+  const flecha = dibujo(el, SVG.descarga, 150);
+  const antes = pastilla(el, '<span>29 hojas</span>', 'var(--morado-t)', 44, 'var(--morado)');
+  const tacha = crea('div', 'abs', el);
+  Object.assign(tacha.style, { width: '260px', height: '10px', borderRadius: '5px', background: 'var(--coral)' });
+  const ahora = pastilla(el, '<span>17 hojas</span>', 'var(--verde-t)', 52, 'var(--verde)');
+  const tDes = T(5, 'descargas'), tSol = T(5, 'solo'), tMen = T(5, 'menos'), tHoj = T(5, 'hojas');
+  return (t, a) => {
+    pon(mayC, { x: 350, y: 140, ...sale(t, a + 0.05, 0.45), r: -1 });
+    pon(solo, { x: 230, y: 15, ...sale(t, tSol - 0.1), r: -2 });
+    const bote = Math.abs(Math.sin((t - tDes) * 5)) * 18;
+    pon(flecha, { x: 780, y: 170 - (t > tDes ? bote : 0), ...sale(t, tDes - 0.1) });
+    pon(antes, { x: 40, y: 640, ...sale(t, tMen - 0.25), r: -3 });
+    const p = salida(prog(t, tMen + 0.15, 0.3));
+    tacha.style.clipPath = `inset(0 ${100 - p * 100}% 0 0)`;
+    pon(tacha, { x: 50, y: 676, o: p > 0 ? 1 : 0, r: -8 });
+    pon(ahora, { x: 760, y: 630, ...sale(t, tHoj - 0.1, 0.45), r: 3 });
+  };
+});
+
+// 7. Cada peque aprende a su ritmo, y hacemos el material pensando en todos: las dos cartas juntas y un corazón
+escena(F(6).i - 0.25, F(6).f + 0.3, (el) => {
+  const minC = hoja(el, 'min-01', 300), mayC = hoja(el, 'may-01', 300);
+  const ritmo = pastilla(el, '<span>A su ritmo</span>', 'var(--azul-t)', 48, 'var(--azul)');
+  const cor = dibujo(el, MAS.corazon, 150);
+  const todos = pastilla(el, `${MAS.corazon}<span>Pensando en todos</span>`, 'var(--coral-t)', 56, 'var(--coral)');
+  const conf = confeti(el);
+  const tRit = T(6, 'ritmo'), tPen = T(6, 'pensando'), tTod = T(6, 'todos');
+  return (t, a) => {
+    pon(minC, { x: 150, y: 200, ...sale(t, a + 0.1, 0.45), r: -5 });
+    pon(mayC, { x: 630, y: 200, ...sale(t, a + 0.25, 0.45), r: 5 });
+    pon(ritmo, { x: 330, y: 40, ...sale(t, tRit - 0.15), r: -2 });
+    const late = t > tTod ? 1 + 0.06 * Math.sin((t - tTod) * 9) : 1;
+    const c = sale(t, tTod - 0.1, 0.45);
+    pon(cor, { x: 465, y: 330, s: c.s * late, o: c.o });
+    pon(todos, { x: 195, y: 660, ...sale(t, tPen - 0.1), r: 1.5 });
+    pintaConfeti(conf, t, tTod);
+  };
+});
+
+// 8. El lema
+escena(F(7).i - 0.25, F(7).f + 0.45, (el) => {
+  const rayos = crea('div', 'abs', el);
+  Object.assign(rayos.style, { width: '640px', height: '640px', left: '220px', top: '0px', borderRadius: '50%', background: 'repeating-conic-gradient(from 0deg, rgb(246 193 46 / .35) 0 10deg, transparent 10deg 30deg)' });
+  const bombilla = crea('img', 'abs', el); bombilla.src = 'recursos/simbolo.svg'; bombilla.style.cssText = 'width:330px;height:330px;left:375px;top:150px';
+  const lema = crea('div', 'lema', el, '<span>Cada peque,</span><br><span>una idea.</span>');
+  const [l1, l2] = lema.querySelectorAll('span');
+  const t1 = T(7, 'cada'), t2 = T(7, 'una');
+  return (t, a) => {
+    pon(rayos, { r: t * 18, s: aparece(t, a, 0.6) });
+    pon(bombilla, { s: aparece(t, a + 0.05, 0.5), r: Math.sin(t * 3) * 3 });
+    pon(lema, { x: 0, y: 520 });
+    l1.style.opacity = salida(prog(t, t1 - 0.05, 0.3)); l2.style.opacity = salida(prog(t, t2 - 0.05, 0.3));
+  };
+});
+
+// 9. Las dos están en ideducando.es: el botón y las dos portadas, que siguen en la escena de la campana
+const CIERRE_MIN = { x: 110, y: 236, s: 0.6, r: -3 };
+const CIERRE_MAY = { x: 470, y: 236, s: 0.6, r: 3 };
+escena(F(8).i - 0.25, F(8).f + 0.3, (el) => {
+  const boton = crea('div', 'pastilla', el, `${SVG.descarga}<span>ideducando.es</span>`);
+  Object.assign(boton.style, { background: 'var(--azul)', color: '#fff', font: "900 78px/1 'Outfit', sans-serif", padding: '30px 54px' });
+  boton.querySelector('svg').style.cssText = 'width:80px;height:80px';
+  const minC = hoja(el, 'min-01', 500), mayC = hoja(el, 'may-01', 500);
+  const tDos = T(8, 'dos'), tUrl = T(8, 'ideducando');
+  return (t) => {
+    const bo = aparece(t, tDos - 0.05, 0.45);
+    const pulso = t > tUrl ? 1 + 0.04 * Math.sin((t - tUrl) * 6) : 1;
+    pon(boton, { x: 150, y: 70, s: bo * pulso, o: bo > 0 ? 1 : 0 });
+    const pm = aparece(t, tDos + 0.2, 0.5), py = aparece(t, tDos + 0.35, 0.5);
+    pon(minC, { ...CIERRE_MIN, s: CIERRE_MIN.s * pm, o: pm > 0 ? 1 : 0 });
+    pon(mayC, { ...CIERRE_MAY, s: CIERRE_MAY.s * py, o: py > 0 ? 1 : 0 });
+  };
+});
+
+// 10. La campanita: «No te olvides de seguirnos y darle a la campanita». La portada de siempre se queda a la
+// izquierda, a la derecha sale la hoja de pictogramas en mayúsculas y la portada en mayúsculas va al centro. El dedo
+// toca la campana, suena y sale el aviso. En los últimos 0,6 s todo se va menos la portada en mayúsculas, que crece
+// hasta su sitio del primer fotograma: el reel se ve en bucle.
+const CAMPANA = `<svg viewBox="0 0 200 200">
+  <circle cx="100" cy="18" r="10" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
+  <path d="M100 28C70 28 54 50 54 84v38c0 14-14 22-24 34h140c-10-12-24-20-24-34V84c0-34-16-56-46-56z" fill="${C.amarillo}" stroke="${C.marino}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M75 57c-6 10-8 22-8 36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+  <rect x="22" y="152" width="156" height="20" rx="10" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
+  <circle cx="100" cy="183" r="12" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
+</svg>`;
+const ONDAS = `<svg viewBox="0 0 100 200"><path d="M18 62q20 38 0 76" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/><path d="M48 34q36 66 0 132" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/></svg>`;
+escena(F(9).i - 0.25, D + 1, (el) => {
+  const izq = hoja(el, 'min-01', 500);
+  const der = hoja(el, 'may-12', 500);
+  const ondaI = dibujo(el, ONDAS, 100, 200), ondaD = dibujo(el, ONDAS, 100, 200);
+  const campana = dibujo(el, CAMPANA, 270);
+  campana.style.transformOrigin = '50% 9%'; // cuelga del aro: crece y se balancea desde ahí
+  const aviso = crea('div', 'abs', campana, '1');
+  Object.assign(aviso.style, { left: '0', top: '0', width: '100px', height: '100px', boxSizing: 'border-box', borderRadius: '50%', background: 'var(--coral)', color: '#fff', border: '6px solid #fff', font: "900 60px/88px 'Outfit', sans-serif", textAlign: 'center', boxShadow: 'var(--sombra)' });
+  const sigue = crea('div', 'pastilla', el, `<img src="recursos/simbolo.svg" style="width:60px;height:60px" alt=""><span>Síguenos: @ideducando</span>`);
+  Object.assign(sigue.style, { background: 'var(--morado-t)', border: '5px solid var(--morado)', fontSize: '42px' });
+  const onda = crea('div', 'onda', el), dedo = crea('div', 'dedo', el);
+  onda.style.left = dedo.style.left = '578px'; onda.style.top = dedo.style.top = '168px';
+  const portada = hoja(el, 'may-01', 500);
+  const ALTO = Math.round(500 * 1.414);
+  const tSeg = T(9, 'seguirnos'), tDal = T(9, 'darle'), tCam = T(9, 'campanita');
+  return (t, a, b) => {
+    const bucle = suave(prog(t, D - 0.6, 0.5));
+    const fuera = 1 - bucle;
+    // las dos portadas pasan del sitio del cierre al abanico: la de siempre a la izquierda y la nueva al centro
+    const mv = suave(prog(t, a + 0.1, 0.7));
+    pon(izq, { x: mezcla(CIERRE_MIN.x, 110, mv), y: mezcla(CIERRE_MIN.y, 172, mv), s: mezcla(CIERRE_MIN.s, 0.36, mv), o: fuera, r: mezcla(CIERRE_MIN.r, -8, mv) });
+    const sd = sale(t, tSeg + 0.05);
+    pon(der, { x: 470, y: 172, s: 0.36 * sd.s, o: sd.o * fuera, r: 8 });
+    const base = { x: mezcla(CIERRE_MAY.x, 290, mv), y: mezcla(CIERRE_MAY.y, 146, mv), s: mezcla(CIERRE_MAY.s, 0.4, mv), r: mezcla(CIERRE_MAY.r, 0, mv) };
+    // la campana: entra colgada, se encoge un poco con el toque y suena (balanceo que se apaga)
+    const dt = t - tCam;
+    const toque = Math.sin(Math.PI * prog(t, tDal, 0.25));
+    const balanceo = dt > 0 ? 16 * Math.exp(-1.5 * dt) * Math.sin(dt * 13) : 0;
+    const ca = sale(t, a + 0.15, 0.5);
+    pon(campana, { x: 405, y: 10, s: ca.s * (1 - 0.05 * toque), o: ca.o * fuera, r: 2 * Math.sin(t * 2) + balanceo });
+    const av = sale(t, tCam + 0.08, 0.4);
+    pon(aviso, { x: 150, y: 4, s: av.s, o: av.o * fuera });
+    const ciclo = dt > 0 ? (dt / 0.5) % 1 : 0;
+    const oo = dt > 0 && dt < 1.5 ? salida(1 - ciclo) * fuera : 0;
+    const so = 0.8 + 0.35 * ciclo;
+    pon(ondaD, { x: 692, y: 40, s: so, o: oo });
+    pon(ondaI, { x: 288, y: 40, sx: -so, sy: so, o: oo });
+    // el dedo toca la campana en «darle»
+    const pT = prog(t, tDal, 0.5);
+    pon(onda, { s: mezcla(0.6, 3.2, salida(pT)), o: pT > 0 && pT < 1 ? 1 - pT : 0 });
+    pon(dedo, { s: mezcla(1.25, 0.9, salida(prog(t, tDal - 0.2, 0.2))), o: t > tDal - 0.2 && t < tDal + 0.5 ? 1 : 0 });
+    const sg = sale(t, tSeg - 0.05, 0.42);
+    pon(sigue, { x: 240, y: 700, s: sg.s, o: sg.o * fuera, r: -1.2 });
+    // la escena crece un 3,5 % mientras dura (desde el centro, 540 × 450): se compensa para casar con el fotograma 0
+    const z = mezcla(1, 1.035, prog(t, a, Math.max(1, b - a)));
+    const xFin = 540 + (POS_PORTADA.x + 250 - 540) / z - 250;
+    const yFin = 450 + (POS_PORTADA.y + ALTO / 2 - 450) / z - ALTO / 2;
+    pon(portada, {
+      x: mezcla(base.x, xFin, bucle),
+      y: mezcla(base.y, yFin, bucle),
+      s: mezcla(base.s, 1 / z, bucle),
+      r: mezcla(base.r, POS_PORTADA.r, bucle),
+    });
+  };
+});
+
+arranca();
+</script>
+</body>
+</html>
