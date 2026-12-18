@@ -64,7 +64,7 @@ Toda la clase hace el mismo reto a la vez, y cada peque elige cómo hacerlo: con
 3. **Nuestro calendario de retos** (página 5), para la pared de la clase, y **Mi calendario de retos** (página 6), uno para cada peque. Sirven para cualquier año: se escribe el número de cada día con clase.
 4. **Cartel «El reto de hoy»** (página 7), con un velcro para la tarjeta del día y los tres niveles.
 5. **20 tarjetas de retos** (páginas 8 a 12), cuatro de cada familia, y **dos tarjetas en blanco** con una tira de emociones y otra para señalar el nivel (página 13).
-6. **¿Qué tal los retos?** (página 14): una hoja para el último día del mes.
+6. **¿Qué tal los retos?** (página 14): para el último día del mes, en asamblea y en voz alta, con toda la clase.
 7. **Nota para las familias** (página 15), con retos para hacer en casa.
 8. **Guía para el docente** (páginas 16 y 17) y **fuentes** (página 18).
 
@@ -73,9 +73,9 @@ Toda la clase hace el mismo reto a la vez, y cada peque elige cómo hacerlo: con
 1. Antes de empezar, escribe en el calendario el número de cada día con clase y tacha los festivos y los días no lectivos.
 2. Cada mañana, alguien saca una tarjeta de la caja y la pega en el cartel del reto de hoy.
 3. Leed el reto, enseña el pictograma y hazlo tú delante como ejemplo.
-4. Cada peque elige su nivel: puede decirlo o señalarlo en la tira.
+4. Cada peque elige su nivel: puede decirlo o señalarlo en la tira. Después hace solo lo que pone la tarjeta en ese número.
 5. Al terminar, coloread el día en el calendario de la clase y cada cual en el suyo.
-6. El último día, rellenad la hoja «¿Qué tal los retos?».
+6. El último día, en asamblea, hablad de «¿Qué tal los retos?»: la clase contesta y tú lo apuntas.
 
 ## Las cinco familias de retos
 
@@ -89,7 +89,7 @@ Ningún reto lleva comida ni pide comprar o traer nada de casa.
 
 ## Tres niveles para toda la clase
 
-El Diseño Universal para el Aprendizaje (DUA) propone pensar desde el principio en toda la clase. Una de sus pautas es ofrecer opciones con distintos niveles de dificultad, y otra, dejar elegir. Aquí cada reto tiene tres niveles, marcados con un número dentro de un círculo, un cuadrado o un rombo, y cada peque elige el suyo cada día. Los niveles describen la tarea, nunca al niño o la niña.
+El Diseño Universal para el Aprendizaje (DUA) propone pensar desde el principio en toda la clase. Una de sus pautas es ofrecer opciones con distintos niveles de dificultad, y otra, dejar elegir. Aquí cada tarjeta trae el reto en tres niveles, marcados con un número dentro de un círculo, un cuadrado o un rombo, y cada peque elige el suyo cada día y hace solo ese. Los niveles describen la tarea, nunca al niño o la niña.
 
 En el primer nivel vale responder con un gesto o señalando, también en el [tablero de comunicación](/material-gratuito/tablero-comunicacion-basico/). La guía trae ideas para el alumnado con TRASTORNO DEL ESPECTRO AUTISTA (TEA), TRASTORNO POR DÉFICIT DE ATENCIÓN E HIPERACTIVIDAD (TDAH), TRASTORNO DEL DESARROLLO DEL LENGUAJE (TDL), discapacidad intelectual, motora, auditiva o visual, y para quien acaba de llegar.
 
