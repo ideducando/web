@@ -5,7 +5,8 @@
     <title>Diario de momentos: registro de conducta y momentos clave en clase · IdEducando</title>
     <link rel="stylesheet" href="comun.css" />
     <style>
-      /* Sin pictogramas de ARASAAC: todos los derechos reservados (decisión del 28/10/2026). */
+      /* Sin pictogramas de ARASAAC: todos los derechos reservados (decisión del 28/10/2026). Los dibujos
+         para rodear son de IdEducando. */
       @page {
         @bottom-left {
           content: 'IdEducando · Todos los derechos reservados · ideducando.es';
@@ -50,6 +51,22 @@
 
       .hoja {
         break-after: page;
+      }
+
+      /* Dibujos para rodear (de IdEducando). El tamaño cambia en cada sitio. */
+      .dib {
+        display: block;
+        flex: none;
+        width: 5.6mm;
+        height: 5.6mm;
+        overflow: visible;
+      }
+
+      /* Lo que rodea la maestra en el ejemplo y en la portada */
+      .rodeado {
+        border-radius: 50%;
+        outline: 0.5mm solid var(--boli);
+        outline-offset: 0.7mm;
       }
 
       /* ---------- Portada ---------- */
@@ -123,9 +140,9 @@
 
       .maqueta .fila {
         display: grid;
-        grid-template-columns: 1.6fr repeat(3, 7mm) 1fr;
+        grid-template-columns: minmax(0, 1fr) repeat(3, 6.4mm) 1mm repeat(3, 6.4mm);
         align-items: center;
-        gap: 2.4mm;
+        gap: 2.2mm;
         padding: 2.6mm 0;
         border-bottom: 0.4mm solid #e3e6ef;
       }
@@ -136,21 +153,19 @@
         background: #d9dce6;
       }
 
-      .maqueta svg {
-        width: 6.4mm;
-        height: 6.4mm;
-        color: #c3c8d8;
+      .maqueta .fila > i {
+        align-self: stretch;
+        border-left: 0.4mm solid #e3e6ef;
       }
 
-      .maqueta .rodeada {
-        border-radius: 50%;
-        outline: 0.6mm solid var(--boli);
-        outline-offset: 0.5mm;
+      .maqueta .dib {
+        width: 6.4mm;
+        height: 6.4mm;
       }
 
       .maqueta .rejilla {
         display: grid;
-        grid-template-columns: 1.4fr repeat(5, 7mm);
+        grid-template-columns: minmax(0, 1.4fr) repeat(5, 7mm);
         align-items: center;
         gap: 2.2mm;
         padding: 2.2mm 0;
@@ -254,77 +269,75 @@
         font-weight: 700;
       }
 
-      /* Caritas: bien, regular y le ha costado */
-      .cara {
-        display: inline-block;
-        width: 4.6mm;
-        height: 4.6mm;
-        vertical-align: -1mm;
-        color: var(--marino);
-        flex: none;
-      }
-
-      /* ---------- Claves de cada hoja ---------- */
-      .claves {
-        margin: 0 0 2.5mm;
-        padding: 1.8mm 3mm;
-        border-radius: 2.5mm;
-        background: var(--azul-tinte);
+      .instruccion {
+        margin: 0 0 2mm;
         font-size: 11pt;
-        line-height: 1.25;
+        line-height: 1.35;
       }
 
-      .claves p {
-        display: grid;
-        grid-template-columns: 25mm minmax(0, 1fr);
-        gap: 0 2mm;
-        margin: 0;
-        padding: 0.7mm 0;
+      .instruccion b {
+        font-family: var(--titulos);
       }
 
-      .claves p + p {
-        border-top: 0.3mm solid #c8d6f2;
+      /* ---------- Leyenda: cada dibujo con una o dos palabras ---------- */
+      .leyenda {
+        display: flex;
+        justify-content: space-between;
+        gap: 2mm;
+        margin: 0 0 2.5mm;
+        padding: 1.6mm 2mm 1.8mm;
+        border: 0.35mm solid var(--borde);
+        border-radius: 2.5mm;
+        font-size: 11pt;
+        line-height: 1.1;
       }
 
-      .claves b {
+      .leyenda__grupo > b {
+        display: inline-block;
+        margin: 0 0 1mm;
+        padding: 0.3mm 1.8mm;
+        border-radius: 2.6mm;
         font-family: var(--titulos);
         font-weight: 700;
-      }
-
-      .claves .opciones-clave {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.6mm 3.2mm;
-      }
-
-      .claves .opciones-clave > span {
-        display: inline-flex;
-        align-items: center;
-        gap: 1.2mm;
         white-space: nowrap;
       }
 
-      .claves .cara {
-        vertical-align: 0;
+      .leyenda__items {
+        display: grid;
+        grid-auto-flow: column;
+        gap: 0.8mm 2.2mm;
       }
 
-      .letra {
-        display: inline-flex;
+      .leyenda__item {
+        display: flex;
         align-items: center;
-        justify-content: center;
-        width: 4.8mm;
-        height: 4.8mm;
-        border-radius: 50%;
-        background: var(--marino);
-        color: #fff;
-        font-family: var(--titulos);
-        font-weight: 700;
-        font-size: 11pt;
-        line-height: 1;
-        flex: none;
+        gap: 1mm;
+        white-space: nowrap;
       }
 
-      /* ---------- Tablas de momentos (día y sesión) ---------- */
+      .leyenda .dib {
+        width: 5mm;
+        height: 5mm;
+      }
+
+      /* Cada grupo con el color de su columna */
+      .t-cara {
+        background: var(--morado-tinte);
+      }
+
+      .t-causa {
+        background: var(--coral-tinte);
+      }
+
+      .t-ayuda {
+        background: var(--amarillo-tinte);
+      }
+
+      .t-respuesta {
+        background: var(--verde-tinte);
+      }
+
+      /* ---------- Tablas de momentos (día, sesión y ejemplo de la guía) ---------- */
       table.momentos {
         table-layout: fixed;
         font-size: 11pt;
@@ -339,18 +352,13 @@
 
       table.momentos thead th {
         font-size: 11pt;
-        line-height: 1.2;
-        padding: 1.4mm 1.4mm;
+        line-height: 1.15;
+        padding: 1.2mm 1.4mm;
         vertical-align: bottom;
       }
 
       table.momentos thead th.col-cara {
         background: var(--morado-tinte) !important;
-        color: var(--marino) !important;
-      }
-
-      table.momentos thead th.col-hechos {
-        background: var(--azul-tinte) !important;
         color: var(--marino) !important;
       }
 
@@ -387,61 +395,44 @@
       }
 
       table.momentos td {
-        padding: 1mm 1.2mm;
+        padding: 0 1.3mm;
         vertical-align: middle;
+      }
+
+      /* Los dibujos de cada casilla, repartidos a lo ancho: así quedan en columna de arriba abajo */
+      .para-rodear {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      table.momentos td.caras .dib {
+        width: 6mm;
+        height: 6mm;
       }
 
       .dia tbody tr {
-        height: 16mm;
+        height: 13.4mm;
       }
 
       .sesion tbody tr {
-        height: 16.5mm;
-      }
-
-      td.caras {
-        text-align: center;
-        white-space: nowrap;
-      }
-
-      td.caras .cara {
-        width: 5.6mm;
-        height: 5.6mm;
-        margin: 0 0.35mm;
-        vertical-align: middle;
-        color: var(--borde);
-      }
-
-      td.letras {
-        font-family: var(--titulos);
-        font-weight: 700;
-        color: var(--suave);
-      }
-
-      td.letras > span {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.8mm 0;
-      }
-
-      td.letras > span > span {
-        width: 25%;
-        text-align: center;
-      }
-
-      td.respuesta {
-        color: var(--suave);
-        line-height: 1.12;
-      }
-
-      td.respuesta span {
-        display: block;
+        height: 12.6mm;
       }
 
       .recuadros {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 5mm;
+      }
+
+      /* Hoja del día: lo que se escribe, si hace falta, en una sola fila */
+      .recuadros--tres {
+        grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 4mm;
+      }
+
+      .recuadros--tres .recuadro h2 {
+        font-size: 12pt;
       }
 
       .recuadro {
@@ -460,6 +451,10 @@
       .recuadro .lineas {
         padding: 0 3mm 2.6mm;
         background: #fff;
+      }
+
+      .recuadro--azul {
+        background: var(--azul-tinte);
       }
 
       .recuadro--verde {
@@ -484,7 +479,7 @@
       table.conteo {
         table-layout: fixed;
         font-size: 11pt;
-        margin-bottom: 2mm;
+        margin-bottom: 4mm;
         border: 0.4mm solid var(--borde);
       }
 
@@ -519,13 +514,25 @@
         border-bottom: 0.3mm solid var(--borde);
       }
 
-      /* ---------- La semana de un vistazo ---------- */
-      .instruccion {
-        margin: 0 0 2.5mm;
-        font-size: 11pt;
-        line-height: 1.35;
+      /* Título del conteo y los minutos, en la misma línea */
+      .conteo-cabeza {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 6mm;
+        margin: 0 0 1.5mm;
       }
 
+      .conteo-cabeza h2.subtitulo {
+        margin: 0;
+      }
+
+      .conteo-cabeza .dato {
+        font-size: 11pt;
+        width: 82mm;
+      }
+
+      /* ---------- La semana de un vistazo ---------- */
       table.semana {
         table-layout: fixed;
         font-size: 11pt;
@@ -559,7 +566,27 @@
       }
 
       table.semana tbody tr {
-        height: 11.4mm;
+        height: 11mm;
+      }
+
+      table.semana td .dib {
+        width: 6mm;
+        height: 6mm;
+      }
+
+      table.semana td {
+        padding: 0 1.6mm;
+        vertical-align: middle;
+      }
+
+      table.semana td .para-rodear {
+        justify-content: center;
+        gap: 1.8mm;
+      }
+
+      /* La sesión de apoyo sale de su propia hoja: va aparte, debajo de los momentos del día */
+      table.semana tr.aparte > * {
+        border-top: 1.1mm solid var(--borde);
       }
 
       table.semana tbody th .hueco-linea {
@@ -609,11 +636,13 @@
         background: #fff !important;
         padding: 0.8mm 1.4mm;
         white-space: nowrap;
+        vertical-align: middle;
       }
 
-      table.funciona tbody th .letra {
-        margin-right: 1.4mm;
-        vertical-align: -0.8mm;
+      table.funciona tbody th > span {
+        display: flex;
+        align-items: center;
+        gap: 1.6mm;
       }
 
       table.funciona tbody tr {
@@ -622,24 +651,6 @@
 
       .reunion {
         margin: 3.5mm 0 0;
-      }
-
-      /* Título del conteo y los minutos, en la misma línea */
-      .conteo-cabeza {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 6mm;
-        margin: 0 0 1.5mm;
-      }
-
-      .conteo-cabeza h2.subtitulo {
-        margin: 0;
-      }
-
-      .conteo-cabeza .dato {
-        font-size: 11pt;
-        width: 82mm;
       }
 
       /* ---------- Guía ---------- */
@@ -666,102 +677,36 @@
         margin-bottom: 0.6mm;
       }
 
-      table.ejemplo {
-        table-layout: fixed;
-        font-size: 11pt;
-        margin: 0 0 2mm;
-        border: 0.4mm solid var(--borde);
+      .guia table.ejemplo {
+        margin-bottom: 2mm;
         break-inside: avoid;
       }
 
-      table.ejemplo th,
-      table.ejemplo td {
-        border: 0.3mm solid var(--borde);
-        padding: 1.2mm 1.4mm;
-        line-height: 1.25;
-        vertical-align: top;
+      .ejemplo tbody tr {
+        height: 13mm;
       }
 
-      table.ejemplo thead th {
-        vertical-align: bottom;
+      /* La nota del ejemplo, escrita «a mano» */
+      .guia .nota-ejemplo {
+        margin: 0 0 3mm;
       }
 
-      table.ejemplo thead th.col-cara {
-        background: var(--morado-tinte) !important;
-        color: var(--marino) !important;
-      }
-
-      table.ejemplo thead th.col-hechos {
-        background: var(--azul-tinte) !important;
-        color: var(--marino) !important;
-      }
-
-      table.ejemplo thead th.col-causa {
-        background: var(--coral-tinte) !important;
-        color: var(--marino) !important;
-      }
-
-      table.ejemplo thead th.col-ayuda {
-        background: var(--amarillo-tinte) !important;
-        color: var(--marino) !important;
-      }
-
-      table.ejemplo thead th.col-respuesta {
-        background: var(--verde-tinte) !important;
-        color: var(--marino) !important;
-      }
-
-      table.ejemplo tbody th {
-        text-align: left;
-        font-family: var(--titulos);
-        font-weight: 700;
-        color: var(--marino);
-        background: #fff !important;
-      }
-
-      table.ejemplo td {
-        color: var(--boli);
-      }
-
-      table.ejemplo .cara {
-        width: 5.6mm;
-        height: 5.6mm;
-        color: var(--boli);
-        border-radius: 50%;
-        outline: 0.5mm solid var(--boli);
-        outline-offset: 0.5mm;
-        margin: 0.6mm 0 0 0.8mm;
-      }
-
-      .marcada {
-        display: inline-block;
-        min-width: 5mm;
-        padding: 0 1mm;
-        border: 0.4mm solid var(--boli);
-        border-radius: 999px;
-        font-family: var(--titulos);
-        font-weight: 700;
-        text-align: center;
-        line-height: 1.2;
-      }
-
-      .comparar {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 0 6mm;
-        padding: 2mm 4mm;
-        margin: 0 0 2.5mm;
-        font-size: 11pt;
-      }
-
-      .comparar p {
+      .guia .recuadro h2 {
         margin: 0;
+        font-size: 12.5pt;
+      }
+
+      .escrito {
+        margin: 0;
+        padding: 1.2mm 3mm 1.8mm;
+        background: #fff;
+        color: var(--boli);
         line-height: 1.35;
       }
 
-      .comparar b {
-        font-family: var(--titulos);
-        font-weight: 700;
+      .datos-protegidos {
+        padding-top: 3mm;
+        padding-bottom: 3mm;
       }
 
       .datos-protegidos p {
@@ -787,28 +732,9 @@
     </style>
   </head>
   <body>
-    <!-- Caritas para «Cómo ha ido»: se dibujan una vez y se reutilizan -->
+    <!-- Dibujos de IdEducando: se dibujan una vez (en el script del final) y se reutilizan -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
-      <defs>
-        <symbol id="i-bien" viewBox="0 0 12 12">
-          <circle cx="6" cy="6" r="5.3" fill="#fff" stroke="currentColor" stroke-width="0.9" />
-          <circle cx="4.2" cy="4.7" r="0.72" fill="currentColor" />
-          <circle cx="7.8" cy="4.7" r="0.72" fill="currentColor" />
-          <path d="M3.5 7 Q6 9.7 8.5 7" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" />
-        </symbol>
-        <symbol id="i-regular" viewBox="0 0 12 12">
-          <circle cx="6" cy="6" r="5.3" fill="#fff" stroke="currentColor" stroke-width="0.9" />
-          <circle cx="4.2" cy="4.7" r="0.72" fill="currentColor" />
-          <circle cx="7.8" cy="4.7" r="0.72" fill="currentColor" />
-          <path d="M3.8 8 H8.2" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" />
-        </symbol>
-        <symbol id="i-costo" viewBox="0 0 12 12">
-          <circle cx="6" cy="6" r="5.3" fill="#fff" stroke="currentColor" stroke-width="0.9" />
-          <circle cx="4.2" cy="4.7" r="0.72" fill="currentColor" />
-          <circle cx="7.8" cy="4.7" r="0.72" fill="currentColor" />
-          <path d="M3.5 9 Q6 6.6 8.5 9" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" />
-        </symbol>
-      </defs>
+      <defs id="dibujos"></defs>
     </svg>
 
     <!-- ======================================================================
@@ -830,17 +756,11 @@
       </div>
       <div class="maqueta maqueta--semana" aria-hidden="true">
         <div class="barra" style="width: 46%; background: var(--morado)"></div>
-        <div class="rejilla"><span style="background: none"></span><b>L</b><b>M</b><b>X</b><b>J</b><b>V</b></div>
-        <div class="rejilla"><span></span><svg style="color: var(--verde)"><use href="#i-bien" /></svg><svg style="color: var(--verde)"><use href="#i-bien" /></svg><svg style="color: var(--naranja)"><use href="#i-regular" /></svg><svg style="color: var(--verde)"><use href="#i-bien" /></svg><svg style="color: var(--verde)"><use href="#i-bien" /></svg></div>
-        <div class="rejilla"><span style="width: 80%"></span><svg style="color: var(--coral)"><use href="#i-costo" /></svg><svg style="color: var(--naranja)"><use href="#i-regular" /></svg><svg style="color: var(--coral)"><use href="#i-costo" /></svg><svg style="color: var(--naranja)"><use href="#i-regular" /></svg><svg style="color: var(--verde)"><use href="#i-bien" /></svg></div>
-        <div class="rejilla"><span style="width: 90%"></span><svg style="color: var(--verde)"><use href="#i-bien" /></svg><svg style="color: var(--verde)"><use href="#i-bien" /></svg><svg style="color: var(--verde)"><use href="#i-bien" /></svg><svg style="color: var(--naranja)"><use href="#i-regular" /></svg><svg style="color: var(--verde)"><use href="#i-bien" /></svg></div>
+        <div class="rejilla" data-portada-semana="·|bien bien regular bien bien|costo regular costo regular bien|bien bien bien regular bien"></div>
       </div>
       <div class="maqueta maqueta--dia" aria-hidden="true">
         <div class="barra"></div>
-        <div class="fila"><span></span><svg class="rodeada" style="color: var(--verde)"><use href="#i-bien" /></svg><svg><use href="#i-regular" /></svg><svg><use href="#i-costo" /></svg><span style="width: 70%"></span></div>
-        <div class="fila"><span style="width: 85%"></span><svg><use href="#i-bien" /></svg><svg class="rodeada" style="color: var(--naranja)"><use href="#i-regular" /></svg><svg><use href="#i-costo" /></svg><span style="width: 90%"></span></div>
-        <div class="fila"><span style="width: 75%"></span><svg><use href="#i-bien" /></svg><svg><use href="#i-regular" /></svg><svg class="rodeada" style="color: var(--coral)"><use href="#i-costo" /></svg><span></span></div>
-        <div class="fila"><span style="width: 90%"></span><svg class="rodeada" style="color: var(--verde)"><use href="#i-bien" /></svg><svg><use href="#i-regular" /></svg><svg><use href="#i-costo" /></svg><span style="width: 60%"></span></div>
+        <div data-portada-dia="100|bien-|tarea cambio esperar;85|regular-|esperar- ruido no;75|costo-|tarea- cambio esperar;90|bien-|esperar ruido no"></div>
       </div>
       <p class="posit">Lo que pasa, tal&nbsp;cual</p>
     </section>
@@ -863,29 +783,33 @@
         <p class="dato">Fecha<span class="hueco"></span></p>
       </div>
       <div class="datos datos--uno">
-        <p class="dato">Anota (rodea):<span class="rodea">Tutor o tutora</span><span class="rodea">PT</span><span class="rodea">AL</span><span class="rodea">Otra persona</span><span class="hueco"></span></p>
+        <p class="dato">Quién anota:<span class="rodea">Tutor o tutora</span><span class="rodea">PT</span><span class="rodea">AL</span><span class="hueco"></span></p>
       </div>
-      <div class="claves" data-claves></div>
+      <p class="instruccion"><b>Al acabar cada momento, rodea una carita.</b> Si ha costado, rodea también los dibujos.</p>
+      <div class="leyenda" data-leyenda></div>
       <table class="momentos dia">
         <colgroup>
-          <col style="width: 29mm" />
-          <col style="width: 23mm" />
-          <col style="width: 47mm" />
-          <col style="width: 28mm" />
-          <col style="width: 28mm" />
-          <col style="width: 23mm" />
+          <col style="width: 34mm" />
+          <col style="width: 24mm" />
+          <col style="width: 52mm" />
+          <col style="width: 44mm" />
+          <col style="width: 24mm" />
         </colgroup>
         <thead data-cabecera></thead>
-        <tbody data-momentos="Entrada|Asamblea o primera sesión|Trabajo antes del recreo|Recreo|Trabajo después del recreo|Comedor|Salida|Otro:_"></tbody>
+        <tbody data-momentos="Entrada|Asamblea o primera sesión|Trabajo antes del recreo|Recreo|Vuelta a la calma|Trabajo después del recreo|Salida|Comedor|Otro:_"></tbody>
       </table>
-      <div class="recuadros">
+      <div class="recuadros recuadros--tres">
+        <div class="recuadro recuadro--azul">
+          <h2>Si ha pasado algo</h2>
+          <div class="lineas"><div></div><div></div><div></div></div>
+        </div>
         <div class="recuadro recuadro--verde">
           <h2>Lo mejor del día</h2>
-          <div class="lineas"><div></div><div></div></div>
+          <div class="lineas"><div></div><div></div><div></div></div>
         </div>
         <div class="recuadro recuadro--amarillo">
-          <h2>Para mañana: qué probamos</h2>
-          <div class="lineas"><div></div><div></div></div>
+          <h2>Mañana probamos</h2>
+          <div class="lineas"><div></div><div></div><div></div></div>
         </div>
       </div>
     </section>
@@ -908,18 +832,18 @@
         <p class="dato">De<span class="hueco"></span>a<span class="hueco"></span></p>
       </div>
       <div class="datos datos--dos">
-        <p class="dato">Sesión de (rodea):<span class="rodea">PT</span><span class="rodea">AL</span><span class="rodea">Otra</span><span class="hueco"></span></p>
-        <p class="dato">Trabaja (rodea):<span class="rodea">a solas</span><span class="rodea">en grupo</span></p>
+        <p class="dato">Sesión de:<span class="rodea">PT</span><span class="rodea">AL</span><span class="hueco"></span></p>
+        <p class="dato">Trabaja:<span class="rodea">a solas</span><span class="rodea">en grupo</span></p>
       </div>
-      <div class="claves" data-claves></div>
+      <p class="instruccion"><b>Al acabar cada parte, rodea una carita.</b> Si ha costado, rodea también los dibujos.</p>
+      <div class="leyenda" data-leyenda></div>
       <table class="momentos sesion">
         <colgroup>
-          <col style="width: 29mm" />
-          <col style="width: 23mm" />
-          <col style="width: 47mm" />
-          <col style="width: 28mm" />
-          <col style="width: 28mm" />
-          <col style="width: 23mm" />
+          <col style="width: 34mm" />
+          <col style="width: 24mm" />
+          <col style="width: 52mm" />
+          <col style="width: 44mm" />
+          <col style="width: 24mm" />
         </colgroup>
         <thead data-cabecera></thead>
         <tbody data-momentos="Llegada y saludo|Qué vamos a hacer|Actividad 1:_|Actividad 2:_|Actividad 3:_|Cierre y vuelta a clase"></tbody>
@@ -948,6 +872,10 @@
           <tr><th scope="row">Otra: <span class="hueco-linea"></span></th><td></td><td></td></tr>
         </tbody>
       </table>
+      <div class="recuadro recuadro--azul">
+        <h2>Si ha pasado algo</h2>
+        <div class="lineas"><div></div><div></div></div>
+      </div>
     </section>
 
     <!-- ======================================================================
@@ -966,13 +894,10 @@
         <p class="dato">Iniciales<span class="hueco"></span></p>
         <p class="dato">Semana del<span class="hueco"></span>al<span class="hueco"></span></p>
       </div>
-      <p class="instruccion">
-        <b style="font-family: var(--titulos)">Dibuja en cada casilla la carita de ese día.</b> Si un día no lo anotaste, déjala en
-        blanco. Mira las filas para ver qué momento cuesta casi siempre y las columnas para ver qué día fue distinto.
-      </p>
+      <p class="instruccion"><b>Rodea la carita de cada momento y cada día.</b> Si un día no lo anotaste, déjalo en blanco.</p>
       <table class="semana">
         <colgroup>
-          <col style="width: 58mm" />
+          <col style="width: 50mm" />
           <col />
           <col />
           <col />
@@ -989,7 +914,7 @@
             <th scope="col">Viernes</th>
           </tr>
         </thead>
-        <tbody data-semana="Entrada|Asamblea o primera sesión|Trabajo antes del recreo|Recreo|Trabajo después del recreo|Comedor|Salida|Sesión de PT o AL|Otro:_"></tbody>
+        <tbody data-semana="Entrada|Asamblea o primera sesión|Trabajo antes del recreo|Recreo|Vuelta a la calma|Trabajo después del recreo|Salida|Comedor|Otro:_|Sesión de PT o AL"></tbody>
       </table>
       <div class="cierre-semana">
         <div>
@@ -1021,7 +946,7 @@
           </div>
         </div>
       </div>
-      <p class="dato reunion" style="font-size: 11pt">Lo hablamos con (rodea):<span class="rodea">Orientación</span><span class="rodea">Familia</span><span class="rodea">Equipo docente</span>&nbsp;Fecha<span class="hueco"></span></p>
+      <p class="dato reunion" style="font-size: 11pt">Lo hablamos con:<span class="rodea">Orientación</span><span class="rodea">Familia</span><span class="rodea">Equipo docente</span>&nbsp;Fecha<span class="hueco"></span></p>
     </section>
 
     <!-- ======================================================================
@@ -1032,54 +957,43 @@
       <p class="antetitulo">Guía de uso</p>
       <h1>Cómo usar el diario de momentos</h1>
       <p>
-        Sirve para apuntar, momento a momento, lo que va bien y lo que cuesta. Con dos o tres semanas de hojas se ve qué
-        momentos cuestan y qué ayudas funcionan. No diagnostica: eso es cosa de los servicios de orientación.
+        Sirve para apuntar, momento a momento, lo que va bien y lo que cuesta, casi sin escribir. Con dos o tres semanas de
+        hojas se ve qué momentos cuestan y qué ayudas funcionan. No diagnostica: eso es cosa de los servicios de orientación.
       </p>
 
       <h2>Cómo rellenarlo</h2>
       <ol>
-        <li>Al acabar cada momento, rodea una carita. Tardas unos segundos y ya tienes un dato.</li>
-        <li>Si ha pasado algo, escribe en pocas palabras lo que se ha visto y oído. Rodea qué lo provocó, qué ayuda le diste y cómo respondió. Si no lo sabes, rodea la interrogación.</li>
-        <li>En los momentos que van bien, rodea las ayudas que había. Así sabrás qué repetir.</li>
-        <li>El viernes, dibuja las caritas en «La semana de un vistazo» y cuenta qué ayudas han funcionado.</li>
-        <li>Si una conducta vuelve una y otra vez y no sabéis por qué, miradla con el registro de observación ABC de IdEducando.</li>
+        <li>Al acabar cada momento, rodea una carita. Si no hacéis vuelta a la calma o no come en el cole, deja esa fila en blanco.</li>
+        <li>
+          Si ha costado, rodea qué lo provocó, qué ayuda le diste y cómo respondió. El altavoz vale también si hay mucha gente.
+          Si ha ido bien, rodea las ayudas que había.
+        </li>
+        <li>
+          Si hace falta, cuenta en «Si ha pasado algo» lo que se ha visto y oído: «se levantó tres veces», mejor que «estaba
+          nervioso».
+        </li>
+        <li>El viernes, rellena «La semana de un vistazo» y cuenta qué ayudas han funcionado.</li>
+        <li>Si una conducta se repite y no sabéis por qué, usad el registro ABC de IdEducando.</li>
       </ol>
 
       <h2>Un ejemplo, con un caso inventado</h2>
-      <table class="ejemplo">
+      <table class="momentos ejemplo">
         <colgroup>
-          <col style="width: 27mm" />
-          <col style="width: 17mm" />
+          <col style="width: 34mm" />
+          <col style="width: 24mm" />
           <col style="width: 52mm" />
-          <col style="width: 25mm" />
-          <col style="width: 30mm" />
-          <col style="width: 27mm" />
+          <col style="width: 44mm" />
+          <col style="width: 24mm" />
         </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Momento</th>
-            <th scope="col" class="col-cara">Cómo ha ido</th>
-            <th scope="col" class="col-hechos">Qué ha hecho</th>
-            <th scope="col" class="col-causa">Qué lo provocó</th>
-            <th scope="col" class="col-ayuda">Qué ayuda</th>
-            <th scope="col" class="col-respuesta">Cómo respondió</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Trabajo después del recreo</th>
-            <td><svg class="cara" role="img" aria-label="Le ha costado"><use href="#i-costo" /></svg></td>
-            <td>Apartó la ficha de restas y se metió debajo de la mesa unos 3 minutos.</td>
-            <td><span class="marcada">T</span> 20 restas</td>
-            <td><span class="marcada">D</span> <span class="marcada">P</span> 5 restas y rincón de la calma</td>
-            <td><span class="marcada">Mejor</span> volvió e hizo las 5</td>
-          </tr>
-        </tbody>
+        <thead data-cabecera></thead>
+        <tbody data-momentos="Trabajo después del recreo" data-rodeados="costo tarea acortar pausa mejor"></tbody>
       </table>
-
-      <div class="caja caja--azul comparar">
-        <p><b>Mejor así:</b> «Se levantó tres veces durante la ficha de sumas y volvió a sentarse cuando le enseñé el reloj».</p>
-        <p><b>Que así:</b> «Hoy estaba muy nervioso». Un hecho se puede contar y comparar con otro día. Una etiqueta se queda en eso.</p>
+      <div class="recuadro recuadro--azul nota-ejemplo">
+        <h2>Si ha pasado algo</h2>
+        <p class="escrito">
+          Después del recreo: apartó la ficha de 20 restas y se metió debajo de la mesa unos 3 minutos. Le dejé 5 restas y el
+          rincón de la calma. Volvió y las hizo.
+        </p>
       </div>
 
       <div class="caja caja--coral datos-protegidos">
@@ -1096,7 +1010,7 @@
 
       <div class="creditos">
         <p>
-          <strong>Diario de momentos.</strong> IdEducando, diciembre de 2026. Ficha:
+          <strong>Diario de momentos.</strong> IdEducando, diciembre de 2026. Los dibujos son de IdEducando. Ficha:
           <span class="url">ideducando.es/material-gratuito/registro-observacion-neae</span>
         </p>
         <p>
@@ -1110,83 +1024,184 @@
     </section>
 
     <script>
-      // Claves comunes de las hojas del día y de la sesión.
+      // ---------------------------------------------------------------------
+      // Dibujos de IdEducando (no son de ARASAAC): las caritas, qué lo provocó, qué ayuda y cómo respondió.
+      // Contorno marino y colores de la marca. Cada uno se distingue de los demás por su forma, también en
+      // blanco y negro, al tamaño en que se imprime (unos 6 mm).
+      // ---------------------------------------------------------------------
+      const M = '#1e2b55';
+      const T = (grosor = 7) => `stroke="${M}" stroke-width="${grosor}" stroke-linejoin="round" stroke-linecap="round"`;
+      const ESTRELLA = 'M50 8 L61.2 36.6 L91.8 38.4 L68.1 57.9 L75.9 87.6 L50 71 L24.1 87.6 L31.9 57.9 L8.2 38.4 L38.8 36.6 Z';
+      const OJOS = `<circle cx="36" cy="40" r="6" fill="${M}"/><circle cx="64" cy="40" r="6" fill="${M}"/>`;
+      const PREGUNTA = 'M33 33 C33 11 67 11 67 33 C67 50 50 50 50 64';
+      const DIBUJOS = {
+        // Cómo ha ido: caritas
+        bien: `<circle cx="50" cy="50" r="42" fill="#dcf3ea" ${T()}/>${OJOS}<path d="M30 58 Q50 78 70 58" fill="none" ${T()}/>`,
+        regular: `<circle cx="50" cy="50" r="42" fill="#fdf0c7" ${T()}/>${OJOS}<path d="M32 66 H68" fill="none" ${T()}/>`,
+        costo: `<circle cx="50" cy="50" r="42" fill="#fde5e0" ${T()}/>${OJOS}<path d="M30 74 Q50 54 70 74" fill="none" ${T()}/>`,
+
+        // Qué lo provocó
+        // Un montón de fichas: tarea difícil o larga
+        tarea: `<rect x="40" y="6" width="46" height="62" rx="7" fill="#fff" ${T()}/><rect x="27" y="18" width="46" height="64" rx="7" fill="#fff" ${T()}/><rect x="14" y="30" width="46" height="64" rx="7" fill="#e4edfb" ${T()}/><path d="M24 50 H50 M24 64 H50 M24 78 H42" fill="none" ${T(6)}/>`,
+        // Dos flechas que se cruzan: cambio de actividad
+        cambio: `<path d="M12 32 H78 M62 16 L80 32 L62 48" fill="none" ${T(9)}/><path d="M88 68 H22 M38 52 L20 68 L38 84" fill="none" ${T(9)}/>`,
+        // Reloj de arena: esperar
+        esperar: `<path d="M30 10 C30 36 45 42 45 50 C45 58 30 64 30 90 H70 C70 64 55 58 55 50 C55 42 70 36 70 10 Z" fill="#fff" ${T()}/><path d="M37 86 C39 74 46 70 50 62 C54 70 61 74 63 86 Z" fill="#f6c12e"/><path d="M40 24 H60 C58 31 53 34 50 40 C47 34 42 31 40 24 Z" fill="#f6c12e"/><path d="M22 10 H78 M22 90 H78" fill="none" ${T(9)}/>`,
+        // Altavoz: ruido o mucha gente
+        ruido: `<path d="M10 38 H28 L50 18 V82 L28 62 H10 Z" fill="#fde5e0" ${T()}/><path d="M64 36 Q72 50 64 64 M77 23 Q93 50 77 77" fill="none" ${T(8)}/>`,
+        // Señal de prohibido: un «no» o una norma
+        no: `<circle cx="50" cy="50" r="38" fill="#fff" stroke="#e8553e" stroke-width="13"/><path d="M24 24 L76 76" stroke="#e8553e" stroke-width="13"/>`,
+        // Una persona: otra persona
+        persona: `<circle cx="50" cy="30" r="18" fill="#fff" ${T()}/><path d="M16 92 C16 64 32 54 50 54 C68 54 84 64 84 92 Z" fill="#efe5f7" ${T()}/>`,
+        // Interrogación: no se sabe
+        nose: `<path d="${PREGUNTA}" fill="none" ${T(21)}/><path d="${PREGUNTA}" fill="none" stroke="#8c4fb8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="86" r="9" fill="#8c4fb8" ${T(5)}/>`,
+
+        // Qué ayuda
+        // Despertador: avisar antes
+        avisar: `<path d="M16 34 A16 16 0 0 1 34 14 Z M84 34 A16 16 0 0 0 66 14 Z" fill="#f6c12e" ${T(6)}/><path d="M28 84 L22 93 M72 84 L78 93" fill="none" ${T()}/><circle cx="50" cy="56" r="32" fill="#fff" ${T()}/><path d="M50 38 V56 L62 64" fill="none" ${T()}/>`,
+        // Una imagen: imagen o agenda
+        imagen: `<rect x="8" y="16" width="84" height="68" rx="9" fill="#fff" ${T()}/><circle cx="68" cy="36" r="9" fill="#f6c12e" ${T(5)}/><path d="M16 76 L40 46 L56 64 L65 55 L84 76 Z" fill="#1fa67a" ${T(5)}/>`,
+        // Tijeras: acortar la tarea
+        acortar: `<path d="M38 60 L70 8 M62 60 L30 8" fill="none" ${T(9)}/><circle cx="29" cy="74" r="14" fill="#e4edfb" ${T()}/><circle cx="71" cy="74" r="14" fill="#e4edfb" ${T()}/>`,
+        // Ojo: mostrar cómo
+        mostrar: `<path d="M5 50 Q50 8 95 50 Q50 92 5 50 Z" fill="#fff" ${T()}/><circle cx="50" cy="50" r="17" fill="#2f6fd6" ${T(5)}/><circle cx="50" cy="50" r="6" fill="${M}"/>`,
+        // Botón de pausa: pausa o calma
+        pausa: `<rect x="10" y="10" width="80" height="80" rx="20" fill="#dcf3ea" ${T()}/><path d="M39 30 V70 M61 30 V70" fill="none" ${T(12)}/>`,
+        // Estrella: felicitar
+        felicitar: `<path d="${ESTRELLA}" fill="#f6c12e" ${T()}/>`,
+
+        // Cómo respondió: flecha arriba, igual o flecha abajo
+        mejor: `<path d="M50 8 L88 48 H66 V92 H34 V48 H12 Z" fill="#dcf3ea" ${T()}/>`,
+        igual: `<rect x="12" y="24" width="76" height="18" rx="6" fill="#fdf0c7" ${T()}/><rect x="12" y="58" width="76" height="18" rx="6" fill="#fdf0c7" ${T()}/>`,
+        peor: `<path d="M50 92 L88 52 H66 V8 H34 V52 H12 Z" fill="#fde5e0" ${T()}/>`,
+      };
+      document.getElementById('dibujos').innerHTML = Object.entries(DIBUJOS)
+        .map(([id, dibujo]) => `<symbol id="d-${id}" viewBox="0 0 100 100">${dibujo}</symbol>`)
+        .join('');
+
+      // ---------------------------------------------------------------------
+      // Qué se rodea: [dibujo, palabra de la leyenda, nombre completo]
+      // ---------------------------------------------------------------------
       const CARAS = [
-        ['i-bien', 'Bien'],
-        ['i-regular', 'Regular'],
-        ['i-costo', 'Le ha costado'],
+        ['bien', 'Bien', 'Bien'],
+        ['regular', 'Regular', 'Regular'],
+        ['costo', 'Le costó', 'Le ha costado'],
       ];
       const CAUSAS = [
-        ['T', 'tarea difícil o larga'],
-        ['C', 'cambio de actividad'],
-        ['E', 'esperar'],
-        ['R', 'ruido o mucha gente'],
-        ['N', 'un «no» o una norma'],
-        ['O', 'otra persona'],
-        ['?', 'no se sabe'],
+        ['tarea', 'Tarea difícil', 'Tarea difícil o larga'],
+        ['cambio', 'Cambio', 'Cambio de actividad'],
+        ['esperar', 'Esperar', 'Esperar'],
+        ['ruido', 'Ruido', 'Ruido o mucha gente'],
+        ['no', 'Un «no»', 'Un «no» o una norma'],
+        ['persona', 'Otra persona', 'Otra persona'],
+        ['nose', 'No sé', 'No se sabe'],
       ];
-      // [letra, texto de la clave, nombre corto para «¿Qué ayuda funciona?»]
+      // [dibujo, palabra de la leyenda, nombre completo, nombre en «¿Qué ayuda funciona?»]
       const AYUDAS = [
-        ['A', 'avisar antes', 'Avisar antes'],
-        ['V', 'imagen o agenda', 'Imagen o agenda'],
-        ['D', 'acortar la tarea', 'Acortar la tarea'],
-        ['M', 'mostrar cómo', 'Mostrar cómo'],
-        ['P', 'pausa o calma', 'Pausa o calma'],
-        ['F', 'felicitar lo que hace bien', 'Felicitar'],
+        ['avisar', 'Avisar antes', 'Avisar antes', 'Avisar antes'],
+        ['imagen', 'Imagen', 'Imagen o agenda', 'Imagen o agenda'],
+        ['acortar', 'Acortar', 'Acortar la tarea', 'Acortar la tarea'],
+        ['mostrar', 'Mostrar cómo', 'Mostrar cómo', 'Mostrar cómo'],
+        ['pausa', 'Pausa', 'Pausa o calma', 'Pausa o calma'],
+        ['felicitar', 'Felicitar', 'Felicitar lo que hace bien', 'Felicitar'],
       ];
-      const RESPUESTAS = ['Mejor', 'Igual', 'Peor'];
+      const RESPUESTAS = [
+        ['mejor', 'Mejor', 'Mejor'],
+        ['igual', 'Igual', 'Igual'],
+        ['peor', 'Peor', 'Peor'],
+      ];
 
-      const cara = (id, extra = '') => `<svg class="cara" aria-hidden="true"${extra}><use href="#${id}" /></svg>`;
-      const opciones = (lista) =>
-        lista.map(([letra, texto]) => `<span><span class="letra">${letra}</span>${texto}</span>`).join('');
+      // Un dibujo. En la leyenda va con su palabra al lado (aria-hidden); en las casillas lleva su nombre.
+      const dib = (id, nombre = '', rodeado = false) =>
+        nombre
+          ? `<svg class="dib${rodeado ? ' rodeado' : ''}" role="img" aria-label="${nombre}${rodeado ? ', rodeado' : ''}"><use href="#d-${id}" /></svg>`
+          : `<svg class="dib${rodeado ? ' rodeado' : ''}" aria-hidden="true" focusable="false"><use href="#d-${id}" /></svg>`;
       const conHueco = (texto) =>
         texto.endsWith(':_') ? `${texto.slice(0, -1)}<span class="hueco-linea"></span>` : texto;
 
-      for (const caja of document.querySelectorAll('[data-claves]')) {
-        caja.innerHTML = `
-          <p><b>Cómo ha ido</b><span class="opciones-clave">${CARAS.map(([id, t]) => `<span>${cara(id)}${t}</span>`).join('')}<span><b>Cómo respondió:</b>&nbsp;mejor, igual o peor</span></span></p>
-          <p><b>Qué lo provocó</b><span class="opciones-clave">${opciones(CAUSAS)}</span></p>
-          <p><b>Qué ayuda</b><span class="opciones-clave">${opciones(AYUDAS)}</span></p>`;
+      // Leyenda: cuatro grupos, en el orden de las columnas de la tabla
+      const grupo = (titulo, clase, lista, filas) =>
+        `<div class="leyenda__grupo"><b class="${clase}">${titulo}</b><div class="leyenda__items" style="grid-template-rows: repeat(${filas}, auto)">${lista
+          .map(([id, corto]) => `<span class="leyenda__item">${dib(id)}${corto}</span>`)
+          .join('')}</div></div>`;
+      for (const caja of document.querySelectorAll('[data-leyenda]')) {
+        caja.innerHTML =
+          grupo('Cómo ha ido', 't-cara', CARAS, 3) +
+          grupo('Qué lo provocó', 't-causa', CAUSAS, 4) +
+          grupo('Qué ayuda', 't-ayuda', AYUDAS, 3) +
+          grupo('Cómo<br />respondió', 't-respuesta', RESPUESTAS, 3);
       }
 
       for (const cabecera of document.querySelectorAll('[data-cabecera]')) {
         cabecera.innerHTML = `<tr>
           <th scope="col">Momento</th>
-          <th scope="col" class="col-cara">Cómo ha ido (rodea)</th>
-          <th scope="col" class="col-hechos">Qué ha hecho: lo que se ve y se oye</th>
-          <th scope="col" class="col-causa">Qué lo provocó (rodea)</th>
-          <th scope="col" class="col-ayuda">Qué ayuda le has dado (rodea)</th>
-          <th scope="col" class="col-respuesta">Cómo respondió (rodea)</th>
+          <th scope="col" class="col-cara">Cómo ha ido</th>
+          <th scope="col" class="col-causa">Qué lo provocó</th>
+          <th scope="col" class="col-ayuda">Qué ayuda</th>
+          <th scope="col" class="col-respuesta">Cómo respondió</th>
         </tr>`;
       }
 
-      const letras = (lista) => `<span>${lista.map(([l]) => `<span>${l}</span>`).join('')}</span>`;
+      // Filas de momentos: en cada casilla, todos los dibujos de su columna para rodear
       for (const cuerpo of document.querySelectorAll('[data-momentos]')) {
+        const rodeados = (cuerpo.dataset.rodeados ?? '').split(' ');
+        const casilla = (lista, clase = '') =>
+          `<td${clase ? ` class="${clase}"` : ''}><span class="para-rodear">${lista
+            .map(([id, , nombre]) => dib(id, nombre, rodeados.includes(id)))
+            .join('')}</span></td>`;
         cuerpo.innerHTML = cuerpo.dataset.momentos
           .split('|')
           .map(
             (momento) => `<tr>
               <th scope="row">${conHueco(momento)}</th>
-              <td class="caras">${CARAS.map(([id]) => cara(id)).join('')}</td>
-              <td></td>
-              <td class="letras">${letras(CAUSAS)}</td>
-              <td class="letras">${letras(AYUDAS)}</td>
-              <td class="respuesta">${RESPUESTAS.map((r) => `<span>${r}</span>`).join('')}</td>
+              ${casilla(CARAS, 'caras')}${casilla(CAUSAS)}${casilla(AYUDAS)}${casilla(RESPUESTAS)}
             </tr>`,
           )
           .join('');
       }
 
+      // La semana: las tres caritas en cada casilla. La sesión de apoyo va aparte, al final.
       for (const cuerpo of document.querySelectorAll('[data-semana]')) {
+        const caritas = `<td><span class="para-rodear">${CARAS.map(([id, , nombre]) => dib(id, nombre)).join('')}</span></td>`;
         cuerpo.innerHTML = cuerpo.dataset.semana
           .split('|')
-          .map((momento) => `<tr><th scope="row">${conHueco(momento)}</th>${'<td></td>'.repeat(5)}</tr>`)
+          .map(
+            (momento) =>
+              `<tr${momento.startsWith('Sesión') ? ' class="aparte"' : ''}><th scope="row">${conHueco(momento)}</th>${caritas.repeat(5)}</tr>`,
+          )
           .join('');
       }
 
       document.querySelector('[data-funciona]').innerHTML =
-        AYUDAS.map(([letra, , corto]) => `<tr><th scope="row"><span class="letra">${letra}</span>${corto}</th><td></td><td></td></tr>`).join('') +
-        `<tr><th scope="row">Otra: <span class="hueco-linea" style="display: inline-block; width: 26mm; border-bottom: 0.3mm solid var(--borde)"></span></th><td></td><td></td></tr>`;
+        AYUDAS.map(([id, , , nombre]) => `<tr><th scope="row"><span>${dib(id)}${nombre}</span></th><td></td><td></td></tr>`).join('') +
+        `<tr><th scope="row">Otra: <span class="hueco-linea" style="display: inline-block; width: 28mm; border-bottom: 0.3mm solid var(--borde)"></span></th><td></td><td></td></tr>`;
+
+      // Portada: las dos hojas dibujadas, con los mismos dibujos
+      const semana = document.querySelector('[data-portada-semana]');
+      semana.outerHTML = semana.dataset.portadaSemana
+        .split('|')
+        .map((fila, i) =>
+          i === 0
+            ? `<div class="rejilla"><span style="background: none"></span><b>L</b><b>M</b><b>X</b><b>J</b><b>V</b></div>`
+            : `<div class="rejilla"><span style="width: ${[0, 100, 80, 90][i]}%"></span>${fila
+                .split(' ')
+                .map((id) => dib(id))
+                .join('')}</div>`,
+        )
+        .join('');
+      const dia = document.querySelector('[data-portada-dia]');
+      dia.outerHTML = dia.dataset.portadaDia
+        .split(';')
+        .map((fila) => {
+          const [ancho, cara, causas] = fila.split('|');
+          const marcadas = (lista, todos) =>
+            todos.map((id) => dib(id, '', lista.includes(`${id}-`))).join('');
+          return `<div class="fila"><span style="width: ${ancho}%"></span>${marcadas(cara.split(' '), ['bien', 'regular', 'costo'])}<i></i>${causas
+            .split(' ')
+            .map((id) => dib(id.replace('-', ''), '', id.endsWith('-')))
+            .join('')}</div>`;
+        })
+        .join('');
     </script>
   </body>
 </html>
