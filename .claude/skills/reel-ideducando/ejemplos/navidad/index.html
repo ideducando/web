@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IdEducando · Navidad</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="escena">
+  <div id="fondo"></div>
+  <div id="franja"></div>
+  <div id="subs"></div>
+  <div id="visual"></div>
+  <div id="firma"><img src="recursos/simbolo.svg" alt=""><span>@ideducando</span></div>
+</div>
+<script src="datos.js"></script>
+<script src="biblioteca.js"></script>
+<script>
+// Reel «Navidad» (José, 20/12/2026): la felicitación de IdEducando para la semana del 21/12. 9 frases y 8 escenas,
+// unos 43 s de voz (toma 1, con los silencios entre frases alargados en los propios silencios de la toma).
+// Todo son dibujos propios (el árbol, la nieve, la casa, la taza, el calendario y la campana), salvo las portadas de la
+// carta de deseos de la escena 3 (recursos/min-01.jpg y may-01.jpg, del PDF publicado): llevan pictogramas de ARASAAC
+// y el texto del post lleva su crédito. El árbol lleva en la punta el símbolo de la marca (recursos/simbolo.svg, sin
+// redibujar). No habla del montaje ni de precios.
+const M = C.marino;
+
+// ---------------------------------------------------------------------------------------------
+// Piezas de este reel
+// ---------------------------------------------------------------------------------------------
+// Una página del PDF como hoja de papel (ancho en px; el A4 mide 1 × 1,414). nombre: «may-01», «min-01»…
+function hoja(padre, nombre, ancho) {
+  const h = crea('div', 'abs', padre);
+  Object.assign(h.style, { width: `${ancho}px`, height: `${Math.round(ancho * 1.414)}px`, background: '#fff', borderRadius: '12px', boxShadow: 'var(--sombra)', overflow: 'hidden' });
+  const img = crea('img', '', h);
+  img.src = `recursos/${nombre}.jpg`; img.alt = '';
+  Object.assign(img.style, { width: '100%', height: '100%', display: 'block' });
+  return h;
+}
+function pastilla(padre, html, fondo, tam = 44, borde = '') {
+  const p = crea('div', 'pastilla', padre, html);
+  p.style.background = fondo; p.style.fontSize = `${tam}px`;
+  if (borde) p.style.border = `5px solid ${borde}`;
+  const svg = p.querySelector('svg');
+  if (svg) svg.style.cssText = `width:${Math.round(tam * 1.2)}px;height:${Math.round(tam * 1.2)}px`;
+  return p;
+}
+// Un texto grande centrado en los 1080 px de ancho (crece desde el centro).
+function rotulo(padre, texto, tam) {
+  const r = crea('div', 'titular', padre, texto);
+  Object.assign(r.style, { fontSize: `${tam}px`, width: '1080px', textAlign: 'center', letterSpacing: '-3px' });
+  return r;
+}
+const COLORES = ['#2f6fd6', '#1fa67a', '#f6c12e', '#e8553e', '#8c4fb8', '#f5961f'];
+function confeti(el) {
+  const piezas = [];
+  for (let i = 0; i < 34; i++) {
+    const c = crea('div', 'confeti', el); c.style.background = COLORES[i % COLORES.length];
+    piezas.push({ c, x0: 80 + ((i * 53) % 920), v: 220 + ((i * 37) % 200), g: (i * 29) % 360 });
+  }
+  return piezas;
+}
+function pintaConfeti(piezas, t, t0) {
+  piezas.forEach((c, i) => {
+    const dt = t - t0;
+    if (dt < 0) { c.c.style.visibility = 'hidden'; return; }
+    pon(c.c, { x: c.x0 + Math.sin(dt * 3 + i) * 30, y: -40 + c.v * dt + 260 * dt * dt, r: c.g + dt * 280, o: clamp(1.8 - dt) });
+  });
+}
+function regalo(caja, tapa, lazo) {
+  return `<svg viewBox="0 0 100 100"><rect x="14" y="40" width="72" height="48" rx="8" fill="${caja}" stroke="${M}" stroke-width="5"/><rect x="8" y="28" width="84" height="18" rx="6" fill="${tapa}" stroke="${M}" stroke-width="5"/><path d="M50 28v60" stroke="${M}" stroke-width="7"/><path d="M50 28c-8-14-26-14-22-2 2 5 14 4 22 2zM50 28c8-14 26-14 22-2-2 5-14 4-22 2z" fill="${lazo}" stroke="${M}" stroke-width="4"/></svg>`;
+}
+const copo = (color) => `<svg viewBox="0 0 100 100"><g stroke="${color}" stroke-width="7" stroke-linecap="round" fill="none">${[0, 60, 120].map((a) => `<g transform="rotate(${a} 50 50)"><line x1="50" y1="8" x2="50" y2="92"/><path d="M38 20l12 11 12-11M38 80l12-11 12 11"/></g>`).join('')}</g></svg>`;
+const ESTRELLA = `<svg viewBox="0 0 100 100"><path d="M50 4Q56 44 96 50 56 56 50 96 44 56 4 50 44 44 50 4z" fill="${C.amarillo}"/></svg>`;
+const corazonDe = (color) => `<svg viewBox="0 0 100 100"><path d="${corazonD}" fill="${color}" stroke="${M}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+
+// El árbol: tres pisos, bolas, tres tiras de luces, maceta y regalos. Las luces se encienden con pintaArbol().
+function arbolSVG() {
+  const PISOS = [['M40 448Q200 476 360 448L200 250Z', [200, 250], [40, 448]], ['M75 350Q200 374 325 350L200 160Z', [200, 160], [75, 350]], ['M110 255Q200 276 290 255L200 75Z', [200, 75], [110, 255]]];
+  const TIRAS = [[[70, 428], [200, 466], [318, 400]], [[102, 322], [205, 356], [288, 300]], [[140, 205], [205, 232], [250, 188]]];
+  const q = (g, u) => [0, 1].map((e) => (1 - u) ** 2 * g[0][e] + 2 * (1 - u) * u * g[1][e] + u * u * g[2][e]);
+  const LUZ = [C.amarillo, C.coral, C.azul, '#fff', C.naranja];
+  let luces = '', k = 0;
+  TIRAS.forEach((g) => [0.1, 0.3, 0.5, 0.7, 0.9].forEach((u) => {
+    const [x, y] = q(g, u);
+    luces += `<circle class="luz" cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" r="9" fill="${LUZ[k % 5]}" stroke="${M}" stroke-width="3"/>`;
+    k++;
+  }));
+  const BOLAS = [[176, 166, 11, C.coral], [232, 240, 12, C.azul], [165, 240, 11, C.morado], [132, 292, 12, C.amarillo], [258, 282, 12, C.naranja], [110, 395, 13, C.azul], [200, 408, 13, C.coral], [290, 386, 12, C.morado]];
+  return `<svg viewBox="0 0 400 560">
+    <rect x="184" y="450" width="32" height="34" fill="${KRAFT_O}" stroke="${M}" stroke-width="6"/>
+    ${PISOS.map(([d]) => `<path d="${d}" fill="${C.verde}" stroke="${M}" stroke-width="7" stroke-linejoin="round"/>`).join('')}
+    ${PISOS.map(([, [ax, ay], [lx, ly]]) => `<path d="M${ax} ${ay + 14}L${lx + 20} ${ly - 4}L${lx + 52} ${ly + 2}Z" fill="#fff" opacity=".16"/>`).join('')}
+    ${TIRAS.map((g) => `<path d="M${g[0]}Q${g[1]} ${g[2]}" fill="none" stroke="${M}" stroke-width="4" stroke-linecap="round"/>`).join('')}
+    ${BOLAS.map(([x, y, r, c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${M}" stroke-width="4"/><circle cx="${x - r * 0.35}" cy="${y - r * 0.35}" r="${r * 0.3}" fill="#fff" opacity=".85"/>`).join('')}
+    ${luces}
+    <rect x="140" y="466" width="120" height="24" rx="8" fill="${C.coral}" stroke="${M}" stroke-width="7"/>
+    <path d="M150 490H250L240 546H160Z" fill="${C.coral}" stroke="${M}" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="178" cy="514" r="6" fill="${C.amarillo}"/><circle cx="200" cy="522" r="6" fill="${C.amarillo}"/><circle cx="222" cy="514" r="6" fill="${C.amarillo}"/>
+  </svg>`;
+}
+// El árbol entero (520 × 760 px): el símbolo de la marca en la punta, con su brillo, y los regalos al pie.
+function arbolito(padre) {
+  const el = crea('div', 'abs', padre);
+  Object.assign(el.style, { width: '520px', height: '760px' });
+  const rayos = crea('div', 'abs', el);
+  Object.assign(rayos.style, { width: '340px', height: '340px', left: '90px', top: '-30px', borderRadius: '50%', background: 'repeating-conic-gradient(from 0deg, rgb(246 193 46 / .45) 0 10deg, transparent 10deg 30deg)' });
+  const halo = crea('div', 'abs', el);
+  Object.assign(halo.style, { width: '300px', height: '300px', left: '110px', top: '-10px', borderRadius: '50%', background: 'radial-gradient(circle, rgb(246 193 46 / .75) 0, rgb(246 193 46 / 0) 68%)' });
+  const svg = dibujo(el, arbolSVG(), 460, 644); svg.style.left = '30px'; svg.style.top = '116px';
+  const bombilla = crea('img', 'abs', el); bombilla.src = 'recursos/simbolo.svg'; bombilla.alt = '';
+  Object.assign(bombilla.style, { width: '150px', height: '150px', left: '185px', top: '65px' });
+  [[regalo(C.azul, C.amarillo, C.coral), 130, 14, 630], [regalo(C.morado, C.naranja, C.amarillo), 115, 388, 643], [regalo(C.coral, C.verde, C.amarillo), 90, 318, 671]].forEach(([s, w, x, y]) => {
+    const r = dibujo(el, s, w); r.style.left = `${x}px`; r.style.top = `${y}px`;
+  });
+  return { el, rayos, halo, bombilla, luces: [...svg.querySelectorAll('.luz')] };
+}
+// luz y brillo, de 0 a 1: las luces encendidas y el brillo de la bombilla. tSalto: el segundo en que la bombilla bota.
+function pintaArbol(a, t, luz, brillo, tSalto = null) {
+  a.luces.forEach((l, k) => { l.style.opacity = mezcla(0.3, 0.78 + 0.22 * Math.sin(t * 5 + k * 1.7), luz); });
+  const p = tSalto === null ? 0 : Math.sin(Math.PI * prog(t, tSalto - 0.05, 0.5));
+  a.bombilla.style.transform = `scale(${1 + 0.2 * p}) rotate(${p * 8}deg)`;
+  a.halo.style.opacity = brillo * (0.85 + 0.15 * Math.sin(t * 4));
+  a.halo.style.transform = `scale(${0.6 + 0.4 * brillo})`;
+  a.rayos.style.opacity = brillo;
+  a.rayos.style.transform = `rotate(${t * 18}deg) scale(${0.5 + 0.5 * brillo})`;
+}
+// Bolas que cuelgan arriba, a los lados, y se balancean. El balanceo da vueltas enteras en D: el final casa con el principio.
+function bolaColgada(padre, color, largo) {
+  const alto = largo + 100;
+  const el = dibujo(padre, `<svg viewBox="0 0 90 ${alto}"><line x1="45" y1="0" x2="45" y2="${largo}" stroke="${M}" stroke-width="4"/><circle cx="45" cy="${largo + 52}" r="40" fill="${color}" stroke="${M}" stroke-width="5"/><path d="M8 ${largo + 46}q37 16 74 0" fill="none" stroke="#fff" stroke-width="7" opacity=".9"/><path d="M9 ${largo + 64}q36 14 72 0" fill="none" stroke="${C.amarillo}" stroke-width="7"/><circle cx="30" cy="${largo + 34}" r="9" fill="#fff" opacity=".8"/><rect x="33" y="${largo - 4}" width="24" height="16" rx="4" fill="${C.amarillo}" stroke="${M}" stroke-width="4"/></svg>`, 90, alto);
+  el.style.transformOrigin = '50% 0';
+  return el;
+}
+const COLGADAS = [{ x: 70, y: -10, color: C.coral, largo: 120, f: 0 }, { x: 925, y: -10, color: C.azul, largo: 80, f: 2 }];
+function colgadas(padre) { return COLGADAS.map((c) => ({ ...c, el: bolaColgada(padre, c.color, c.largo) })); }
+function pintaColgadas(bolas, t) { bolas.forEach((b) => pon(b.el, { x: b.x, y: b.y, r: 5 * Math.sin((2 * Math.PI * 5 * t) / D + b.f) })); }
+// La nieve: cada copo cae un número entero de veces en D, así el último fotograma casa con el primero.
+const NIEVE = Array.from({ length: 20 }, (_, i) => ({ x0: 50 + ((i * 211) % 940), y0: (i * 149) % 980, k: 3 + (i % 3), m: 6 + (i % 4), A: 14 + (i % 3) * 8, tam: 26 + ((i * 13) % 26), f: i * 1.3, g: i % 2 ? 1 : -1 }));
+function nieve(padre, color = '#9dbbea', copos = NIEVE) { return copos.map((n) => ({ n, d: dibujo(padre, copo(color), n.tam) })); }
+function pintaNieve(copos, t, o = 1, alto = 900) {
+  copos.forEach(({ d, n }) => {
+    const y = ((n.y0 + (n.k * (alto + 80) * t) / D) % (alto + 80)) - 50;
+    const x = n.x0 + n.A * Math.sin((2 * Math.PI * n.m * t) / D + n.f);
+    const borde = clamp((y + 50) / 70) * clamp((alto - 20 - y) / 70);
+    pon(d, { x, y, r: (720 * n.g * t) / D, o: o * borde });
+  });
+}
+// La casa nevada con luces, de noche (400 × 360).
+function casaNavidad() {
+  const luces = Array.from({ length: 11 }, (_, k) => `<circle cx="${50 + k * 30}" cy="${193 + (k % 2) * 5}" r="7" fill="${[C.amarillo, C.coral, C.azul, C.verde, C.morado][k % 5]}" stroke="${M}" stroke-width="3"/>`).join('');
+  return `<svg viewBox="0 0 400 360">
+    <rect x="262" y="52" width="44" height="90" fill="${C.coral}" stroke="${M}" stroke-width="7"/>
+    <rect x="254" y="38" width="60" height="22" rx="10" fill="#fff" stroke="${M}" stroke-width="6"/>
+    <rect x="62" y="168" width="276" height="182" rx="10" fill="#fde8cf" stroke="${M}" stroke-width="7"/>
+    <path d="M30 180L200 46L370 180Z" fill="${C.coral}" stroke="${M}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M118 111L200 47L282 111Q266 124 250 112Q234 126 218 112Q202 126 186 112Q170 126 154 112Q138 124 118 111Z" fill="#fff" stroke="${M}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M38 186H362" stroke="${M}" stroke-width="3"/>${luces}
+    <rect x="90" y="222" width="72" height="64" rx="8" fill="${C.amarillo}" stroke="${M}" stroke-width="6"/><path d="M126 222v64M90 254h72" stroke="${M}" stroke-width="5"/>
+    <rect x="238" y="222" width="72" height="64" rx="8" fill="${C.amarillo}" stroke="${M}" stroke-width="6"/><path d="M274 222v64M238 254h72" stroke="${M}" stroke-width="5"/>
+    <path d="M172 350V284a28 28 0 0 1 56 0V350Z" fill="${C.azul}" stroke="${M}" stroke-width="6"/>
+    <circle cx="200" cy="294" r="15" fill="none" stroke="${M}" stroke-width="13"/><circle cx="200" cy="294" r="15" fill="none" stroke="${C.verde}" stroke-width="8"/>
+    <path d="M200 309l-9 7v-12zM200 309l9 7v-12z" fill="${C.coral}" stroke="${M}" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="219" cy="326" r="4" fill="${C.amarillo}"/>
+  </svg>`;
+}
+const LUNA = `<svg viewBox="0 0 100 100"><path d="M64 14a36 36 0 1 0 22 54A30 30 0 0 1 64 14z" fill="${C.amarillo}" stroke="#fff" stroke-width="3"/></svg>`;
+const TAZA = `<svg viewBox="0 0 140 140">
+  <path d="M100 64h10a17 17 0 0 1 0 34h-10" fill="none" stroke="${M}" stroke-width="9" stroke-linecap="round"/>
+  <path d="M24 50h78v46a28 28 0 0 1-28 28h-22a28 28 0 0 1-28-28z" fill="${C.coral}" stroke="${M}" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="63" cy="51" rx="38" ry="8" fill="${M}"/>
+  <rect x="42" y="38" width="18" height="15" rx="5" fill="#fff" stroke="${M}" stroke-width="3"/><rect x="64" y="41" width="17" height="13" rx="5" fill="#fff" stroke="${M}" stroke-width="3"/>
+  <path d="M63 110c-10-7-15-11-15-17a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 6-5 10-15 17z" fill="#fff"/>
+</svg>`;
+const VAPOR = `<svg viewBox="0 0 40 100"><path d="M20 96c-14-14 14-24 0-40s14-26 0-50" fill="none" stroke="#b8c3d9" stroke-width="7" stroke-linecap="round"/></svg>`;
+const CALENDARIO = `<svg viewBox="0 0 300 320">
+  <rect x="10" y="30" width="280" height="280" rx="28" fill="#fff" stroke="${M}" stroke-width="7"/>
+  <path d="M10 100V58a28 28 0 0 1 28-28h224a28 28 0 0 1 28 28v42z" fill="${C.azul}" stroke="${M}" stroke-width="7" stroke-linejoin="round"/>
+  <text x="150" y="82" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="44" fill="#fff">Enero</text>
+  ${[80, 220].map((x) => `<rect x="${x - 10}" y="12" width="20" height="40" rx="10" fill="${M}"/>`).join('')}
+  ${Array.from({ length: 28 }, (_, k) => `<rect x="${32 + (k % 7) * 35}" y="${118 + Math.floor(k / 7) * 46}" width="28" height="34" rx="7" fill="${k === 8 ? C.amarillo : '#e4edfb'}"/>`).join('')}
+</svg>`;
+// La campana de notificaciones y sus ondas (del reel «Carta de deseos en mayúsculas»).
+const CAMPANA = `<svg viewBox="0 0 200 200">
+  <circle cx="100" cy="18" r="10" fill="${C.naranja}" stroke="${M}" stroke-width="6"/>
+  <path d="M100 28C70 28 54 50 54 84v38c0 14-14 22-24 34h140c-10-12-24-20-24-34V84c0-34-16-56-46-56z" fill="${C.amarillo}" stroke="${M}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M75 57c-6 10-8 22-8 36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+  <rect x="22" y="152" width="156" height="20" rx="10" fill="${C.naranja}" stroke="${M}" stroke-width="6"/>
+  <circle cx="100" cy="183" r="12" fill="${C.naranja}" stroke="${M}" stroke-width="6"/>
+</svg>`;
+const ONDAS = `<svg viewBox="0 0 100 200"><path d="M18 62q20 38 0 76" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/><path d="M48 34q36 66 0 132" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/></svg>`;
+
+// ---------------------------------------------------------------------------------------------
+// Escenas
+// ---------------------------------------------------------------------------------------------
+// El árbol en el primer fotograma (520 × 760 px, sin escalar): el cierre vuelve aquí y el reel se ve en bucle.
+const POS_ARBOL = { x: 280, y: 80 };
+
+// 1. ¡Feliz Navidad de parte de IdEducando!: el árbol con la nieve; en «Navidad» se encienden las luces y en
+// «IdEducando» brilla la bombilla de la punta.
+escena(0, F(0).f + 0.3, (el) => {
+  const bolas = colgadas(el);
+  const copos = nieve(el);
+  const arbol = arbolito(el);
+  const brillos = [dibujo(el, MAS.destello, 90), dibujo(el, MAS.destello, 64), dibujo(el, MAS.destello, 76)];
+  const tNav = T(0, 'navidad'), tId = T(0, 'ideducando');
+  return (t) => {
+    pintaColgadas(bolas, t);
+    pintaNieve(copos, t);
+    pon(arbol.el, POS_ARBOL);
+    pintaArbol(arbol, t, salida(prog(t, tNav - 0.1, 0.5)), salida(prog(t, tId - 0.05, 0.4)), tId);
+    brillos.forEach((b, k) => pon(b, { x: [180, 840, 215][k], y: [300, 380, 600][k], ...sale(t, tNav + k * 0.15), r: t * (k % 2 ? -40 : 40) }));
+  };
+});
+
+// 2. Este año hemos empezado a compartir material de apoyo para el cole y para casa
+escena(F(1).i - 0.25, F(1).f + 0.3, (el) => {
+  const anio = rotulo(el, '2026', 170);
+  const d1 = dibujo(el, MAS.destello, 80), d2 = dibujo(el, MAS.destello, 56);
+  const hojaA = dibujo(el, MAS.hoja, 170), hojaB = dibujo(el, MAS.picto, 170);
+  const tab = tablero(el);
+  const cole = dibujo(el, MAS.cole, 210), casa = dibujo(el, ICONOS.casa, 210);
+  const cCole = chip(el, 'El cole', 'azul'), cCasa = chip(el, 'Casa', 'verde');
+  [cCole, cCasa].forEach((c) => (c.style.fontSize = '40px'));
+  const tAno = T(1, 'ano'), tMat = T(1, 'material'), tCol = T(1, 'cole'), tCas = T(1, 'casa');
+  return (t, a) => {
+    pon(anio, { x: 0, y: 0, ...sale(t, a + 0.1, 0.5) });
+    pon(d1, { x: 300, y: 10, ...sale(t, tAno), r: t * 40 });
+    pon(d2, { x: 730, y: 100, ...sale(t, tAno + 0.15), r: -t * 50 });
+    const ab = salida(prog(t, tMat + 0.1, 0.5));
+    pon(hojaA, { x: mezcla(455, 335, ab), y: mezcla(330, 250, ab), o: ab > 0 ? 1 : 0, r: -14 * ab });
+    pon(hojaB, { x: mezcla(455, 575, ab), y: mezcla(330, 240, ab), o: ab > 0 ? 1 : 0, r: 12 * ab });
+    const tb = sale(t, tMat - 0.15, 0.5);
+    pon(tab.el, { x: 260, y: 172, s: 0.62 * tb.s, o: tb.o, r: -1 });
+    pon(cole, { x: 50, y: 300 + flota(t, 0) * 0.5, ...sale(t, tCol - 0.15), r: -4 });
+    pon(cCole, { x: 75, y: 535, ...sale(t, tCol - 0.05), r: -2 });
+    pon(casa, { x: 820, y: 300 + flota(t, 2) * 0.5, ...sale(t, tCas - 0.15), r: 4 });
+    pon(cCasa, { x: 865, y: 535, ...sale(t, tCas - 0.05), r: 2 });
+  };
+});
+
+// 3. La carta de deseos ha llegado a muchas clases y casas, en minúsculas y en mayúsculas: las dos portadas y, arriba,
+// coles y casas que van apareciendo
+escena(F(2).i - 0.25, F(2).f + 0.3, (el) => {
+  const minC = hoja(el, 'min-01', 330), mayC = hoja(el, 'may-01', 330);
+  const sitios = [MAS.cole, ICONOS.casa, MAS.cole, ICONOS.casa, MAS.cole, ICONOS.casa].map((s) => dibujo(el, s, 120));
+  const cMin = chip(el, 'minúsculas', 'azul'), cMay = chip(el, 'MAYÚSCULAS', 'morado');
+  [cMin, cMay].forEach((c) => (c.style.fontSize = '40px'));
+  const tCar = T(2, 'carta'), tCla = T(2, 'clases'), tCas = T(2, 'casas'), tMin = T(2, 'minusculas'), tMay = T(2, 'mayusculas');
+  const bote = (t, t0) => 1 + 0.06 * Math.sin(Math.PI * prog(t, t0, 0.4));
+  return (t, a) => {
+    const m = sale(t, a + 0.1, 0.45), y = sale(t, tCar, 0.45);
+    pon(minC, { x: 125, y: 205, s: m.s * bote(t, tMin), o: m.o, r: -4 });
+    pon(mayC, { x: 625, y: 205, s: y.s * bote(t, tMay), o: y.o, r: 4 });
+    sitios.forEach((ic, k) => pon(ic, { x: 55 + k * 165, y: 30 + flota(t, k) * 0.5, ...sale(t, mezcla(tCla - 0.1, tCas + 0.2, k / 5)), r: k % 2 ? 4 : -4 }));
+    pon(cMin, { x: 185, y: 705, ...sale(t, tMin - 0.1), r: -2 });
+    pon(cMay, { x: 670, y: 705, ...sale(t, tMay - 0.1), r: 2 });
+  };
+});
+
+// 4. Gracias a cada familia y a cada docente que lo ha usado con sus peques: un corazón que late y, en «peques»,
+// corazones pequeños que suben
+escena(F(3).i - 0.25, F(3).f + 0.3, (el) => {
+  const gracias = rotulo(el, '¡Gracias!', 150);
+  const cor = dibujo(el, MAS.corazon, 300);
+  const fam = bloque(el, '<span>Familias</span>', 'verde', ICONOS.casa);
+  const doc = bloque(el, '<span>Docentes</span>', 'azul', MAS.cole);
+  const mini = Array.from({ length: 9 }, (_, k) => dibujo(el, corazonDe([C.coral, C.morado, C.amarillo, C.azul, C.naranja][k % 5]), 54 + (k % 3) * 12));
+  const tGra = T(3, 'gracias'), tFam = T(3, 'familia'), tDoc = T(3, 'docente'), tPeq = T(3, 'peques');
+  return (t, a) => {
+    pon(gracias, { x: 0, y: 5, ...sale(t, tGra - 0.12, 0.5) });
+    const late = t > tGra ? 1 + 0.07 * Math.sin((t - tGra) * 8) : 1;
+    const c = sale(t, a + 0.1, 0.5);
+    pon(cor, { x: 390, y: 215, s: c.s * late, o: c.o });
+    pon(fam, { x: 70, y: 600, ...sale(t, tFam - 0.1), r: -2 });
+    pon(doc, { x: 640, y: 600, ...sale(t, tDoc - 0.1), r: 2 });
+    mini.forEach((h, k) => {
+      const dt = t - tPeq - k * 0.08;
+      if (dt < 0) { pon(h, { o: 0 }); return; }
+      pon(h, { x: 300 + ((k * 61) % 450) + Math.sin(dt * 3 + k) * 26, y: 520 - dt * 260, s: 0.85 + 0.15 * Math.sin(dt * 5 + k), o: clamp(1.6 - dt) * clamp(dt * 5), r: (k % 2 ? 1 : -1) * 12 });
+    });
+  };
+});
+
+// 5. Ahora toca descansar y disfrutar de las fiestas en familia: una postal de noche con la casa nevada, una taza
+// caliente en «descansar» y un corazón en «en familia»
+escena(F(4).i - 0.25, F(4).f + 0.3, (el) => {
+  const postal = crea('div', 'abs', el);
+  Object.assign(postal.style, { width: '900px', height: '640px', borderRadius: '50px', background: 'var(--marino)', boxShadow: 'var(--sombra)', overflow: 'hidden' });
+  const estrellas = [[90, 80, 40], [250, 40, 30], [420, 110, 24], [560, 50, 34], [120, 260, 26], [800, 300, 30], [700, 190, 22]].map(([x, y, w]) => ({ x, y, el: dibujo(postal, ESTRELLA, w) }));
+  const luna = dibujo(postal, LUNA, 150);
+  const copos = nieve(postal, '#ffffff', NIEVE.slice(0, 14));
+  const suelo = crea('div', 'abs', postal);
+  Object.assign(suelo.style, { left: '-120px', top: '548px', width: '1140px', height: '320px', borderRadius: '50%', background: '#fff' });
+  const humo = [0, 1, 2].map(() => { const h = crea('div', 'abs', postal); Object.assign(h.style, { width: '44px', height: '44px', borderRadius: '50%', background: 'rgb(255 255 255 / .75)' }); return h; });
+  const casa = dibujo(postal, casaNavidad(), 440, 396);
+  const taza = dibujo(el, TAZA, 210);
+  const vapor = [0, 1, 2].map(() => dibujo(el, VAPOR, 30, 75));
+  const cor = dibujo(el, MAS.corazon, 120);
+  const fam = pastilla(el, `${MAS.corazon}<span>En familia</span>`, 'var(--coral-t)', 54, 'var(--coral)');
+  const tDes = T(4, 'descansar'), tFam = T(4, 'familia');
+  return (t, a) => {
+    pon(postal, { x: 90, y: 30, ...sale(t, a + 0.05, 0.5) });
+    estrellas.forEach((e, k) => pon(e.el, { x: e.x, y: e.y, s: 0.75 + 0.25 * Math.sin(t * 3 + k * 1.4), r: t * 20 }));
+    pon(luna, { x: 700, y: 40, r: -8 + Math.sin(t) * 3 });
+    pintaNieve(copos, t, 1, 640);
+    pon(casa, { x: 230, y: 190 });
+    humo.forEach((h, k) => {
+      const f = ((t * 0.6 + k / 3) % 1);
+      pon(h, { x: 515 + Math.sin(f * 6 + k) * 12, y: 215 - f * 170, s: 0.5 + f, o: 0.9 * (1 - f) });
+    });
+    pon(taza, { x: 45, y: 585, ...sale(t, tDes - 0.15), r: -6 });
+    vapor.forEach((v, k) => {
+      const f = ((t * 0.7 + k / 3) % 1);
+      pon(v, { x: 95 + k * 34, y: 560 - f * 90, o: t > tDes ? Math.sin(Math.PI * f) * 0.9 : 0 });
+    });
+    const late = t > tFam ? 1 + 0.08 * Math.sin((t - tFam) * 9) : 1;
+    const c = sale(t, tFam - 0.1, 0.45);
+    pon(cor, { x: 480, y: 120, s: c.s * late, o: c.o });
+    pon(fam, { x: 330, y: 700, ...sale(t, tFam - 0.2), r: -1.5 });
+  };
+});
+
+// 6. En enero volvemos con material nuevo para el segundo trimestre: el calendario de enero, hojas nuevas y la mochila
+escena(F(5).i - 0.25, F(5).f + 0.3, (el) => {
+  const cal = dibujo(el, CALENDARIO, 380, 405);
+  const hojas = [dibujo(el, MAS.hoja, 190), dibujo(el, MAS.picto, 190), dibujo(el, MAS.hoja, 170)];
+  const nuevo = chip(el, '¡Nuevo!', 'coral'); nuevo.style.fontSize = '44px';
+  const d1 = dibujo(el, MAS.destello, 80), d2 = dibujo(el, MAS.destello, 60);
+  const tri = pastilla(el, `${ICONOS.mochila}<span>2.º trimestre</span>`, 'var(--amarillo)', 56);
+  const tEne = T(5, 'enero'), tMat = T(5, 'material'), tNue = T(5, 'nuevo'), tSeg = T(5, 'segundo');
+  return (t, a) => {
+    const c = sale(t, tEne - 0.2, 0.5);
+    pon(cal, { x: 95, y: 150, s: c.s, o: c.o, r: -4 + Math.sin(t * 1.5) * 1.5 });
+    hojas.forEach((h, k) => pon(h, { x: [590, 790, 690][k], y: [200, 170, 390][k] + flota(t, k) * 0.6, ...sale(t, tMat - 0.1 + k * 0.12), r: [-10, 8, -3][k] }));
+    pon(nuevo, { x: 800, y: 75, ...sale(t, tNue - 0.1), r: 6 });
+    pon(d1, { x: 560, y: 120, ...sale(t, tNue), r: t * 40 });
+    pon(d2, { x: 975, y: 420, ...sale(t, tNue + 0.15), r: -t * 50 });
+    pon(tri, { x: 255, y: 655, ...sale(t, tSeg - 0.15), r: -1.5 });
+  };
+});
+
+// 7. El lema
+escena(F(6).i - 0.25, F(6).f + 0.45, (el) => {
+  const rayos = crea('div', 'abs', el);
+  Object.assign(rayos.style, { width: '640px', height: '640px', left: '220px', top: '0px', borderRadius: '50%', background: 'repeating-conic-gradient(from 0deg, rgb(246 193 46 / .35) 0 10deg, transparent 10deg 30deg)' });
+  const bombilla = crea('img', 'abs', el); bombilla.src = 'recursos/simbolo.svg'; bombilla.style.cssText = 'width:330px;height:330px;left:375px;top:150px';
+  const lema = crea('div', 'lema', el, '<span>Cada peque,</span><br><span>una idea.</span>');
+  const [l1, l2] = lema.querySelectorAll('span');
+  const t1 = T(6, 'cada'), t2 = T(6, 'una');
+  return (t, a) => {
+    pon(rayos, { r: t * 18, s: aparece(t, a, 0.6) });
+    pon(bombilla, { s: aparece(t, a + 0.05, 0.5), r: Math.sin(t * 3) * 3 });
+    pon(lema, { x: 0, y: 520 });
+    l1.style.opacity = salida(prog(t, t1 - 0.05, 0.3)); l2.style.opacity = salida(prog(t, t2 - 0.05, 0.3));
+  };
+});
+
+// 8. ¡Felices fiestas! No te olvides de seguirnos y darle a la campanita. El árbol vuelve, a la izquierda, con las
+// luces encendidas; a la derecha, ideducando.es, la campana (el dedo la toca en «darle» y suena en «campanita») y
+// «Síguenos». En los últimos 0,6 s todo se va menos el árbol, las bolas y la nieve: el árbol vuelve a su sitio del
+// primer fotograma, se apagan sus luces y el reel se ve en bucle.
+const CIERRE_ARBOL = { x: -60, y: 140, s: 0.62 }; // centro del árbol en (200, 520)
+escena(F(7).i - 0.25, D + 1, (el) => {
+  // lo que vuelve al primer fotograma va en una capa que deshace el 3,5 % que crece la escena
+  const capa = crea('div', 'abs', el);
+  Object.assign(capa.style, { left: '0px', top: '0px', width: '1080px', height: '900px', transformOrigin: '540px 450px' });
+  const bolas = colgadas(capa);
+  const copos = nieve(capa);
+  const arbol = arbolito(capa);
+  const conf = confeti(el); // detrás de los rótulos: no tapa «¡Felices fiestas!»
+  const felices = pastilla(el, '<span>¡Felices fiestas!</span>', 'var(--amarillo)', 70);
+  const web = crea('div', 'pastilla', el, `${SVG.descarga}<span>ideducando.es</span>`);
+  Object.assign(web.style, { background: 'var(--azul)', color: '#fff', font: "900 60px/1 'Outfit', sans-serif", padding: '24px 42px' });
+  web.querySelector('svg').style.cssText = 'width:62px;height:62px';
+  const ondaI = dibujo(el, ONDAS, 93, 185), ondaD = dibujo(el, ONDAS, 93, 185);
+  const campana = dibujo(el, CAMPANA, 250);
+  campana.style.transformOrigin = '50% 9%'; // cuelga del aro: crece y se balancea desde ahí
+  const aviso = crea('div', 'abs', campana, '1');
+  Object.assign(aviso.style, { left: '0', top: '0', width: '92px', height: '92px', boxSizing: 'border-box', borderRadius: '50%', background: 'var(--coral)', color: '#fff', border: '6px solid #fff', font: "900 56px/80px 'Outfit', sans-serif", textAlign: 'center', boxShadow: 'var(--sombra)' });
+  const sigue = crea('div', 'pastilla', el, `<img src="recursos/simbolo.svg" style="width:58px;height:58px" alt=""><span>Síguenos: @ideducando</span>`);
+  Object.assign(sigue.style, { background: 'var(--morado-t)', border: '5px solid var(--morado)', fontSize: '40px' });
+  const onda = crea('div', 'onda', el), dedo = crea('div', 'dedo', el);
+  const CX = 600, CY = 330; // la campana
+  onda.style.left = dedo.style.left = `${CX + 160}px`; onda.style.top = dedo.style.top = `${CY + 146}px`;
+  const tFel = T(7, 'felices'), tFie = T(7, 'fiestas'), tOlv = T(8, 'olvides'), tSeg = T(8, 'seguirnos'), tDal = T(8, 'darle'), tCam = T(8, 'campanita');
+  return (t, a, b) => {
+    const bucle = suave(prog(t, D - 0.6, 0.5));
+    const fuera = 1 - bucle;
+    const z = mezcla(1, 1.035, prog(t, a, Math.max(1, b - a)));
+    capa.style.transform = `scale(${mezcla(1, 1 / z, bucle)})`;
+    pintaColgadas(bolas, t);
+    pintaNieve(copos, t);
+    const en = aparece(t, a + 0.05, 0.5);
+    pon(arbol.el, {
+      x: mezcla(CIERRE_ARBOL.x, POS_ARBOL.x, bucle),
+      y: mezcla(CIERRE_ARBOL.y, POS_ARBOL.y, bucle),
+      s: mezcla(CIERRE_ARBOL.s * en, 1, bucle),
+      o: en > 0 ? 1 : 0,
+    });
+    pintaArbol(arbol, t, fuera, fuera);
+    const fe = sale(t, tFel - 0.1, 0.45);
+    pon(felices, { x: 215, y: 25, s: fe.s, o: fe.o * fuera, r: -2 });
+    pintaConfeti(conf, t, tFie);
+    const we = sale(t, tFie + 0.35, 0.45);
+    pon(web, { x: 395, y: 175, s: we.s * (t > tCam ? 1 + 0.03 * Math.sin((t - tCam) * 6) : 1), o: we.o * fuera, r: 1 });
+    // la campana: entra colgada, se encoge un poco con el toque y suena (balanceo que se apaga)
+    const dt = t - tCam;
+    const toque = Math.sin(Math.PI * prog(t, tDal, 0.25));
+    const balanceo = dt > 0 ? 16 * Math.exp(-1.5 * dt) * Math.sin(dt * 13) : 0;
+    const ca = sale(t, tOlv - 0.1, 0.5);
+    pon(campana, { x: CX, y: CY, s: ca.s * (1 - 0.05 * toque), o: ca.o * fuera, r: 2 * Math.sin(t * 2) + balanceo });
+    const av = sale(t, tCam + 0.08, 0.4);
+    pon(aviso, { x: 140, y: 2, s: av.s, o: av.o * fuera });
+    const ciclo = dt > 0 ? (dt / 0.5) % 1 : 0;
+    const oo = dt > 0 && dt < 1.5 ? salida(1 - ciclo) * fuera : 0;
+    const so = 0.8 + 0.35 * ciclo;
+    pon(ondaD, { x: CX + 266, y: CY + 28, s: so, o: oo });
+    pon(ondaI, { x: CX - 108, y: CY + 28, sx: -so, sy: so, o: oo });
+    // el dedo toca la campana en «darle»
+    const pT = prog(t, tDal, 0.5);
+    pon(onda, { s: mezcla(0.6, 3.2, salida(pT)), o: pT > 0 && pT < 1 ? 1 - pT : 0 });
+    pon(dedo, { s: mezcla(1.25, 0.9, salida(prog(t, tDal - 0.2, 0.2))), o: t > tDal - 0.2 && t < tDal + 0.5 ? 1 : 0 });
+    const sg = sale(t, tSeg - 0.05, 0.42);
+    pon(sigue, { x: 380, y: 705, s: sg.s, o: sg.o * fuera, r: -1.2 });
+  };
+});
+
+arranca();
+</script>
+</body>
+</html>
