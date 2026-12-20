@@ -1,6 +1,6 @@
 ---
 titulo: "Diario de momentos: registro de conducta y momentos clave en clase"
-resumen: "Para apuntar cómo va cada momento del día o de una sesión de apoyo, con caritas y letras para rodear. Con un resumen de la semana, una guía con un ejemplo y protección de datos."
+resumen: "Para apuntar cómo va cada momento del día o de una sesión de apoyo, con caritas y dibujos para rodear y casi sin escribir. Con un resumen de la semana, una guía con un ejemplo y protección de datos."
 seccion: aula
 tipo: registro
 etapas: [infantil, primaria]
@@ -10,7 +10,7 @@ formato: "PDF imprimible (A4)"
 paginas: 5
 archivo: /descargas/registro-observacion-neae.pdf
 portada: /portadas/registro-observacion-neae.webp
-portada_alt: "Portada del diario de momentos: una hoja con los momentos del día y una carita rodeada en cada uno, y otra con la semana de un vistazo, con caritas de lunes a viernes"
+portada_alt: "Portada del diario de momentos: una hoja con los momentos del día, con una carita rodeada en cada uno y algún dibujo rodeado, y otra con la semana de un vistazo, con caritas de lunes a viernes"
 tiempo: "Unos segundos por momento y 10 minutos para el resumen de la semana"
 necesitas: ["Una carpeta que se quede en el centro, en un armario o un cajón con llave"]
 fuentes:
@@ -28,26 +28,27 @@ borrador: false
 
 ## Para qué sirve
 
-En clase pasan muchas cosas y al final del día cuesta recordar cuándo fue bien y cuándo costó. Este diario lo recoge momento a momento: la entrada, la asamblea, el trabajo, el recreo, el comedor y la salida. También sirve para las partes de una sesión de Pedagogía Terapéutica (PT) o de Audición y Lenguaje (AL).
+En clase pasan muchas cosas y al final del día cuesta recordar cuándo fue bien y cuándo costó. Este diario lo recoge momento a momento, en el orden del día: la entrada, la asamblea, el trabajo, el recreo, la vuelta a la calma, otra vez el trabajo y la salida. Debajo va el comedor, para quien se queda. También sirve para las partes de una sesión de Pedagogía Terapéutica (PT) o de Audición y Lenguaje (AL).
 
-En cada momento rodeas una carita. Si ha pasado algo, apuntas qué hizo, qué lo provocó, qué ayuda le diste y cómo respondió. Con dos o tres semanas de hojas se ve qué momentos cuestan y qué ayudas funcionan, y a las reuniones con orientación y con la familia llegas con datos.
+En cada momento rodeas una carita. Si ha costado, rodeas también unos dibujos: qué lo provocó, qué ayuda le diste y cómo respondió. Casi no hay que escribir. Con dos o tres semanas de hojas se ve qué momentos cuestan y qué ayudas funcionan, y a las reuniones con orientación y con la familia llegas con datos.
 
 No diagnostica. El diagnóstico y la evaluación psicopedagógica son cosa de los servicios de orientación.
 
 ## Qué incluye
 
-1. **Hoja del día**: ocho momentos de la jornada, de la entrada a la salida. En cada uno rodeas cómo ha ido y, con letras, qué lo provocó, qué ayuda le diste y cómo respondió. Al final, lo mejor del día y qué probáis mañana.
-2. **Hoja de la sesión de apoyo**, para PT o AL: los momentos de una sesión, de la llegada a la vuelta a clase, con las mismas columnas. Abajo, un conteo rápido de las veces que pide ayuda, pide una pausa o deja la tarea.
-3. **La semana de un vistazo**: dibujas las caritas de cada día en una tabla y cuentas qué ayudas han funcionado.
+1. **Hoja del día**: los momentos de la jornada, de la entrada a la salida, con la vuelta a la calma después del recreo (sobre todo en Infantil) y el comedor abajo, para quien se queda. En cada uno rodeas una carita y, con dibujos, qué lo provocó, qué ayuda le diste y cómo respondió. Arriba, una leyenda dice qué es cada dibujo. Abajo hay sitio para contar algo si hace falta, para lo mejor del día y para lo que probáis mañana.
+2. **Hoja de la sesión de apoyo**, para PT o AL: los momentos de una sesión, de la llegada a la vuelta a clase, con los mismos dibujos para rodear. Abajo, un conteo rápido de las veces que pide ayuda, pide una pausa o deja la tarea.
+3. **La semana de un vistazo**: rodeas la carita de cada momento y cada día, y cuentas qué ayudas han funcionado.
 4. **Guía de una página**, con un ejemplo relleno y cómo proteger los datos del alumnado.
 
 ## Cómo usarlo
 
 1. Ten la hoja a mano, en tu mesa o en la carpeta del aula de apoyo.
-2. Al acabar cada momento, rodea una carita. Si ha pasado algo, escribe lo que se ha visto y oído y rodea las letras: «se levantó tres veces durante la ficha», mejor que «estaba nervioso».
+2. Al acabar cada momento, rodea una carita. Si ha costado, rodea también los dibujos de qué lo provocó, qué ayuda le diste y cómo respondió. Si un momento no lo tenéis, como la vuelta a la calma o el comedor, deja su fila en blanco.
 3. En los momentos que van bien, rodea también las ayudas que había. Así sabes qué repetir.
-4. El viernes, pasa las caritas a «La semana de un vistazo» y cuenta qué ayudas han funcionado.
-5. Lleva el resumen a las reuniones con el tutor o la tutora, con orientación y con la familia.
+4. Si hace falta contar algo, escríbelo abajo, en «Si ha pasado algo»: lo que se ha visto y oído. «Se levantó tres veces durante la ficha», mejor que «estaba nervioso».
+5. El viernes, rodea en «La semana de un vistazo» la carita de cada día y cuenta qué ayudas han funcionado. Las filas te dicen qué momento cuesta casi siempre y las columnas, qué día fue distinto.
+6. Lleva el resumen a las reuniones con el tutor o la tutora, con orientación y con la familia.
 
 ## Qué dice la evidencia
 
@@ -60,5 +61,5 @@ Valorar cada momento con una escala corta, justo al acabar, es la idea de la val
 El Diseño Universal para el Aprendizaje (DUA) propone pensar desde el principio en todo el alumnado. Algunas ideas:
 
 - **Que participe**: en Primaria, al acabar el día, pregúntale cómo le ha ido un momento y comparad vuestras caritas.
-- **Más o menos detalle**: si no tienes tiempo, rodea solo las caritas. Deja las letras para los momentos que cuestan.
+- **Más o menos detalle**: si no tienes tiempo, rodea solo las caritas. Deja los dibujos para los momentos que cuestan.
 - **Con otros materiales**: si una conducta se repite y no sabéis por qué, usa el [registro de observación ABC](/material-gratuito/registro-observacion-abc/). Para seguir los objetivos de las sesiones de apoyo, el [registro de sesiones de PT y AL](/material-gratuito/registro-sesiones-pt-al/).
