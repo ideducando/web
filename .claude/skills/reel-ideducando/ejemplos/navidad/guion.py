@@ -1,6 +1,7 @@
-# Guion del reel «Navidad» (José, 20/12/2026, con el guion que aprobó ese día): la felicitación que pidió Carlos para
-# publicarla la semana del 21/12.
-# Mismo formato, voz y música que los demás reels. Parte del reel «Carta de deseos en mayúsculas».
+# Guion del reel «Navidad» (José, 20/12/2026, con el guion que aprobó ese día): la felicitación que pidió Carlos. La
+# fecha la deciden José y el equipo.
+# Mismo formato y música que los demás reels. Parte del reel «Carta de deseos en mayúsculas». La v1 y la v2 llevan la
+# voz de Carlota; la v3, la que sale, la voz clonada de Marta en ElevenLabs (José, 20/12). El guion es el mismo.
 # Enseña las portadas de la carta de deseos, con pictogramas de ARASAAC: el texto del post lleva su crédito (nunca la
 # voz ni las escenas). No habla del montaje ni de precios, y no dice «gratis». El cierre enseña ideducando.es sin leerlo.
 # Cada frase se escribe como se ve en pantalla:
