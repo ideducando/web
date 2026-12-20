@@ -1902,9 +1902,10 @@
       <p class="antetitulo">Antes de empezar</p>
       <h1>De un vistazo</h1>
       <p class="vistazo__intro">
-        Tres ruletas sortean el personaje, el lugar y el problema de una historia de invierno. Cada peque inventa cómo lo
-        arregla y cómo acaba, y lo cuenta, lo dice en tres frases o lo escribe, según su nivel. Cada parte de la historia tiene
-        siempre su color, su número y su pictograma.
+        Tres ruletas sortean el personaje, el lugar y el problema de una historia de invierno. Son problemas pequeños, como
+        tener hipo o perder el gorro, que valen para cualquier personaje y lugar. Cada peque inventa cómo lo arregla y cómo
+        acaba, y lo cuenta, lo dice en tres frases o lo escribe, según su nivel. Cada parte de la historia tiene siempre su
+        color, su número y su pictograma.
       </p>
       <ol class="mapa" id="mapa"></ol>
       <div class="vistazo__fila">
@@ -2087,7 +2088,7 @@
           <ul class="modelo">
             <li><strong>Giro y pienso.</strong> «Ha salido un pingüino, una cabaña y “pierde su gorro”. Pongo las cartas».</li>
             <li><strong>1 · Inicio.</strong> «Había una vez un pingüino que vivía en una cabaña».</li>
-            <li><strong>2 · Problema.</strong> «De repente, perdió su gorro. ¡Qué frío! Estaba muy triste».</li>
+            <li><strong>2 · Problema.</strong> «De repente, perdió su gorro. ¡Qué frío! Estaba un poco triste».</li>
             <li><strong>3 · Solución.</strong> «Lo buscó en la nieve. Entonces, tuvo una idea: pedir ayuda a la foca».</li>
             <li><strong>4 · Final.</strong> «Al final, lo encontraron en la cabeza del muñeco de nieve. ¡Qué risa!».</li>
           </ul>
@@ -2128,7 +2129,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>«Se ha rompido el trineo».</td><td>«¡Oh, no! Se ha roto el trineo. ¿Y ahora qué hacen?»</td></tr>
+          <tr><td>«Se ha rompido la mochila».</td><td>«¡Oh, no! Se ha roto la mochila. ¿Y qué hace?»</td></tr>
           <tr><td>«Oso cueva».</td><td>«El oso está en la cueva. ¿Y qué le pasa?»</td></tr>
         </tbody>
       </table>
@@ -2153,7 +2154,7 @@
               Retira las ayudas poco a poco: primero la tira, después las cartas. Con tres niños con autismo de 6 a 8 años, las
               historias mejoraron al retirar así los apoyos (Petersen y otros, 2014).
             </li>
-            <li>Si el azar le inquieta, que elija las cartas boca arriba. Un problema que le asusta se quita del montón.</li>
+            <li>Si el azar le inquieta, que elija las cartas boca arriba. Si un problema le molesta, se quita del montón.</li>
           </ul>
         </div>
         <div class="caja caja--verde">
@@ -2240,8 +2241,8 @@
         Repetid la frase bien, con cariño, y seguid jugando. No hace falta decir «así no se dice» ni pedirle que la repita.
       </p>
       <div class="ejemplo">
-        <p>Peque: «El oso se ha caído en el agua y mojó».</p>
-        <p>Adulto: «¡Oh! El oso se cayó al agua y se mojó. ¿Y qué hizo?».</p>
+        <p>Peque: «El zorro hació un regalo para su amiga».</p>
+        <p>Adulto: «¡Qué bien! El zorro hizo un regalo para su amiga. ¿Y qué era?».</p>
       </div>
 
       <h2><img src="pictogramas/38796.png" alt="" />Ideas para inventar en casa</h2>
@@ -2267,10 +2268,10 @@
         <li class="c-coral">
           <h3><img src="pictogramas/22620.png" alt="" />¿Qué pasa?</h3>
           <ul>
-            <li>se acaba la leche</li>
+            <li>se atasca la cremallera</li>
             <li>desaparece un calcetín</li>
             <li>llaman a la puerta</li>
-            <li>el perro se come las galletas</li>
+            <li>el perro se lleva una zapatilla</li>
           </ul>
         </li>
       </ul>
@@ -2429,19 +2430,21 @@
         },
         {
           id: 'que', color: 'coral', numero: 3, pregunta: '¿Qué pasa?', nombre: 'El problema', icono: 22620, montones: 'problemas',
-          opciones: [[2412, 'pierde su gorro', 'perdido'], [8710, 'se rompe el trineo', 'roto'], [8643, 'se va la luz'], [7172, 'nieva muchísimo'], [7259, 'sopla mucho viento'], [39668, 'tiene miedo'], [32298, 'un amigo llora'], [2381, 'oye un ruido raro']],
+          // Problemas pequeños, de los que se arreglan con una idea sencilla. Valen para cualquier personaje y
+          // cualquier lugar: nada de miedo, peligro, heridas, enfermedades ni comida (Lilia y Marta, 19/12/2026).
+          opciones: [[2412, 'pierde su gorro', 'perdido'], [2475, 'se rompe su mochila', 'roto'], [22127, 'tiene hipo'], [2245, 'se aburre'], [3241, 'se le escapa la pelota'], [7157, 'hay mucho ruido'], [35583, 'su amigo tiene frío'], [3149, 'quiere hacer un regalo']],
         },
       ];
 
-      // Ideas para el final (tira del nivel 1)
+      // Ideas para el final (tira del nivel 1): cada problema tiene al menos una que le sirve.
       const IDEAS = [
         [27391, 'busca'],
         [6019, 'tiene una idea'],
         [6910, 'lo arregla'],
         [7171, 'pide ayuda'],
-        [6023, 'le da un abrazo'],
-        [6138, 'usa una linterna'],
-        [2867, 'quita la nieve'],
+        [15361, 'comparte'],
+        [39871, 'se tapa los oídos'],
+        [8088, 'hace un dibujo'],
         [36914, 'espera'],
       ];
 

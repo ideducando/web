@@ -14,6 +14,8 @@ Para buscar el número de un pictograma, entra en [arasaac.org](https://arasaac.
 
 El 17 de diciembre de 2026, los 3 de «Retos de enero»: «ver los fuegos artificiales» (29198), «paloma» (2493) y «educación física» (13066).
 
+El 20 de diciembre de 2026, «tener hipo» (22127), para los problemas nuevos de la «Ruleta para contar historias de invierno».
+
 ## Licencia
 
 Los pictogramas no son de IdEducando. Su licencia es Creative Commons BY-NC-SA y obliga a citar este texto en cada material que los use:
