@@ -1,42 +1,41 @@
 ---
 titulo: "Apoyos visuales en casa: guía para familias"
-resumen: "Una guía clara para empezar con un apoyo visual en casa, enseñarlo, evitar los errores frecuentes y retirarlo poco a poco. Con «primero y después», agenda de la mañana, tablero para elegir y cuenta atrás."
+resumen: "Una guía clara para empezar con un apoyo visual en casa y saber cómo usarlo. Con «primero y después», agenda de la mañana y tablero para elegir."
 seccion: aula
 tipo: guia
 etapas: [infantil, primaria]
 necesidades: [tea, tdl, tdah, discapacidad-intelectual]
 edades: "De 2 a 10 años"
 formato: "PDF imprimible (A4; dos plantillas van en horizontal)"
-paginas: 14
+paginas: 10
 archivo: /descargas/apoyos-visuales-familias.pdf
 portada: /portadas/apoyos-visuales-familias.webp
 portada_alt: "Portada de la guía: una casa dibujada con el tablero «Primero y después» dentro, con las tarjetas «Me visto» y «Parque», y alrededor tres tarjetas sueltas: desayuno, lavarse los dientes y cuento"
-vistas: [1, 3, 8, 9, 11, 12]
+vistas: [1, 2, 5, 6, 7, 8]
 tiempo: "1 hora para imprimir, recortar, plastificar y pegar el velcro de todo. Una sola plantilla, unos 20 minutos"
 necesitas:
-  - "6 hojas de cartulina blanca A4 de 160 g"
-  - "6 fundas de plastificar A4 de 125 micras y una plastificadora"
-  - "75 círculos de velcro adhesivo de 2 cm: 27 rugosos y 48 suaves"
-  - "1 rotulador de pizarra blanca y un pañuelo de papel"
+  - "5 hojas de cartulina blanca A4 de 160 g"
+  - "5 fundas de plastificar A4 de 125 micras y una plastificadora"
+  - "59 círculos de velcro adhesivo de 2 cm: 19 rugosos y 40 suaves"
   - "8 bolitas de masilla adhesiva"
   - "1 sobre para guardar las tarjetas"
   - "Tijeras e impresora, mejor a color"
 imprimir:
-  - "Páginas 8 a 13: en cartulina, a color y al 100 % («Tamaño real»). La 9 y la 10 son apaisadas: la impresora las gira sola."
-  - "Para empezar, basta la plantilla que vais a usar y las tarjetas de las páginas 12 y 13."
-  - "Páginas 3 a 7 y 14: en pantalla o en folio, para leerlas con calma."
+  - "Páginas 5 a 9: en cartulina, a color y al 100 % («Tamaño real»). La 6 y la 7 son apaisadas: la impresora las gira sola."
+  - "Para empezar, basta la plantilla que vais a usar y las tarjetas de las páginas 8 y 9."
+  - "Páginas 2 a 4 y 10: en pantalla o en folio, para leerlas con calma."
 pasos:
   - "Elegid una sola plantilla para empezar e imprímela con las tarjetas."
   - "Antes de plastificar, dibuja o pega una foto en las tarjetas en blanco, si las usáis."
   - "Recorta las piezas y las tarjetas por la línea de puntos. La hoja de «Primero y después» se corta por la mitad."
   - "Plastifica con 5 mm entre pieza y pieza y recorta con 3 mm de plástico alrededor."
-  - "Pega velcro rugoso en cada círculo gris de las plantillas y suave detrás de cada tarjeta y de cada ficha."
+  - "Pega velcro rugoso en cada círculo gris de las plantillas y suave detrás de cada tarjeta."
   - "Cuelga la plantilla a la altura de sus ojos, siempre en el mismo sitio, con masilla adhesiva."
 resultado: "la plantilla que elijáis, lista para usar, y 40 tarjetas de rutinas de casa con su velcro"
 cuidados:
-  - "El velcro, las fichas y las tarjetas son piezas pequeñas: lejos de quien todavía se lleva cosas a la boca."
+  - "El velcro y las tarjetas son piezas pequeñas: lejos de quien todavía se lleva cosas a la boca."
   - "Guardad las tarjetas que no uséis en el sobre, para que no se pierdan."
-  - "Se limpian con un paño húmedo. El rotulador de pizarra se borra con un pañuelo de papel."
+  - "Se limpian con un paño húmedo."
 fuentes:
   - "Hume, K. y otros (2021). Evidence-based practices for children, youth, and young adults with autism: Third generation review. Journal of Autism and Developmental Disorders, 51(11), 4013-4032. DOI: 10.1007/s10803-020-04844-2"
   - "Knight, V., Sartini, E. y Spriggs, A. D. (2015). Evaluating visual activity schedules as evidence-based practice for individuals with autism spectrum disorders. Journal of Autism and Developmental Disorders, 45(1), 157-178. DOI: 10.1007/s10803-014-2201-z"
@@ -54,6 +53,7 @@ licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-11-17
 destacado: false
 borrador: false
+montaje_pdf: false
 ---
 
 ## Para qué sirve
@@ -64,18 +64,16 @@ Esta guía es para las familias, sobre todo de peques con TRASTORNO DEL ESPECTRO
 
 ## Qué incluye
 
-1. **Qué es un apoyo visual** y para qué sirve.
-2. **Para empezar, uno solo**: cómo elegir el apoyo según el momento del día que más cuesta.
-3. **Cómo enseñarlo**: siempre igual, a la vista y con pocas palabras.
-4. **Errores frecuentes** y qué hacer en su lugar.
-5. **Retirarlo poco a poco**, sin quitar el apoyo de antes hasta que domine el nuevo.
-6. **Cuatro plantillas**: «Primero y después» (dos copias, una para llevar), «Mi mañana», «Elijo» y una cuenta atrás de papel en tres niveles.
-7. **40 tarjetas** con pictogramas de rutinas de casa y de juegos, cuatro de ellas en blanco.
-8. **Más materiales de IdEducando** para seguir, y **fuentes**.
+1. **Qué es un apoyo visual** y diferentes formas de usarlo.
+2. **Tres materiales complementarios**: para empezar, de uno en uno, según el momento del día que más cuesta.
+3. **Recomendaciones de cómo usarlo**: siempre igual, a la vista y con pocas palabras.
+4. **Tres plantillas**: «Primero y después» (dos copias, una para llevar), «Mi mañana» y «Elijo».
+5. **40 tarjetas** con pictogramas de rutinas de casa y de juegos, cuatro de ellas en blanco.
+6. **Fuentes** y créditos.
 
 ## Cómo usarlo
 
-1. Leed la guía con calma: son cinco páginas.
+1. Leed la guía con calma: son tres páginas.
 2. Elegid un solo apoyo, para el momento que más cuesta en casa.
 3. Imprimid esa plantilla y las tarjetas, y montadlas como explica «Cómo montarlo».
 4. Usadlo cada día, justo antes de ese momento, siempre igual.

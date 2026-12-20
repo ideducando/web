@@ -338,8 +338,8 @@ const DOCUMENTOS = [
   },
   {
     id: 'apoyos-visuales-familias',
-    asunto: 'Apoyos visuales en casa: guía para familias para empezar una agenda, un «primero y después» o un temporizador, y cuándo retirarlos, con plantillas y pictogramas de ARASAAC',
-    palabras: 'familias, apoyos visuales, agenda visual, primero y después, rutinas, tablero para elegir, cuenta atrás, TEA, TDAH, TDL, discapacidad intelectual, pictogramas, ARASAAC',
+    asunto: 'Apoyos visuales en casa: guía para familias para empezar, de uno en uno, con un «primero y después», una agenda de la mañana o un tablero para elegir, con plantillas y pictogramas de ARASAAC',
+    palabras: 'familias, apoyos visuales, agenda visual, primero y después, rutinas, tablero para elegir, TEA, TDAH, TDL, discapacidad intelectual, pictogramas, ARASAAC',
   },
   {
     id: 'horario-semanal-recreo',
