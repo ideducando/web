@@ -59,7 +59,7 @@ borrador: false
 
 ## Para qué sirve
 
-Este material monta en clase un rincón de lenguaje con las palabras del invierno: abrigo, bufanda, nieve, castaña o chimenea. Tiene siete bandejas, y en cada una hay un juego. Se juega con tarjetas, puzles, pinzas y una ruleta para inventar historias.
+Este material monta en clase un rincón de lenguaje con las palabras del invierno: abrigo, bufanda, nieve, castaña o chimenea. Tiene siete bandejas, o estaciones, y en cada una hay un juego. El docente decide si las pone todas a la vez en clase o las trabaja poco a poco. Se juega con tarjetas, puzles, pinzas y una ruleta para inventar historias.
 
 Cada bandeja tiene tres niveles y una tarjeta de pasos con pictogramas, para que el grupo sepa qué hacer sin depender de leer. Está pensado para el segundo ciclo de Infantil, con toda la clase o en los apoyos de Pedagogía Terapéutica (PT) y de Audición y Lenguaje (AL). Completa las [rutinas de invierno](/material-gratuito/rutinas-invierno-cole/) y las [estaciones de matemáticas de invierno](/material-gratuito/estaciones-matematicas-invierno/): usa el mismo vocabulario y los mismos grupos.
 
@@ -77,7 +77,7 @@ Cada bandeja tiene tres niveles y una tarjeta de pasos con pictogramas, para que
 ## Cómo usarlo
 
 1. Monta el material siguiendo la página 2: cada nivel de cada bandeja, en su bolsa.
-2. Presenta una o dos bandejas nuevas cada semana en la asamblea. Juega tú delante, con su tarjeta de pasos.
+2. Presenta cada bandeja en la asamblea: las siete a la vez o una o dos nuevas cada semana, como decidas. Juega tú delante, con su tarjeta de pasos.
 3. Como rincón, cada día juega un grupo de 3 o 4 y el panel dice qué bandeja le toca. Como estaciones, cada grupo en una mesa y, con la señal, a la bandeja siguiente.
 4. Siéntate en la ruleta de las historias o en la bandeja nueva, y apunta lo que ves en el registro.
 5. Terminad en la asamblea: ¿qué palabra nueva habéis aprendido?, ¿qué historia ha salido en la ruleta?
