@@ -180,7 +180,7 @@
     ]
   },
   "apoyos-visuales-familias": {
-    "total": 10,
+    "total": 8,
     "fotos": [
       {
         "pagina": 1,
@@ -196,10 +196,10 @@
         "alto": 1000,
         "mini_ancho": 113,
         "mini_alto": 160,
-        "titulo": "Qué es un apoyo visual"
+        "titulo": "Guía para familias"
       },
       {
-        "pagina": 5,
+        "pagina": 3,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -207,7 +207,7 @@
         "titulo": "Plantilla: Primero y después, dos tableros"
       },
       {
-        "pagina": 6,
+        "pagina": 4,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
@@ -215,7 +215,7 @@
         "titulo": "Agenda de la mañana · con velcro"
       },
       {
-        "pagina": 7,
+        "pagina": 5,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
@@ -223,7 +223,7 @@
         "titulo": "Tablero para elegir · con velcro"
       },
       {
-        "pagina": 8,
+        "pagina": 6,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,

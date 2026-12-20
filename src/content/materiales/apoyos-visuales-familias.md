@@ -7,11 +7,11 @@ etapas: [infantil, primaria]
 necesidades: [tea, tdl, tdah, discapacidad-intelectual]
 edades: "De 2 a 10 años"
 formato: "PDF imprimible (A4; dos plantillas van en horizontal)"
-paginas: 10
+paginas: 8
 archivo: /descargas/apoyos-visuales-familias.pdf
 portada: /portadas/apoyos-visuales-familias.webp
 portada_alt: "Portada de la guía: una casa dibujada con el tablero «Primero y después» dentro, con las tarjetas «Me visto» y «Parque», y alrededor tres tarjetas sueltas: desayuno, lavarse los dientes y cuento"
-vistas: [1, 2, 5, 6, 7, 8]
+vistas: [1, 2, 3, 4, 5, 6]
 tiempo: "1 hora para imprimir, recortar, plastificar y pegar el velcro de todo. Una sola plantilla, unos 20 minutos"
 necesitas:
   - "5 hojas de cartulina blanca A4 de 160 g"
@@ -21,9 +21,9 @@ necesitas:
   - "1 sobre para guardar las tarjetas"
   - "Tijeras e impresora, mejor a color"
 imprimir:
-  - "Páginas 5 a 9: en cartulina, a color y al 100 % («Tamaño real»). La 6 y la 7 son apaisadas: la impresora las gira sola."
-  - "Para empezar, basta la plantilla que vais a usar y las tarjetas de las páginas 8 y 9."
-  - "Páginas 2 a 4 y 10: en pantalla o en folio, para leerlas con calma."
+  - "Páginas 3 a 7: en cartulina, a color y al 100 % («Tamaño real»). La 4 y la 5 son apaisadas: la impresora las gira sola."
+  - "Para empezar, basta la plantilla que vais a usar y las tarjetas de las páginas 6 y 7."
+  - "Páginas 2 y 8: en pantalla o en folio, para leerlas con calma."
 pasos:
   - "Elegid una sola plantilla para empezar e imprímela con las tarjetas."
   - "Antes de plastificar, dibuja o pega una foto en las tarjetas en blanco, si las usáis."
@@ -64,16 +64,16 @@ Esta guía es para las familias, sobre todo de peques con TRASTORNO DEL ESPECTRO
 
 ## Qué incluye
 
-1. **Qué es un apoyo visual** y diferentes formas de usarlo.
+1. **Qué es un apoyo visual**, con un ejemplo.
 2. **Tres materiales complementarios**: para empezar, de uno en uno, según el momento del día que más cuesta.
-3. **Recomendaciones de cómo usarlo**: siempre igual, a la vista y con pocas palabras.
+3. **Recomendaciones de cómo usarlo**: siete consejos cortos, cada uno con su dibujo.
 4. **Tres plantillas**: «Primero y después» (dos copias, una para llevar), «Mi mañana» y «Elijo».
 5. **40 tarjetas** con pictogramas de rutinas de casa y de juegos, cuatro de ellas en blanco.
 6. **Fuentes** y créditos.
 
 ## Cómo usarlo
 
-1. Leed la guía con calma: son tres páginas.
+1. Leed la guía con calma: es una sola página.
 2. Elegid un solo apoyo, para el momento que más cuesta en casa.
 3. Imprimid esa plantilla y las tarjetas, y montadlas como explica «Cómo montarlo».
 4. Usadlo cada día, justo antes de ese momento, siempre igual.
