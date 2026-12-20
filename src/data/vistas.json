@@ -180,7 +180,7 @@
     ]
   },
   "apoyos-visuales-familias": {
-    "total": 14,
+    "total": 10,
     "fotos": [
       {
         "pagina": 1,
@@ -191,7 +191,7 @@
         "titulo": "Guía,"
       },
       {
-        "pagina": 3,
+        "pagina": 2,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -199,7 +199,7 @@
         "titulo": "Qué es un apoyo visual"
       },
       {
-        "pagina": 8,
+        "pagina": 5,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -207,7 +207,7 @@
         "titulo": "Plantilla: Primero y después, dos tableros"
       },
       {
-        "pagina": 9,
+        "pagina": 6,
         "ancho": 1000,
         "alto": 707,
         "mini_ancho": 160,
@@ -215,15 +215,15 @@
         "titulo": "Agenda de la mañana · con velcro"
       },
       {
-        "pagina": 11,
-        "ancho": 707,
-        "alto": 1000,
-        "mini_ancho": 113,
-        "mini_alto": 160,
-        "titulo": "Temporizador de papel · para recortar"
+        "pagina": 7,
+        "ancho": 1000,
+        "alto": 707,
+        "mini_ancho": 160,
+        "mini_alto": 113,
+        "titulo": "Tablero para elegir · con velcro"
       },
       {
-        "pagina": 12,
+        "pagina": 8,
         "ancho": 707,
         "alto": 1000,
         "mini_ancho": 113,
@@ -1774,7 +1774,7 @@
     ]
   },
   "registro-observacion-neae": {
-    "total": 6,
+    "total": 5,
     "fotos": [
       {
         "pagina": 1,
@@ -1782,7 +1782,7 @@
         "alto": 1000,
         "mini_ancho": 113,
         "mini_alto": 160,
-        "titulo": "Plantilla · alumnado con necesidad específica de apoyo educativo"
+        "titulo": "Registro de conducta · alumnado con necesidad específica de apoyo"
       },
       {
         "pagina": 2,
@@ -1790,7 +1790,7 @@
         "alto": 1000,
         "mini_ancho": 113,
         "mini_alto": 160,
-        "titulo": "Observación por áreas · 1 de 2"
+        "titulo": "Diario de momentos · hoja del día"
       },
       {
         "pagina": 3,
@@ -1798,7 +1798,7 @@
         "alto": 1000,
         "mini_ancho": 113,
         "mini_alto": 160,
-        "titulo": "Observación por áreas · 2 de 2"
+        "titulo": "Diario de momentos · sesión de apoyo"
       },
       {
         "pagina": 4,
@@ -1806,7 +1806,7 @@
         "alto": 1000,
         "mini_ancho": 113,
         "mini_alto": 160,
-        "titulo": "Diario de momentos"
+        "titulo": "Diario de momentos · resumen de la semana"
       },
       {
         "pagina": 5,
@@ -1814,7 +1814,7 @@
         "alto": 1000,
         "mini_ancho": 113,
         "mini_alto": 160,
-        "titulo": "Registro trimestral"
+        "titulo": "Guía de uso"
       }
     ]
   },
