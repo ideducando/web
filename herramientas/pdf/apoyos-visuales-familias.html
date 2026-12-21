@@ -37,6 +37,36 @@
         margin: 11mm 12mm 16mm 12mm;
       }
 
+      /* Logo de IdEducando en todas las hojas (Marta, 20/12/2026). La portada, «Primero y después» y las dos plantillas
+         apaisadas ya lo llevan dentro de la hoja. La guía, las tarjetas de casa y las fuentes lo llevan arriba a la
+         derecha, en el margen de arriba, como «Turnos visibles», y de 34 mm de ancho, como las apaisadas. En la guía no
+         cabe dentro (arriba a la derecha está el ejemplo); en el margen, no se mueve nada. */
+      @page guia {
+        @top-right {
+          content: '';
+          width: 34mm;
+          background-image: url('../../marca/09-logo-horizontal-transparente.png');
+          background-repeat: no-repeat;
+          background-size: 34mm auto;
+          background-position: right bottom 3mm;
+        }
+      }
+
+      /* Las tarjetas de casa y las fuentes: 17 mm arriba, como la guía, para que quepa el logo (antes, 11 mm). Todo baja
+         6 mm y sigue cabiendo en su hoja. */
+      @page tarjetas-con-logo {
+        margin: 17mm 12mm 16mm 12mm;
+
+        @top-right {
+          content: '';
+          width: 34mm;
+          background-image: url('../../marca/09-logo-horizontal-transparente.png');
+          background-repeat: no-repeat;
+          background-size: 34mm auto;
+          background-position: right bottom 3mm;
+        }
+      }
+
       .c-verde {
         --c: var(--verde);
         --t: var(--verde-tinte);
@@ -82,6 +112,15 @@
       .apaisada {
         page: apaisada;
         break-after: page;
+      }
+
+      /* Hojas con el logo en el margen de arriba (ver @page guia y @page tarjetas-con-logo) */
+      .lf {
+        page: guia;
+      }
+
+      .hoja-casa {
+        page: tarjetas-con-logo;
       }
 
       svg {
@@ -892,7 +931,7 @@
 
       /* ---------- Fuentes y créditos ---------- */
       .final {
-        page: tarjetas;
+        page: tarjetas-con-logo;
         font-size: 11pt;
         line-height: 1.24;
       }
@@ -1317,7 +1356,7 @@
       document.getElementById('hojas-casa').outerHTML = [0, 1]
         .map((h) => {
           const lote = TODAS.slice(h * 20, h * 20 + 20);
-          return `<section class="hoja-tarjetas">
+          return `<section class="hoja-tarjetas hoja-casa">
             <h1 class="solo-lector">Tarjetas de casa, hoja ${h + 1} de 2</h1>
             <p class="aviso"><span><strong>Tarjetas de casa · ${h + 1} de 2</strong> · 42 × 42 mm, con velcro suave detrás</span><span>Corta por la línea de puntos</span></p>
             <ul class="rejilla-casa">${lote.map(([c, t]) => tarjeta(c, t)).join('')}</ul>
