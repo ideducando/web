@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IdEducando · Apoyos visuales en casa</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="escena">
+  <div id="fondo"></div>
+  <div id="franja"></div>
+  <div id="subs"></div>
+  <div id="visual"></div>
+  <div id="firma"><img src="recursos/simbolo.svg" alt=""><span>@ideducando</span></div>
+</div>
+<script src="datos.js"></script>
+<script src="biblioteca.js"></script>
+<script>
+// Reel «Apoyos visuales en casa» (José, 22/12/2026). 10 frases y 9 escenas, 45 s de voz (toma 1 de la voz de Marta,
+// con los silencios entre frases alargados a 1,2 a 1,5 s en los propios silencios de la toma).
+// Enseña la portada y las páginas del PDF publicado en la web (recursos/apo-N.jpg, con pdftoppm a 1400 px desde
+// public/descargas/apoyos-visuales-familias.pdf) y las tarjetas «Me visto» y «Parque» de las páginas 6 y 7
+// (recursos/visto.png y parque.png, recortadas a 2800 px). Llevan pictogramas de ARASAAC: el texto del post lleva su
+// crédito. No habla del montaje ni de precios.
+
+// Una página del PDF como hoja de papel (ancho en px; el A4 mide 1 × 1,414). nombre: «apo-1», «apo-3»…
+function hoja(padre, nombre, ancho, apaisada = false) {
+  const h = crea('div', 'abs', padre);
+  const alto = apaisada ? Math.round(ancho / 1.414) : Math.round(ancho * 1.414);
+  Object.assign(h.style, { width: `${ancho}px`, height: `${alto}px`, background: '#fff', borderRadius: '12px', boxShadow: 'var(--sombra)', overflow: 'hidden' });
+  const img = crea('img', '', h);
+  img.src = `recursos/${nombre}.jpg`; img.alt = '';
+  Object.assign(img.style, { width: '100%', height: '100%', display: 'block' });
+  return h;
+}
+// Una tarjeta recortada del PDF, sobre cartulina blanca.
+function recorte(padre, src, ancho) {
+  const c = crea('div', 'abs', padre);
+  Object.assign(c.style, { width: `${ancho}px`, background: '#fff', borderRadius: '24px', boxShadow: 'var(--sombra)', padding: '16px', boxSizing: 'border-box' });
+  const img = crea('img', '', c); img.src = src; img.alt = '';
+  Object.assign(img.style, { width: '100%', display: 'block' });
+  return c;
+}
+function pastilla(padre, html, fondo, tam = 44, borde = '') {
+  const p = crea('div', 'pastilla', padre, html);
+  p.style.background = fondo; p.style.fontSize = `${tam}px`;
+  if (borde) p.style.border = `5px solid ${borde}`;
+  const svg = p.querySelector('svg');
+  if (svg) svg.style.cssText = `width:${Math.round(tam * 1.2)}px;height:${Math.round(tam * 1.2)}px`;
+  return p;
+}
+// Un panel del tablero «Primero y después», con su título arriba (420 × 560 px).
+function panel(padre, titulo, fondo, borde) {
+  const p = crea('div', 'abs', padre);
+  Object.assign(p.style, { width: '420px', height: '560px', borderRadius: '32px', background: '#fff', border: `8px solid ${borde}`, boxSizing: 'border-box', boxShadow: 'var(--sombra)', overflow: 'hidden' });
+  const cab = crea('div', '', p, titulo);
+  Object.assign(cab.style, { background: fondo, font: "800 52px/1 'Outfit', sans-serif", color: 'var(--marino)', textAlign: 'center', padding: '22px 0' });
+  return p;
+}
+const COLORES = ['#2f6fd6', '#1fa67a', '#f6c12e', '#e8553e', '#8c4fb8', '#f5961f'];
+function confeti(el) {
+  const piezas = [];
+  for (let i = 0; i < 34; i++) {
+    const c = crea('div', 'confeti', el); c.style.background = COLORES[i % COLORES.length];
+    piezas.push({ c, x0: 80 + ((i * 53) % 920), v: 220 + ((i * 37) % 200), g: (i * 29) % 360 });
+  }
+  return piezas;
+}
+function pintaConfeti(piezas, t, t0) {
+  piezas.forEach((c, i) => {
+    const dt = t - t0;
+    if (dt < 0) { c.c.style.visibility = 'hidden'; return; }
+    c.c.style.visibility = 'visible';
+    pon(c.c, { x: c.x0 + Math.sin(dt * 3 + i) * 30, y: -40 + c.v * dt + 260 * dt * dt, r: c.g + dt * 280, o: clamp(1.8 - dt) });
+  });
+}
+// Un ojo y una flecha, dibujos propios con los colores de la marca.
+const OJO = `<svg viewBox="0 0 120 80"><path d="M6 40Q60-8 114 40Q60 88 6 40z" fill="#fff" stroke="${C.marino}" stroke-width="6" stroke-linejoin="round"/><circle cx="60" cy="40" r="20" fill="${C.azul}" stroke="${C.marino}" stroke-width="6"/><circle cx="60" cy="40" r="8" fill="${C.marino}"/><circle cx="67" cy="33" r="5" fill="#fff"/></svg>`;
+const FLECHA = `<svg viewBox="0 0 120 80"><path d="M10 40h84" stroke="${C.marino}" stroke-width="12" stroke-linecap="round"/><path d="M72 14l32 26-32 26" fill="none" stroke="${C.marino}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// La portada en el primer fotograma (500 px de ancho): el cierre vuelve aquí y el reel se ve en bucle.
+const POS_PORTADA = { x: 290, y: 150, r: -2 };
+
+// 1. En vacaciones pasamos más tiempo en casa: la portada (una casa con el tablero dentro), el sol y la casa
+escena(0, F(0).f + 0.3, (el) => {
+  const portada = hoja(el, 'apo-1', 500);
+  const sol = dibujo(el, ICONOS.sol, 150);
+  const vac = chip(el, 'Vacaciones', 'amarillo'); vac.style.fontSize = '40px';
+  const casa = dibujo(el, ICONOS.casa, 160);
+  const enCasa = chip(el, 'En casa', 'azul'); enCasa.style.fontSize = '40px';
+  const tVac = T(0, 'vacaciones'), tCas = T(0, 'casa');
+  return (t) => {
+    pon(portada, { ...POS_PORTADA, s: 1 + 0.012 * Math.sin(t * 2) });
+    pon(sol, { x: 80, y: 60 + flota(t, 0), ...sale(t, tVac - 0.15), r: t * 20 });
+    pon(vac, { x: 45, y: 240, ...sale(t, tVac - 0.05), r: -6 });
+    pon(casa, { x: 850, y: 460 + flota(t, 2), ...sale(t, tCas - 0.15), r: 4 });
+    pon(enCasa, { x: 815, y: 650, ...sale(t, tCas - 0.05), r: 5 });
+  };
+});
+
+// 2. Os traemos «Apoyos visuales en casa», una guía para familias: el título, la portada y la página 2
+escena(F(1).i - 0.25, F(1).f + 0.3, (el) => {
+  const portada = hoja(el, 'apo-1', 380), guia = hoja(el, 'apo-2', 380);
+  const tit = pastilla(el, '<span>Apoyos visuales en casa</span>', 'var(--amarillo)', 50);
+  const fam = pastilla(el, `${MAS.corazon}<span>Guía para familias</span>`, 'var(--coral-t)', 46, 'var(--coral)');
+  const tApo = T(1, 'apoyos'), tGui = T(1, 'guia'), tFam = T(1, 'familias');
+  return (t, a) => {
+    pon(portada, { x: 110, y: 130, ...sale(t, a + 0.1, 0.45), r: -4 });
+    pon(guia, { x: 590, y: 130, ...sale(t, tGui - 0.2, 0.45), r: 4 });
+    pon(tit, { x: 200, y: 0, ...sale(t, tApo - 0.1), r: -2 });
+    pon(fam, { x: 250, y: 705, ...sale(t, tFam - 0.1), r: 1.5 });
+  };
+});
+
+// 3. Un apoyo visual se ve y ayuda a entender qué va a pasar: la página 2, un ojo y la pregunta que se resuelve
+escena(F(2).i - 0.25, F(2).f + 0.3, (el) => {
+  const pagina = hoja(el, 'apo-2', 380);
+  const ojo = dibujo(el, OJO, 200, 134);
+  const seVe = chip(el, 'Se ve', 'azul'); seVe.style.fontSize = '42px';
+  const ent = chip(el, 'Ayuda a entender', 'verde'); ent.style.fontSize = '40px';
+  const preg = dibujo(el, MAS.pregunta, 150);
+  const ok = dibujo(el, SVG.check, 150);
+  const tVe = T(2, 've'), tEnt = T(2, 'entender'), tPas = T(2, 'pasar');
+  return (t, a) => {
+    pon(pagina, { x: 350, y: 170, ...sale(t, a + 0.1, 0.45), r: -1 });
+    pon(ojo, { x: 75, y: 210 + flota(t, 1) * 0.5, ...sale(t, tVe - 0.3) });
+    pon(seVe, { x: 105, y: 385, ...sale(t, tVe - 0.1), r: -3 });
+    pon(ent, { x: 340, y: 745, ...sale(t, tEnt - 0.2), r: 2 });
+    const p = sale(t, tPas - 0.35), cambio = suave(prog(t, tPas + 0.25, 0.3));
+    pon(preg, { x: 820, y: 240, s: p.s * (1 - cambio), o: p.o * (1 - cambio) });
+    pon(ok, { x: 820, y: 240, ...sale(t, tPas + 0.3) });
+  };
+});
+
+// 4. Tres plantillas (páginas 3, 4 y 5) y, al decir «40», las tarjetas de casa (páginas 6 y 7)
+escena(F(3).i - 0.25, F(3).f + 0.3, (el) => {
+  const plantillas = [hoja(el, 'apo-3', 280), hoja(el, 'apo-4', 400, true), hoja(el, 'apo-5', 400, true)];
+  const tres = pastilla(el, '<span>3 plantillas</span>', 'var(--amarillo)', 46);
+  const tarjetas = [hoja(el, 'apo-6', 300), hoja(el, 'apo-7', 300)];
+  const num = crea('div', 'titular', el, '40'); num.style.fontSize = '200px';
+  const lab = pastilla(el, '<span>tarjetas de casa</span>', 'var(--verde-t)', 44, 'var(--verde)');
+  const tTre = T(3, 'tres'), t40 = T(3, '40'), tTar = T(3, 'tarjetas');
+  return (t) => {
+    const fuera = 1 - suave(prog(t, t40 - 0.4, 0.35));
+    plantillas.forEach((h, k) => {
+      const s = sale(t, tTre - 0.05 + k * 0.18, 0.45);
+      pon(h, { x: [70, 350, 620][k], y: [140, 90, 390][k], s: s.s, o: s.o * fuera, r: [-4, 2, -2][k] });
+    });
+    const st = sale(t, tTre - 0.1);
+    pon(tres, { x: 80, y: 610, s: st.s, o: st.o * fuera, r: -2 });
+    tarjetas.forEach((h, k) => pon(h, { x: [190, 570][k], y: 100, ...sale(t, t40 - 0.2 + k * 0.15, 0.45), r: [-5, 5][k] }));
+    pon(num, { x: 420, y: 545, ...sale(t, t40 - 0.1, 0.5), r: -3 });
+    pon(lab, { x: 330, y: 755, ...sale(t, tTar - 0.05), r: 2 });
+  };
+});
+
+// 5. Antes de salir: primero, vestirse; después, al parque. El tablero «Primero y después» con sus dos tarjetas
+escena(F(4).i - 0.25, F(4).f + 0.3, (el) => {
+  const salir = pastilla(el, `${ICONOS.mochila}<span>Antes de salir</span>`, 'var(--amarillo)', 46);
+  const pPri = panel(el, 'Primero', 'var(--verde-t)', 'var(--verde)');
+  const pDes = panel(el, 'Después', 'var(--azul-t)', 'var(--azul)');
+  const flecha = dibujo(el, FLECHA, 110, 74);
+  const visto = recorte(el, 'recursos/visto.png', 300), parque = recorte(el, 'recursos/parque.png', 300);
+  const tSal = T(4, 'salir'), tVes = T(4, 'vestirse'), tDes = T(4, 'despues'), tPar = T(4, 'parque');
+  return (t, a) => {
+    pon(salir, { x: 300, y: 0, ...sale(t, tSal - 0.25), r: -2 });
+    pon(pPri, { x: 60, y: 150, ...sale(t, a + 0.1, 0.45) });
+    pon(pDes, { x: 600, y: 150, ...sale(t, a + 0.25, 0.45) });
+    pon(flecha, { x: 485, y: 420, ...sale(t, tDes - 0.3) });
+    // cada tarjeta aparece en su panel con un rebote y se endereza (nada baja hasta la firma)
+    const gv = suave(prog(t, tVes - 0.3, 0.45)), gp = suave(prog(t, tPar - 0.3, 0.45));
+    pon(visto, { x: 120, y: 330, ...sale(t, tVes - 0.3, 0.45), r: mezcla(-14, 0, gv) });
+    pon(parque, { x: 660, y: 330, ...sale(t, tPar - 0.3, 0.45), r: mezcla(14, 0, gp) });
+  };
+});
+
+// 6. Elegid una plantilla y usadla siempre igual: «Mi mañana» colgada, de día y de noche
+escena(F(5).i - 0.25, F(5).f + 0.3, (el) => {
+  const plantilla = hoja(el, 'apo-4', 640, true);
+  const una = pastilla(el, '<span>Una plantilla</span>', 'var(--amarillo)', 46);
+  const igual = pastilla(el, `${SVG.check}<span>Siempre igual</span>`, 'var(--verde-t)', 48, 'var(--verde)');
+  const sol = dibujo(el, ICONOS.sol, 120), luna = dibujo(el, ICONOS.luna, 110);
+  const tEle = T(5, 'elegid'), tPla = T(5, 'plantilla'), tSie = T(5, 'siempre');
+  return (t) => {
+    pon(plantilla, { x: 220, y: 170, ...sale(t, tEle - 0.15, 0.45), r: -1 });
+    pon(una, { x: 80, y: 40, ...sale(t, tPla - 0.15), r: -3 });
+    pon(igual, { x: 500, y: 690, ...sale(t, tSie - 0.15), r: 2 });
+    pon(sol, { x: 80, y: 650 + flota(t, 0), ...sale(t, tSie), r: t * 20 });
+    pon(luna, { x: 890, y: 50 + flota(t, 1), ...sale(t, tSie + 0.15) });
+  };
+});
+
+// 7. La tienes en ideducando.es: el botón, la portada y la plantilla «Primero y después»
+escena(F(6).i - 0.25, F(6).f + 0.3, (el) => {
+  const boton = crea('div', 'pastilla', el, `${SVG.descarga}<span>ideducando.es</span>`);
+  Object.assign(boton.style, { background: 'var(--azul)', color: '#fff', font: "900 78px/1 'Outfit', sans-serif", padding: '30px 54px' });
+  boton.querySelector('svg').style.cssText = 'width:80px;height:80px';
+  const portada = hoja(el, 'apo-1', 360), pyd = hoja(el, 'apo-3', 300);
+  const tTie = T(6, 'tienes'), tUrl = T(6, 'ideducando');
+  return (t, a) => {
+    const bo = aparece(t, tTie - 0.15, 0.45);
+    const pulso = t > tUrl ? 1 + 0.04 * Math.sin((t - tUrl) * 6) : 1;
+    pon(boton, { x: 150, y: 40, s: bo * pulso, o: bo > 0 ? 1 : 0 });
+    pon(portada, { x: 230, y: 250, ...sale(t, a + 0.15, 0.45), r: -4 });
+    pon(pyd, { x: 590, y: 290, ...sale(t, a + 0.3, 0.45), r: 4 });
+  };
+});
+
+// 8. El lema
+escena(F(7).i - 0.25, F(7).f + 0.45, (el) => {
+  const rayos = crea('div', 'abs', el);
+  Object.assign(rayos.style, { width: '640px', height: '640px', left: '220px', top: '0px', borderRadius: '50%', background: 'repeating-conic-gradient(from 0deg, rgb(246 193 46 / .35) 0 10deg, transparent 10deg 30deg)' });
+  const bombilla = crea('img', 'abs', el); bombilla.src = 'recursos/simbolo.svg'; bombilla.style.cssText = 'width:330px;height:330px;left:375px;top:150px';
+  const lema = crea('div', 'lema', el, '<span>Cada peque,</span><br><span>una idea.</span>');
+  const [l1, l2] = lema.querySelectorAll('span');
+  const t1 = T(7, 'cada'), t2 = T(7, 'una');
+  return (t, a) => {
+    pon(rayos, { r: t * 18, s: aparece(t, a, 0.6) });
+    pon(bombilla, { s: aparece(t, a + 0.05, 0.5), r: Math.sin(t * 3) * 3 });
+    pon(lema, { x: 0, y: 520 });
+    l1.style.opacity = salida(prog(t, t1 - 0.05, 0.3)); l2.style.opacity = salida(prog(t, t2 - 0.05, 0.3));
+  };
+});
+
+// 9. ¡Felices fiestas! y la campanita: confeti, la portada en el centro y dos páginas a los lados. El dedo toca la
+// campana, suena y sale el aviso. En los últimos 0,6 s todo se va menos la portada, que crece hasta su sitio del
+// primer fotograma: el reel se ve en bucle.
+const CAMPANA = `<svg viewBox="0 0 200 200">
+  <circle cx="100" cy="18" r="10" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
+  <path d="M100 28C70 28 54 50 54 84v38c0 14-14 22-24 34h140c-10-12-24-20-24-34V84c0-34-16-56-46-56z" fill="${C.amarillo}" stroke="${C.marino}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M75 57c-6 10-8 22-8 36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+  <rect x="22" y="152" width="156" height="20" rx="10" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
+  <circle cx="100" cy="183" r="12" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
+</svg>`;
+const ONDAS = `<svg viewBox="0 0 100 200"><path d="M18 62q20 38 0 76" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/><path d="M48 34q36 66 0 132" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/></svg>`;
+escena(F(8).i - 0.25, D + 1, (el) => {
+  const izq = hoja(el, 'apo-3', 500), der = hoja(el, 'apo-6', 500);
+  const ondaI = dibujo(el, ONDAS, 100, 200), ondaD = dibujo(el, ONDAS, 100, 200);
+  const campana = dibujo(el, CAMPANA, 270);
+  campana.style.transformOrigin = '50% 9%'; // cuelga del aro: crece y se balancea desde ahí
+  const aviso = crea('div', 'abs', campana, '1');
+  Object.assign(aviso.style, { left: '0', top: '0', width: '100px', height: '100px', boxSizing: 'border-box', borderRadius: '50%', background: 'var(--coral)', color: '#fff', border: '6px solid #fff', font: "900 60px/88px 'Outfit', sans-serif", textAlign: 'center', boxShadow: 'var(--sombra)' });
+  const sigue = crea('div', 'pastilla', el, `<img src="recursos/simbolo.svg" style="width:60px;height:60px" alt=""><span>Síguenos: @ideducando</span>`);
+  Object.assign(sigue.style, { background: 'var(--morado-t)', border: '5px solid var(--morado)', fontSize: '42px' });
+  const onda = crea('div', 'onda', el), dedo = crea('div', 'dedo', el);
+  onda.style.left = dedo.style.left = '578px'; onda.style.top = dedo.style.top = '168px';
+  const portada = hoja(el, 'apo-1', 500);
+  const conf = confeti(el);
+  const ALTO = Math.round(500 * 1.414);
+  const tFel = T(8, 'felices'), tSeg = T(9, 'seguirnos'), tDal = T(9, 'darle'), tCam = T(9, 'campanita');
+  return (t, a, b) => {
+    const bucle = suave(prog(t, D - 0.6, 0.5));
+    const fuera = 1 - bucle;
+    const si = sale(t, a + 0.15, 0.5), sd = sale(t, a + 0.3, 0.5);
+    pon(izq, { x: 110, y: 172, s: 0.36 * si.s, o: si.o * fuera, r: -8 });
+    pon(der, { x: 470, y: 172, s: 0.36 * sd.s, o: sd.o * fuera, r: 8 });
+    const base = { x: 290, y: 146, s: 0.4, r: 0 };
+    // la campana: entra colgada, se encoge un poco con el toque y suena (balanceo que se apaga)
+    const dt = t - tCam;
+    const toque = Math.sin(Math.PI * prog(t, tDal, 0.25));
+    const balanceo = dt > 0 ? 16 * Math.exp(-1.5 * dt) * Math.sin(dt * 13) : 0;
+    const ca = sale(t, a + 0.15, 0.5);
+    pon(campana, { x: 405, y: 10, s: ca.s * (1 - 0.05 * toque), o: ca.o * fuera, r: 2 * Math.sin(t * 2) + balanceo });
+    const av = sale(t, tCam + 0.08, 0.4);
+    pon(aviso, { x: 150, y: 4, s: av.s, o: av.o * fuera });
+    const ciclo = dt > 0 ? (dt / 0.5) % 1 : 0;
+    const oo = dt > 0 && dt < 1.5 ? salida(1 - ciclo) * fuera : 0;
+    const so = 0.8 + 0.35 * ciclo;
+    pon(ondaD, { x: 692, y: 40, s: so, o: oo });
+    pon(ondaI, { x: 288, y: 40, sx: -so, sy: so, o: oo });
+    // el dedo toca la campana en «darle»
+    const pT = prog(t, tDal, 0.5);
+    pon(onda, { s: mezcla(0.6, 3.2, salida(pT)), o: pT > 0 && pT < 1 ? 1 - pT : 0 });
+    pon(dedo, { s: mezcla(1.25, 0.9, salida(prog(t, tDal - 0.2, 0.2))), o: t > tDal - 0.2 && t < tDal + 0.5 ? 1 : 0 });
+    const sg = sale(t, tSeg - 0.05, 0.42);
+    pon(sigue, { x: 240, y: 700, s: sg.s, o: sg.o * fuera, r: -1.2 });
+    pintaConfeti(conf, t, tFel - 0.1);
+    // la portada entra en el centro y, al final, crece hasta su sitio del primer fotograma. La escena crece un 3,5 %
+    // mientras dura (desde el centro, 540 × 450): se compensa para casar con el fotograma 0
+    const sp = sale(t, a + 0.05, 0.5);
+    const z = mezcla(1, 1.035, prog(t, a, Math.max(1, b - a)));
+    const xFin = 540 + (POS_PORTADA.x + 250 - 540) / z - 250;
+    const yFin = 450 + (POS_PORTADA.y + ALTO / 2 - 450) / z - ALTO / 2;
+    pon(portada, {
+      x: mezcla(base.x, xFin, bucle),
+      y: mezcla(base.y, yFin, bucle),
+      s: mezcla(base.s * sp.s, 1 / z, bucle),
+      o: bucle > 0 ? 1 : sp.o,
+      r: mezcla(base.r, POS_PORTADA.r, bucle),
+    });
+  };
+});
+
+arranca();
+</script>
+</body>
+</html>
