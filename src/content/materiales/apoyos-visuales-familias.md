@@ -51,6 +51,7 @@ fuentes:
 autoria: "Equipo IdEducando"
 licencia: "CC BY-NC-SA 4.0"
 fecha: 2026-11-17
+novedad: 2026-12-23
 destacado: false
 borrador: false
 montaje_pdf: false
