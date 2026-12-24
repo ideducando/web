@@ -217,6 +217,8 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
    primer segundo: tiene que sonar la música (unos -18 LUFS).
 2. Manda la copia ligera a José con `SendUserFile` (`display: render`). Notion no admite archivos de más de
    5 MiB (megabytes binarios), así que el vídeo nunca va a Notion.
+   **Antes de publicar, pasa por el grupo** (Lilia, 23/12/2026): José manda al grupo de WhatsApp del equipo el vídeo,
+   el texto del post y la fecha. No se programa ni se publica nada sin que lo hayan visto.
 3. En Notion, en «Redes: plan y publicaciones» (`4294efdd3bef81409222dba277be5d57`): el texto del post, el texto
    alternativo (lo que se ve, escena a escena), los hashtags y la fecha propuesta. Como mucho 5 hashtags: es lo
    que pone la ayuda de Metricool para Instagram.
@@ -239,7 +241,7 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
 | «Fiestas sin sobresaltos» | v1 a v4 (09/12): v2, la versión de pago con RORESMO; v3, presenta RORESMO; v4, ya a la venta | La historia social, la agenda, el plan de descanso y las tarjetas de la fiesta del cole, con pictogramas 3D propios; al final, los precios y cómo comprarlo en el móvil. 73 s. Ejemplo (v4) en `ejemplos/fiestas-sin-sobresaltos`, con `capturar-local.cjs`. |
 | «Carta de deseos en mayúsculas» | v1 (17/12) | La carta de deseos, ahora también en mayúsculas y en su propio documento, «pensando en todos». Enseña las dos portadas y la tarjeta «al parque» junto a «AL PARQUE». 45,6 s: la voz duraba 40 s y se le añadió medio segundo de silencio entre algunas frases (en los silencios de la toma, sin tocar las palabras) para llegar a 45 s. Ejemplo en `ejemplos/carta-de-deseos-mayusculas`. |
 | «Navidad» | v1, v2 y v3 (20/12; v2: los dibujos en 3D; v3: la voz de Marta). Sale la v3 el jueves 24/12 a las 10:00, programada en Metricool y con la etiqueta de IA | La felicitación de Navidad que pidió Carlos: el árbol con el símbolo de la marca en la punta y la nieve, el año 2026, la carta de deseos en las clases y en las casas, las gracias a familias y docentes, el descanso en familia y la vuelta en enero con material nuevo. Enseña las dos portadas de la carta de deseos, con el crédito de ARASAAC en el texto del post; ideducando.es sale en el cierre sin leerlo. 45,4 s: la voz duraba 35,5 s (dos tomas de 313 créditos) y se alargaron los silencios entre frases, en los propios silencios de la toma, hasta 1,2 a 1,5 s. El último fotograma vuelve al primero con la nieve y las bolas en su sitio: cada copo cae un número entero de veces en D. En la v2, los dibujos son imágenes 3D (ver abajo), con la bombilla 3D de la marca en la punta del árbol y en el lema. La v3 tiene las mismas escenas con la voz de Marta: 45,2 s. Ejemplo en `ejemplos/navidad` (las escenas y el guion de la v2 y la v3 son los mismos). |
-| «Apoyos visuales en casa» | v1 (22/12). Sale el miércoles 23/12, el día que el material sale en la web | La guía para familias: en vacaciones se pasa más tiempo en casa (idea de Lilia). Enseña la portada y las páginas del PDF (las tres plantillas y las dos hojas de tarjetas) y monta el tablero «Primero y después» con las tarjetas «Me visto» y «Parque», recortadas del PDF. Crédito de ARASAAC en el texto del post. Voz clonada de Marta: toma 1 de dos de 308 créditos, con los silencios entre frases alargados (de 0,3 a 1,1 s a de 0,7 a 1,5 s), de 40,2 a 45,2 s. 48,5 s con la música. Ejemplo en `ejemplos/apoyos-visuales`. |
+| «Apoyos visuales en casa» | v1 (22/12), publicada el 23/12 y eliminada el 24/12. v2 (24/12: un ejemplo de cada plantilla) | La guía para familias: en vacaciones se pasa más tiempo en casa (idea de Lilia). Enseña la portada y las páginas del PDF, y tarjetas recortadas del PDF en el hueco de cada plantilla: «Me visto» y «Parque» en «Primero y después», tres pasos en «Mi mañana», y «Pelota» y «Pompas» en «Elijo». Crédito de ARASAAC en el texto del post. Voz clonada de Marta: la toma 2 de dos de 338 créditos, con la frase de «Primero y después» de la toma 1, donde «vestirse» se oía mejor, y los silencios entre frases alargados. 50,7 s con la música. Ejemplo (v2) en `ejemplos/apoyos-visuales`. |
 
 - 02/12: «no le has puesto ninguna música de fondo» → todos los reels llevan `musica-1.mp3`.
 - 02/12: «La canción suena muy bajo y al principio no se escucha nada» → los niveles de `mezclar.py`: unos 10 dB
@@ -271,6 +273,10 @@ menos de 10 MB (si no, baja `LIGERO_KBPS`).
   llevan esa etiqueta (ver «Reglas de contenido»).
 - 22/12 («Apoyos visuales en casa»): «Sí, haz el vídeo de apoyos visuales» (José), con el guion del 21/12 y la voz
   de Marta → sale el 23/12 con el material, en Instagram y con la etiqueta de IA.
+- 24/12 («Apoyos visuales en casa», v2): Lilia y Marta pidieron quitar «Elegid una plantilla y usadla siempre igual»,
+  porque las tres plantillas son materiales complementarios, y poner un ejemplo de cada una → guion y texto nuevos,
+  aprobados en el grupo. En Instagram se puede cambiar el texto de un reel publicado, pero no el vídeo: se sube otro. El
+  viejo se archiva desde la app del móvil (desde el navegador solo se puede eliminar); José eligió eliminarlo.
 - 09/12 («Fiestas sin sobresaltos»): «no es gratis, va con RORESMO… Ese material no debe llevar Arasaac» (v2) → el
   reel enseña la versión de pago: ni ARASAAC, ni «gratis», ni su crédito en el post. En la v3, José decidió nombrar
   RORESMO en este reel. En la v4, «ponerlo como que ya está disponible en nuestra tienda» y «la ruta de cómo tienen
