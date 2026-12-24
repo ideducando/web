@@ -16,12 +16,11 @@
 <script src="datos.js"></script>
 <script src="biblioteca.js"></script>
 <script>
-// Reel «Apoyos visuales en casa» (José, 22/12/2026). 10 frases y 9 escenas, 45 s de voz (toma 1 de la voz de Marta,
-// con los silencios entre frases alargados a 1,2 a 1,5 s en los propios silencios de la toma).
-// Enseña la portada y las páginas del PDF publicado en la web (recursos/apo-N.jpg, con pdftoppm a 1400 px desde
-// public/descargas/apoyos-visuales-familias.pdf) y las tarjetas «Me visto» y «Parque» de las páginas 6 y 7
-// (recursos/visto.png y parque.png, recortadas a 2800 px). Llevan pictogramas de ARASAAC: el texto del post lleva su
-// crédito. No habla del montaje ni de precios.
+// Reel «Apoyos visuales en casa», v2 (24/12/2026): un ejemplo de uso de cada plantilla (Lilia y Marta). 11 frases y 10
+// escenas. Enseña la portada y las páginas del PDF publicado en la web (recursos/apo-N.jpg, con pdftoppm a 1400 px, y
+// grande-4.jpg y grande-5.jpg a 200 ppp, desde public/descargas/apoyos-visuales-familias.pdf) y seis tarjetas de las
+// páginas 6 y 7, recortadas a 340 ppp. Llevan pictogramas de ARASAAC: el texto del post lleva su crédito. No habla del
+// montaje ni de precios.
 
 // Una página del PDF como hoja de papel (ancho en px; el A4 mide 1 × 1,414). nombre: «apo-1», «apo-3»…
 function hoja(padre, nombre, ancho, apaisada = false) {
@@ -132,38 +131,37 @@ escena(F(2).i - 0.25, F(2).f + 0.3, (el) => {
   };
 });
 
-// 4. Tres plantillas (páginas 3, 4 y 5) y, al decir «40», las tarjetas de casa (páginas 6 y 7)
+// 4. 40 tarjetas (páginas 6 y 7) y, al decir «tres», las plantillas (páginas 3, 4 y 5), que se complementan
 escena(F(3).i - 0.25, F(3).f + 0.3, (el) => {
-  const plantillas = [hoja(el, 'apo-3', 280), hoja(el, 'apo-4', 400, true), hoja(el, 'apo-5', 400, true)];
-  const tres = pastilla(el, '<span>3 plantillas</span>', 'var(--amarillo)', 46);
   const tarjetas = [hoja(el, 'apo-6', 300), hoja(el, 'apo-7', 300)];
   const num = crea('div', 'titular', el, '40'); num.style.fontSize = '200px';
   const lab = pastilla(el, '<span>tarjetas de casa</span>', 'var(--verde-t)', 44, 'var(--verde)');
-  const tTre = T(3, 'tres'), t40 = T(3, '40'), tTar = T(3, 'tarjetas');
+  const plantillas = [hoja(el, 'apo-3', 290), hoja(el, 'apo-4', 420, true), hoja(el, 'apo-5', 420, true)];
+  const tres = pastilla(el, '<span>3 plantillas</span>', 'var(--amarillo)', 48);
+  const comp = pastilla(el, `${SVG.check}<span>Se complementan</span>`, 'var(--verde-t)', 46, 'var(--verde)');
+  const t40 = T(3, '40'), tTar = T(3, 'tarjetas'), tTre = T(3, 'tres'), tCom = T(3, 'complementan');
   return (t) => {
-    const fuera = 1 - suave(prog(t, t40 - 0.4, 0.35));
-    plantillas.forEach((h, k) => {
-      const s = sale(t, tTre - 0.05 + k * 0.18, 0.45);
-      pon(h, { x: [70, 350, 620][k], y: [140, 90, 390][k], s: s.s, o: s.o * fuera, r: [-4, 2, -2][k] });
-    });
-    const st = sale(t, tTre - 0.1);
-    pon(tres, { x: 80, y: 610, s: st.s, o: st.o * fuera, r: -2 });
-    tarjetas.forEach((h, k) => pon(h, { x: [190, 570][k], y: 100, ...sale(t, t40 - 0.2 + k * 0.15, 0.45), r: [-5, 5][k] }));
-    pon(num, { x: 420, y: 545, ...sale(t, t40 - 0.1, 0.5), r: -3 });
-    pon(lab, { x: 330, y: 755, ...sale(t, tTar - 0.05), r: 2 });
+    const fuera = 1 - suave(prog(t, tTre - 0.3, 0.3));
+    tarjetas.forEach((h, k) => { const s = sale(t, t40 - 0.35 + k * 0.12, 0.42); pon(h, { x: [190, 570][k], y: 100, s: s.s, o: s.o * fuera, r: [-5, 5][k] }); });
+    const sn = sale(t, t40 - 0.15, 0.45), sl = sale(t, tTar - 0.05);
+    pon(num, { x: 420, y: 545, s: sn.s, o: sn.o * fuera, r: -3 });
+    pon(lab, { x: 330, y: 755, s: sl.s, o: sl.o * fuera, r: 2 });
+    plantillas.forEach((h, k) => pon(h, { x: [70, 400, 560][k], y: [150, 95, 400][k], ...sale(t, tTre - 0.05 + k * 0.16, 0.45), r: [-4, 2, -2][k] }));
+    pon(tres, { x: 90, y: 15, ...sale(t, tTre - 0.05), r: -2 });
+    pon(comp, { x: 290, y: 745, ...sale(t, tCom - 0.1), r: 1.5 });
   };
 });
 
-// 5. Antes de salir: primero, vestirse; después, al parque. El tablero «Primero y después» con sus dos tarjetas
+// 5. «Primero y después»: primero, vestirse; después, al parque. El tablero con sus dos tarjetas
 escena(F(4).i - 0.25, F(4).f + 0.3, (el) => {
-  const salir = pastilla(el, `${ICONOS.mochila}<span>Antes de salir</span>`, 'var(--amarillo)', 46);
+  const nombre = pastilla(el, '<span>Primero y después</span>', 'var(--amarillo)', 50);
   const pPri = panel(el, 'Primero', 'var(--verde-t)', 'var(--verde)');
   const pDes = panel(el, 'Después', 'var(--azul-t)', 'var(--azul)');
   const flecha = dibujo(el, FLECHA, 110, 74);
   const visto = recorte(el, 'recursos/visto.png', 300), parque = recorte(el, 'recursos/parque.png', 300);
-  const tSal = T(4, 'salir'), tVes = T(4, 'vestirse'), tDes = T(4, 'despues'), tPar = T(4, 'parque');
+  const tNom = T(4, 'primero'), tVes = T(4, 'vestirse'), tDes = T(4, 'despues', tVes), tPar = T(4, 'parque');
   return (t, a) => {
-    pon(salir, { x: 300, y: 0, ...sale(t, tSal - 0.25), r: -2 });
+    pon(nombre, { x: 285, y: 0, ...sale(t, tNom - 0.15), r: -2 });
     pon(pPri, { x: 60, y: 150, ...sale(t, a + 0.1, 0.45) });
     pon(pDes, { x: 600, y: 150, ...sale(t, a + 0.25, 0.45) });
     pon(flecha, { x: 485, y: 420, ...sale(t, tDes - 0.3) });
@@ -174,29 +172,77 @@ escena(F(4).i - 0.25, F(4).f + 0.3, (el) => {
   };
 });
 
-// 6. Elegid una plantilla y usadla siempre igual: «Mi mañana» colgada, de día y de noche
+// Un trozo ampliado de una plantilla apaisada: la página mide 900 unidades de ancho; x0 e y0 son la esquina que se ve.
+function trozo(padre, src, esc, x0, y0, ancho, alto) {
+  const v = crea('div', 'abs', padre);
+  Object.assign(v.style, { width: `${Math.round(ancho * esc)}px`, height: `${Math.round(alto * esc)}px`, background: '#fff', borderRadius: '26px', boxShadow: 'var(--sombra)', overflow: 'hidden' });
+  const img = crea('img', 'abs', v); img.src = `recursos/${src}.jpg`; img.alt = '';
+  Object.assign(img.style, { width: `${900 * esc}px`, left: `${-x0 * esc}px`, top: `${-y0 * esc}px`, maxWidth: 'none' });
+  return v;
+}
+// Una tarjeta del PDF sobre un hueco de la plantilla (lado en px).
+function ficha(padre, nombre, lado) {
+  const c = crea('div', 'abs', padre);
+  Object.assign(c.style, { width: `${lado}px`, height: `${lado}px`, background: '#fff', borderRadius: '26px', boxShadow: '0 8px 20px rgb(30 43 85 / .28)', padding: '6px', boxSizing: 'border-box' });
+  const img = crea('img', '', c); img.src = `recursos/${nombre}.png`; img.alt = '';
+  Object.assign(img.style, { width: '100%', display: 'block', borderRadius: '20px' });
+  return c;
+}
+
+// 6. «Mi mañana»: me visto, desayuno y me lavo los dientes, cada tarjeta en su hueco y en su orden
 escena(F(5).i - 0.25, F(5).f + 0.3, (el) => {
-  const plantilla = hoja(el, 'apo-4', 640, true);
-  const una = pastilla(el, '<span>Una plantilla</span>', 'var(--amarillo)', 46);
-  const igual = pastilla(el, `${SVG.check}<span>Siempre igual</span>`, 'var(--verde-t)', 48, 'var(--verde)');
-  const sol = dibujo(el, ICONOS.sol, 120), luna = dibujo(el, ICONOS.luna, 110);
-  const tEle = T(5, 'elegid'), tPla = T(5, 'plantilla'), tSie = T(5, 'siempre');
-  return (t) => {
-    pon(plantilla, { x: 220, y: 170, ...sale(t, tEle - 0.15, 0.45), r: -1 });
-    pon(una, { x: 80, y: 40, ...sale(t, tPla - 0.15), r: -3 });
-    pon(igual, { x: 500, y: 690, ...sale(t, tSie - 0.15), r: 2 });
-    pon(sol, { x: 80, y: 650 + flota(t, 0), ...sale(t, tSie), r: t * 20 });
-    pon(luna, { x: 890, y: 50 + flota(t, 1), ...sale(t, tSie + 0.15) });
+  const E = 1.86, X0 = 22, Y0 = 34;
+  const tabla = trozo(el, 'grande-4', E, X0, Y0, 512, 330);
+  const nombre = pastilla(el, '<span>Mi mañana</span>', 'var(--amarillo)', 50);
+  const orden = pastilla(el, `${SVG.check}<span>Cada paso en su orden</span>`, 'var(--verde-t)', 46, 'var(--verde)');
+  const LADO = 234;
+  const fichas = ['visto2', 'desayuno', 'dientes'].map((n) => ficha(tabla, n, LADO));
+  const centros = [118.5, 285.5, 452.5].map((c) => (c - X0) * E - LADO / 2 + 5), yF = (223.5 - Y0) * E - LADO / 2 + 8; // los números quedan a la vista
+  const tNom = T(5, 'manana'), tF = [T(5, 'visto'), T(5, 'desayuno'), T(5, 'dientes') - 0.45], tOrd = T(5, 'orden');
+  return (t, a) => {
+    pon(nombre, { x: 380, y: 0, ...sale(t, tNom - 0.15), r: -2 });
+    pon(tabla, { x: 64, y: 118, ...sale(t, a + 0.1, 0.45) });
+    fichas.forEach((f, k) => { const g = suave(prog(t, tF[k] - 0.25, 0.4)); pon(f, { x: centros[k], y: mezcla(yF - 40, yF, g), ...sale(t, tF[k] - 0.25, 0.4), r: mezcla(-10, 0, g) }); });
+    pon(orden, { x: 235, y: 775, ...sale(t, tOrd - 0.35), r: 1.5 });
   };
 });
 
-// 7. La tienes en ideducando.es: el botón, la portada y la plantilla «Primero y después»
+// 7. «Elijo»: ¿pelota o pompas? Las dos tarjetas arriba y la elegida baja a «Quiero»
 escena(F(6).i - 0.25, F(6).f + 0.3, (el) => {
+  const E = 1.72, X0 = 222, Y0 = 106;
+  const tabla = trozo(el, 'grande-5', E, X0, Y0, 456, 424);
+  const nombre = pastilla(el, '<span>Elijo</span>', 'var(--amarillo)', 50);
+  const tapa = crea('div', 'abs', tabla); // el rótulo «Quiero» de la página queda cortado: lo lleva la pastilla
+  Object.assign(tapa.style, { left: '0', top: `${(385 - Y0) * E}px`, width: `${(352 - X0) * E}px`, height: `${90 * E}px`, background: '#fff' });
+  const tapaD = crea('div', 'abs', tabla); // y la nota de la derecha, que no cabe
+  Object.assign(tapaD.style, { left: `${(585 - X0) * E}px`, top: `${(400 - Y0) * E}px`, width: `${95 * E}px`, height: `${60 * E}px`, background: '#fff' });
+  const aro = crea('div', 'abs', tabla);
+  const LADO = 262, G = 300;
+  Object.assign(aro.style, { width: `${G}px`, height: `${G}px`, borderRadius: '34px', boxShadow: '0 0 0 12px var(--amarillo)', boxSizing: 'border-box' });
+  const pelota = ficha(tabla, 'pelota', LADO), pompas = ficha(tabla, 'pompas', LADO);
+  const quiero = pastilla(el, `${MAS.corazon}<span>Quiero</span>`, 'var(--verde-t)', 48, 'var(--verde)');
+  const pos = (cx, cy, l) => ({ x: (cx - X0) * E - l / 2, y: (cy - Y0) * E - l / 2 });
+  const pPel = pos(343, 220, LADO), pPom = pos(557, 220, LADO), pQui = pos(450, 429, LADO), pAro = pos(450, 429, G);
+  const tNom = T(6, 'elijo'), tPel = T(6, 'pelota'), tPom = T(6, 'pompas'), tBaj = T(6, 'baja'), tQui = T(6, 'quiero');
+  return (t, a) => {
+    pon(nombre, { x: 445, y: 0, ...sale(t, tNom - 0.15), r: -2 });
+    pon(tabla, { x: 148, y: 112, ...sale(t, a + 0.1, 0.45) });
+    const g1 = suave(prog(t, tPel - 0.25, 0.4)), g2 = suave(prog(t, tPom - 0.25, 0.4)), b = suave(prog(t, tBaj - 0.05, 0.6));
+    pon(pelota, { ...pPel, ...sale(t, tPel - 0.25, 0.4), r: mezcla(-10, 0, g1) });
+    pon(pompas, { x: mezcla(pPom.x, pQui.x, b), y: mezcla(pPom.y, pQui.y, b), ...sale(t, tPom - 0.25, 0.4), r: mezcla(10, 0, g2) + 8 * Math.sin(Math.PI * b) });
+    const q = prog(t, tQui - 0.05, 0.3);
+    pon(aro, { ...pAro, s: 1 + 0.05 * Math.sin(Math.PI * prog(t, tQui - 0.05, 0.6)), o: q });
+    pon(quiero, { x: 90, y: 605, ...sale(t, tQui - 0.15), r: -3 });
+  };
+});
+
+// 8. La tenéis en ideducando.es: el botón, la portada y la plantilla «Primero y después»
+escena(F(7).i - 0.25, F(7).f + 0.3, (el) => {
   const boton = crea('div', 'pastilla', el, `${SVG.descarga}<span>ideducando.es</span>`);
   Object.assign(boton.style, { background: 'var(--azul)', color: '#fff', font: "900 78px/1 'Outfit', sans-serif", padding: '30px 54px' });
   boton.querySelector('svg').style.cssText = 'width:80px;height:80px';
   const portada = hoja(el, 'apo-1', 360), pyd = hoja(el, 'apo-3', 300);
-  const tTie = T(6, 'tienes'), tUrl = T(6, 'ideducando');
+  const tTie = T(7, 'teneis'), tUrl = T(7, 'ideducando');
   return (t, a) => {
     const bo = aparece(t, tTie - 0.15, 0.45);
     const pulso = t > tUrl ? 1 + 0.04 * Math.sin((t - tUrl) * 6) : 1;
@@ -206,14 +252,14 @@ escena(F(6).i - 0.25, F(6).f + 0.3, (el) => {
   };
 });
 
-// 8. El lema
-escena(F(7).i - 0.25, F(7).f + 0.45, (el) => {
+// 9. El lema
+escena(F(8).i - 0.25, F(8).f + 0.45, (el) => {
   const rayos = crea('div', 'abs', el);
   Object.assign(rayos.style, { width: '640px', height: '640px', left: '220px', top: '0px', borderRadius: '50%', background: 'repeating-conic-gradient(from 0deg, rgb(246 193 46 / .35) 0 10deg, transparent 10deg 30deg)' });
   const bombilla = crea('img', 'abs', el); bombilla.src = 'recursos/simbolo.svg'; bombilla.style.cssText = 'width:330px;height:330px;left:375px;top:150px';
   const lema = crea('div', 'lema', el, '<span>Cada peque,</span><br><span>una idea.</span>');
   const [l1, l2] = lema.querySelectorAll('span');
-  const t1 = T(7, 'cada'), t2 = T(7, 'una');
+  const t1 = T(8, 'cada'), t2 = T(8, 'una');
   return (t, a) => {
     pon(rayos, { r: t * 18, s: aparece(t, a, 0.6) });
     pon(bombilla, { s: aparece(t, a + 0.05, 0.5), r: Math.sin(t * 3) * 3 });
@@ -222,7 +268,7 @@ escena(F(7).i - 0.25, F(7).f + 0.45, (el) => {
   };
 });
 
-// 9. ¡Felices fiestas! y la campanita: confeti, la portada en el centro y dos páginas a los lados. El dedo toca la
+// 10. ¡Felices fiestas! y la campanita: confeti, la portada en el centro y dos páginas a los lados. El dedo toca la
 // campana, suena y sale el aviso. En los últimos 0,6 s todo se va menos la portada, que crece hasta su sitio del
 // primer fotograma: el reel se ve en bucle.
 const CAMPANA = `<svg viewBox="0 0 200 200">
@@ -233,7 +279,7 @@ const CAMPANA = `<svg viewBox="0 0 200 200">
   <circle cx="100" cy="183" r="12" fill="${C.naranja}" stroke="${C.marino}" stroke-width="6"/>
 </svg>`;
 const ONDAS = `<svg viewBox="0 0 100 200"><path d="M18 62q20 38 0 76" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/><path d="M48 34q36 66 0 132" fill="none" stroke="${C.azul}" stroke-width="10" stroke-linecap="round"/></svg>`;
-escena(F(8).i - 0.25, D + 1, (el) => {
+escena(F(9).i - 0.25, D + 1, (el) => {
   const izq = hoja(el, 'apo-3', 500), der = hoja(el, 'apo-6', 500);
   const ondaI = dibujo(el, ONDAS, 100, 200), ondaD = dibujo(el, ONDAS, 100, 200);
   const campana = dibujo(el, CAMPANA, 270);
@@ -247,7 +293,7 @@ escena(F(8).i - 0.25, D + 1, (el) => {
   const portada = hoja(el, 'apo-1', 500);
   const conf = confeti(el);
   const ALTO = Math.round(500 * 1.414);
-  const tFel = T(8, 'felices'), tSeg = T(9, 'seguirnos'), tDal = T(9, 'darle'), tCam = T(9, 'campanita');
+  const tFel = T(9, 'felices'), tSeg = T(10, 'seguirnos'), tDal = T(10, 'darle'), tCam = T(10, 'campanita');
   return (t, a, b) => {
     const bucle = suave(prog(t, D - 0.6, 0.5));
     const fuera = 1 - bucle;

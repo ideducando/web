@@ -22,16 +22,16 @@ necesitas:
   - "Tijeras e impresora, mejor a color"
 imprimir:
   - "Páginas 3 a 7: en cartulina, a color y al 100 % («Tamaño real»). La 4 y la 5 son apaisadas: la impresora las gira sola."
-  - "Para empezar, basta la plantilla que vais a usar y las tarjetas de las páginas 6 y 7."
+  - "Si empezáis por una plantilla, basta con esa y con las tarjetas de las páginas 6 y 7."
   - "Páginas 2 y 8: en pantalla o en folio, para leerlas con calma."
 pasos:
-  - "Elegid una sola plantilla para empezar e imprímela con las tarjetas."
+  - "Imprime las plantillas y las tarjetas. Las tres plantillas se complementan; si es vuestra primera vez, empezad a usarlas de una en una."
   - "Antes de plastificar, dibuja o pega una foto en las tarjetas en blanco, si las usáis."
   - "Recorta las piezas y las tarjetas por la línea de puntos. La hoja de «Primero y después» se corta por la mitad."
   - "Plastifica con 5 mm entre pieza y pieza y recorta con 3 mm de plástico alrededor."
   - "Pega velcro rugoso en cada círculo gris de las plantillas y suave detrás de cada tarjeta."
-  - "Cuelga la plantilla a la altura de sus ojos, siempre en el mismo sitio, con masilla adhesiva."
-resultado: "la plantilla que elijáis, lista para usar, y 40 tarjetas de rutinas de casa con su velcro"
+  - "Cuelga las plantillas a la altura de sus ojos, siempre en el mismo sitio, con masilla adhesiva."
+resultado: "las tres plantillas, listas para usar, y 40 tarjetas de rutinas de casa con su velcro"
 cuidados:
   - "El velcro y las tarjetas son piezas pequeñas: lejos de quien todavía se lleva cosas a la boca."
   - "Guardad las tarjetas que no uséis en el sobre, para que no se pierdan."
@@ -75,10 +75,10 @@ Esta guía es para las familias, sobre todo de peques con TRASTORNO DEL ESPECTRO
 ## Cómo usarlo
 
 1. Leed la guía con calma: es una sola página.
-2. Elegid un solo apoyo, para el momento que más cuesta en casa.
-3. Imprimid esa plantilla y las tarjetas, y montadlas como explica «Cómo montarlo».
-4. Usadlo cada día, justo antes de ese momento, siempre igual.
-5. Probadlo unas semanas antes de añadir otro. Contadle al cole qué usáis en casa.
+2. Cada plantilla ayuda en un momento: «Primero y después», para dejar algo que le gusta; «Mi mañana», para vestirse y salir a tiempo; «Elijo», para pedir algo o decidir qué hacer.
+3. Imprimid las plantillas y las tarjetas, y montadlas como explica «Cómo montarlo».
+4. Usadlas cada día, justo antes de cada momento. La misma tarjeta, para lo mismo.
+5. Si es vuestra primera vez, empezad por una y añadid las otras poco a poco. Contadle al cole qué usáis en casa.
 
 ## Lo que dicen las fuentes
 
