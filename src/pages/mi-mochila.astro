@@ -118,6 +118,14 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material para acompa
                   : 'Escríbelo bien: te mandamos ahí los enlaces para descargar.'
               }
             </p>
+            {/* Si lo de detrás de la @ parece mal escrito («gamil.com»), se pregunta antes de enviar (Carlos, 22/12/2026). */}
+            <div class="sugerencia" data-mochila-sugerencia hidden>
+              <p class="sugerencia__texto" data-mochila-sugerencia-texto role="alert" tabindex="-1"></p>
+              <div class="sugerencia__botones" data-mochila-sugerencia-botones>
+                <button type="button" class="boton boton--principal" data-mochila-sugerencia-si>Sí, corregir</button>
+                <button type="button" class="boton boton--secundario" data-mochila-sugerencia-no>No, está bien</button>
+              </div>
+            </div>
           </div>
 
           <div class="trampa" aria-hidden="true">
@@ -287,6 +295,7 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material para acompa
 <script>
   import { alCambiarMochila, anadirAMochila, leerMochila, quitarDeMochila, vaciarMochila } from '../scripts/mochila';
   import { crearZip } from '../scripts/zip';
+  import { sugerirCorreo } from '../lib/correo-mal-escrito.mjs';
   import { formatoPeso } from '../lib/peso';
   import { contar } from '../lib/visitas';
 
@@ -493,11 +502,64 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material para acompa
     campo.select();
   });
 
+  // «¿Querías decir…?»: se mira al salir del campo y, si sigue sin contestar, al pulsar «Enviar a mi correo». Todo pasa
+  // en el navegador y nunca impide enviar: con «No, está bien», el correo se queda como está.
+  const campoCorreo = formulario.querySelector<HTMLInputElement>('#mochila-correo')!;
+  const botonEnviar = formulario.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const sugerencia = $('[data-mochila-sugerencia]');
+  const sugerenciaTexto = $('[data-mochila-sugerencia-texto]');
+  const sugerenciaBotones = $('[data-mochila-sugerencia-botones]');
+  const sugerenciaSi = $<HTMLButtonElement>('[data-mochila-sugerencia-si]');
+  const sugerenciaNo = $<HTMLButtonElement>('[data-mochila-sugerencia-no]');
+  let correoPropuesto = '';
+  let correoDadoPorBueno = '';
+  let queriaEnviar = false;
+
+  function escribirSugerencia(antes: string, correo: string, despues: string) {
+    const fuerte = document.createElement('strong');
+    fuerte.textContent = correo;
+    sugerenciaTexto.replaceChildren(antes, fuerte, despues);
+  }
+
+  /** Pregunta si el correo parece mal escrito. Devuelve true si hay algo que contestar. */
+  function preguntarPorElCorreo(alEnviar: boolean) {
+    const correo = campoCorreo.value.trim();
+    correoPropuesto = correo === correoDadoPorBueno ? '' : sugerirCorreo(correo);
+    sugerencia.hidden = !correoPropuesto;
+    if (!correoPropuesto) return false;
+    queriaEnviar = alEnviar;
+    sugerenciaSi.textContent = alEnviar ? 'Sí, corregir y enviar' : 'Sí, corregir';
+    sugerenciaNo.textContent = alEnviar ? 'No, enviar así' : 'No, está bien';
+    sugerenciaBotones.hidden = false;
+    escribirSugerencia('¿Querías decir ', correoPropuesto, '?');
+    if (alEnviar) sugerenciaTexto.focus();
+    return true;
+  }
+
+  function darPorBueno(correo: string) {
+    campoCorreo.value = correo;
+    correoDadoPorBueno = correo;
+    if (queriaEnviar) {
+      sugerencia.hidden = true;
+      botonEnviar.click();
+      return;
+    }
+    sugerenciaBotones.hidden = true;
+    escribirSugerencia('De acuerdo: te lo mandaremos a ', correo, '.');
+    sugerenciaTexto.focus();
+  }
+
+  campoCorreo.addEventListener('change', () => preguntarPorElCorreo(false));
+  campoCorreo.addEventListener('input', () => (sugerencia.hidden = true));
+  sugerenciaSi.addEventListener('click', () => darPorBueno(correoPropuesto));
+  sugerenciaNo.addEventListener('click', () => darPorBueno(campoCorreo.value.trim()));
+
   formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     error.hidden = true;
     const datos = new FormData(formulario);
     if (String(datos.get('sitio_web') ?? '').trim()) return; // Lo rellenó un robot.
+    if (preguntarPorElCorreo(true)) return;
     const materiales = elegidos();
     if (!materiales.length) return;
     datos.delete('sitio_web');
@@ -788,6 +850,35 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`Material para acompa
     margin: 0;
     font-size: 0.92rem;
     color: var(--texto-suave);
+  }
+
+  .sugerencia {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+    padding: 0.8rem 0.9rem;
+    border: 2px solid var(--azul);
+    border-radius: var(--radio-pequeno);
+    background: var(--azul-tinte);
+  }
+
+  .sugerencia__texto {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sugerencia__texto:focus {
+    outline: none;
+  }
+
+  .sugerencia__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sugerencia__botones .boton {
+    padding-inline: 1rem;
   }
 
   .campo__error {
