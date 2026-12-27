@@ -1,7 +1,7 @@
 ---
 titulo: "Licencias y créditos"
 entradilla: "Todos nuestros materiales gratuitos se pueden descargar y usar en el aula y en casa. Aquí tienes lo que permite cada licencia y cómo citarlos."
-actualizado: 2026-12-04
+actualizado: 2026-12-27
 borrador: false
 ---
 
@@ -32,7 +32,7 @@ Si nos pides uno montado, cobramos solo el trabajo de montarlo, nunca los pictog
 
 ### Sin pictogramas de ARASAAC: todos los derechos reservados
 
-Los materiales que no llevan pictogramas de ARASAAC, como la agenda visual, que va en blanco, las guías para opositoras o el registro de observación ABC, son gratis y tienen todos los derechos reservados. Puedes:
+Los materiales gratuitos que no llevan pictogramas de ARASAAC, como el [registro de sesiones de PT y AL](/material-gratuito/registro-sesiones-pt-al/), tienen todos los derechos reservados. Puedes:
 
 - **Descargarlos** e imprimirlos tantas veces como quieras.
 - **Usarlos** en tu aula, con tu alumnado o para preparar tu oposición, y adaptarlos para tu propio uso.
@@ -45,9 +45,11 @@ Sin nuestro permiso no puedes:
 
 Si quieres recomendar uno, comparte el enlace de su ficha: así siempre llega la última versión. Para cualquier otro uso, escríbenos a hola@ideducando.es.
 
-### Lo que se enseña en la tienda
+### Lo que está en la tienda
 
-Los libros, los packs, las ilustraciones y las muestras de la [tienda](/tienda/) tienen todos los derechos reservados. Ninguno lleva pictogramas de ARASAAC. Las páginas bloqueadas se ven borrosas a propósito, y las que se ven enteras son solo para mirarlas: no se pueden copiar, imprimir para usarlas ni compartir.
+Los materiales de la [tienda](/tienda/), con sus ilustraciones y sus muestras, tienen todos los derechos reservados. Ninguno lleva pictogramas de ARASAAC. Si compras uno, lo que puedes hacer con él está en las [condiciones de venta](/condiciones-de-venta/#qué-puedes-hacer-con-el-pdf).
+
+De cada uno enseñamos algunas páginas. Las bloqueadas se ven borrosas a propósito, y las que se ven enteras son solo para mirarlas: no se pueden copiar, imprimir para usarlas ni compartir.
 
 ## Cómo citarlos
 

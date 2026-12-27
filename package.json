@@ -6,7 +6,7 @@
   "description": "Web de IdEducando: material de apoyo de PT y AL para Infantil y Primaria, y recursos para opositar en la Región de Murcia",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node herramientas/bloqueados.mjs && pagefind --site dist",
+    "build": "astro build --force && node herramientas/bloqueados.mjs && pagefind --site dist",
     "preview": "astro preview",
     "test": "node --test \"netlify/pruebas/*.test.mjs\"",
     "astro": "astro"

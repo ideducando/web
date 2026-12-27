@@ -2,7 +2,7 @@
 titulo: "Condiciones del montaje"
 entradilla: "Eres tú quien nos pide que te imprimamos y montemos el material que quieras. Lo hacemos como una copistería: cobramos el trabajo de montarlo y nunca los pictogramas de ARASAAC, que son gratis y no se pueden comercializar."
 descripcion: "Qué cobra IdEducando cuando le pides que te imprima y monte un material, por qué los pictogramas de ARASAAC son gratis y no se pueden vender, y qué aceptas al pedirlo."
-actualizado: 2026-12-04
+actualizado: 2026-12-27
 borrador: false
 ---
 
@@ -12,7 +12,7 @@ borrador: false
 - **Cobramos el trabajo de montarlo**: el tiempo y el esfuerzo de imprimir, recortar, plastificar, encuadernar y poner el velcro o las anillas. También lo que se gasta al hacerlo, como el papel y las fundas de plastificar.
 - **El material gratuito sigue siendo gratis.** Puedes descargarlo e imprimirlo tú siempre que quieras. Si nos pides que te lo montemos, pagas solo el montaje. Pedirlo montado es para quien no tiene tiempo o no tiene con qué hacerlo.
 - **Los pictogramas de ARASAAC son gratis y no se pueden comercializar.** No los cobramos nunca: no son nuestros y su licencia no deja venderlos.
-- **Aún no hay precios en la web.** Cuando nos dejas tus datos, el equipo se pone en contacto contigo para hablar de tu encargo.
+- **El precio lo sabes antes.** Lo que la tienda vende ya montado lleva su precio en la ficha. Para lo demás, déjanos tus datos: el equipo se pone en contacto contigo para hablar de tu encargo y te dice lo que cuesta antes de hacer nada.
 
 ## Por qué no se pueden vender los pictogramas de ARASAAC
 

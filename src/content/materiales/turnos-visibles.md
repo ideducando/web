@@ -99,7 +99,8 @@ El Diseño Universal para el Aprendizaje (DUA) propone anticipar los retos y aju
 - **Tres niveles**: solo «Ahora» y «Después»; las tres casillas; y, al final, la ronda entera con la ruleta o la tarjeta «Me toca».
 - **Con foto o con número**: en Infantil, mejor la foto; en Primaria, el número y el nombre.
 - **Jefe o jefa de turnos**: cuando el grupo ya conoce la rutina, un alumno o una alumna saca las tarjetas y las mueve.
-- **Junto con otros materiales**: la tarjeta «Espero mi turno» del [panel «¡Lo consigo!»](/material-gratuito/panel-conducta-recreo/) sirve para premiar la espera, y quien acaba antes tiene su sitio en [Ya he terminado](/material-gratuito/ya-he-terminado/). Para casa, la [guía de apoyos visuales para familias](/material-gratuito/apoyos-visuales-familias/).
+- **Junto con otros materiales**: la tarjeta «Espero mi turno» del [panel «¡Lo consigo!»](/material-gratuito/panel-conducta-recreo/) sirve para premiar la espera, y quien acaba antes tiene su sitio en [Ya he terminado](/material-gratuito/ya-he-terminado/).
+- **En casa**: la [guía de apoyos visuales para familias](/material-gratuito/apoyos-visuales-familias/) explica cómo empezar con un apoyo y cómo usarlo cada día.
 
 ## Seguridad y privacidad
 

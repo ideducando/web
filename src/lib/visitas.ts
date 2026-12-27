@@ -19,7 +19,9 @@ export type Evento =
   | 'Mochila: descarga en pantalla'
   | 'Mochila: descarga desde el correo'
   | 'Boletín: alta confirmada'
-  | 'Montaje: petición enviada';
+  | 'Montaje: petición enviada'
+  | 'Tienda: comprar el PDF'
+  | 'Tienda: comprar montado';
 
 declare global {
   interface Window {
