@@ -66,7 +66,7 @@ Es para familias, tutoras y tutores, y docentes de PT y de AL. Ver la semana da 
 3. **24 tarjetas grandes para recortar**, de 46 × 40 mm: PT, AL, fisioterapia, asociación, logopedia, psicología, atención temprana, terapia ocupacional, médico, excursión y 3 en blanco.
 4. **Una guía** para usarla en clase y en casa, con la lista de días sin cole y sus fuentes en el Boletín Oficial de la Región de Murcia (BORM).
 
-En cada hueco cabe una tarjeta grande o dos pequeñas de la [agenda visual con pictogramas](/material-gratuito/agenda-visual-pictogramas/).
+En cada hueco cabe una tarjeta grande. Si preparas las tuyas, también dos pequeñas, de 44 × 21 mm.
 
 ## Cómo usarla
 

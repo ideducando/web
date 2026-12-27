@@ -157,7 +157,7 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
                   <strong>{d.precio}</strong>
                   <span>IVA incluido · PDF para descargar</span>
                 </p>
-                <a class="boton boton--principal compra__boton" href={d.comprar}>
+                <a class="boton boton--principal compra__boton" href={d.comprar} data-compra="pdf" data-producto={producto.id}>
                   <Icono nombre="descarga" />
                   Comprar el PDF
                 </a>
@@ -178,7 +178,12 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
                       Envío por Correos a toda España: {(d.montado_envio ?? '').replace(' €', ' €')}. Llega en un plazo de
                       7 días (a Canarias, Ceuta y Melilla, con aduana).
                     </p>
-                    <a class="boton boton--secundario compra__boton" href={d.montado_comprar}>
+                    <a
+                      class="boton boton--secundario compra__boton"
+                      href={d.montado_comprar}
+                      data-compra="montado"
+                      data-producto={producto.id}
+                    >
                       <Icono nombre="paquete" />
                       Comprar montado
                     </a>
@@ -388,6 +393,21 @@ const imagenRedes = d.portada.endsWith('.svg') ? undefined : d.portada;
     <span data-pagefind-filter={`Tipo:${TIPOS_TIENDA[d.tipo].nombre}`}></span>
   </div>
 </Base>
+
+<script>
+  // Cuántas veces se pulsan los botones de comprar (27/12/2026), para saber en qué paso se queda la gente: el pago
+  // ya es en Payhip y desde aquí no se ve. Solo el botón y el producto, sin datos de nadie. Se cuenta sin parar el
+  // enlace: si Umami no responde, la compra sigue igual.
+  import { contar } from '../../lib/visitas';
+
+  for (const boton of document.querySelectorAll<HTMLAnchorElement>('a[data-compra]')) {
+    boton.addEventListener('click', () => {
+      contar(boton.dataset.compra === 'montado' ? 'Tienda: comprar montado' : 'Tienda: comprar el PDF', {
+        material: `tienda:${boton.dataset.producto ?? ''}`,
+      });
+    });
+  }
+</script>
 
 <style>
   .ficha-cabecera {

@@ -90,6 +90,8 @@ Los consejos para enseñarlos siguen la guía de AFIRM, de la Universidad de Car
 
 Cuando un apoyo ya funciona, estos materiales ayudan a dar el siguiente paso:
 
+- [Turnos visibles](/material-gratuito/turnos-visibles/): un tablero con «Ahora», «Después» y «Luego», para que esperar el turno cueste menos.
+- [Semana en el aula](/material-gratuito/semana-del-aula-2026-2027/): una hoja para cada semana de cole, con tarjetas para los apoyos, la asociación o las terapias. Lleva las fechas de Cartagena.
 - [Agenda visual con pictogramas](/material-gratuito/agenda-visual-pictogramas/): la semana, el día y tableros como «Si hay un cambio», con 60 pictogramas del cole.
 - [Agenda visual en blanco](/material-gratuito/agenda-visual-semanal/): la misma idea, para usar con vuestras fotos o pictogramas.
 - [Paso a paso](/material-gratuito/secuencias-rutinas-paso-a-paso/): tiras con los pasos de lavarse las manos, ir al baño o desayunar.

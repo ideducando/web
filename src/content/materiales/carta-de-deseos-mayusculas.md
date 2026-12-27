@@ -88,7 +88,7 @@ Los pictogramas empiezan por los deseos que no se compran: con quién quiero jug
 5. En Infantil, su letra vale tal como sea: no corrijas la carta.
 6. La carta se va a casa. En clase no se comparan cartas ni se habla de qué regalos llegarán.
 
-Si usa un tablero o un comunicador, como el [tablero de comunicación](/material-gratuito/tablero-comunicacion-basico/) de IdEducando, usa sus propios símbolos. Con quien usa comunicación aumentativa, que el adulto señale los símbolos mientras habla le ayuda a avanzar en el lenguaje.
+Si ya usa un tablero o un comunicador, usa sus propios símbolos. Con quien usa comunicación aumentativa, que el adulto señale los símbolos mientras habla le ayuda a avanzar en el lenguaje.
 
 ## Las tres versiones
 

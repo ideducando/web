@@ -1,7 +1,7 @@
 ---
 titulo: "Privacidad"
 entradilla: "Esta web no te sigue: no usa cookies de seguimiento y cuenta las visitas sin saber quién eres. Aquí te contamos qué datos tratamos y para qué."
-actualizado: 2026-12-09
+actualizado: 2026-12-27
 borrador: false
 ---
 
@@ -86,7 +86,7 @@ La web está alojada en Netlify, un servicio de Netlify, Inc. Como cualquier ser
 
 Para saber qué materiales se usan más y qué podemos mejorar, contamos las visitas con Umami Cloud.
 
-**Qué datos.** Qué páginas se ven, desde qué web llegas, el tipo de dispositivo, el navegador y su idioma, el sistema, el tamaño de la pantalla y el país o la región, que salen de tu dirección IP. También sumamos unos contadores: cuántos materiales se añaden a la mochila y cuáles, cuántos correos de material se envían, cuántas altas del boletín se confirman y cuántas peticiones de «¿Lo necesitas montado?» llegan, y de qué material. Nunca tu correo, tu nombre ni lo que escribes en los formularios.
+**Qué datos.** Qué páginas se ven, desde qué web llegas, el tipo de dispositivo, el navegador y su idioma, el sistema, el tamaño de la pantalla y el país o la región, que salen de tu dirección IP. También sumamos unos contadores: cuántos materiales se añaden a la mochila y cuáles, cuántos correos de material se envían, cuántas altas del boletín se confirman, cuántas peticiones de «¿Lo necesitas montado?» llegan, y de qué material, y cuántas veces se pulsan los botones de comprar de la tienda, y de qué producto. Nunca tu correo, tu nombre ni lo que escribes en los formularios.
 
 **Cómo.** Sin cookies y sin guardar nada en tu dispositivo. Umami usa tu dirección IP solo en el momento, para calcular un código que agrupa las páginas de una misma visita y que cambia cada mes, y no la guarda en las estadísticas. Tampoco te sigue de una web a otra. Las direcciones de las páginas llegan sin lo que va detrás del «?» o del «#», que es donde viajan los códigos de nuestros correos.
 
